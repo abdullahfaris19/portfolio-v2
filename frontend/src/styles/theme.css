@@ -1,0 +1,74 @@
+
+:root {
+  color-scheme: dark;
+
+  /* Background colours */
+  --color-background: #080b0a;
+  --color-surface: #111715;
+  --color-surface-hover: #18211d;
+
+  /* Brand colours */
+  --color-accent: #34d399;
+  --color-accent-hover: #6ee7b7;
+  --color-accent-soft: #a7f3d0;
+  --color-on-accent: #080b0a;
+
+  /* Text colours */
+  --color-text: #f4f7f5;
+  --color-muted: #94a3a0;
+
+  /* Borders and effects */
+  --color-border: #26332d;
+  --color-glow: rgba(52, 211, 153, 0.12);
+  --color-glass: rgba(17, 23, 21, 0.75);
+  --color-grid: rgba(255, 255, 255, 0.035);
+
+  /* Typography */
+  --font-body: 'Inter Variable', sans-serif;
+  --font-heading: 'Space Grotesk Variable', sans-serif;
+  --font-code: 'JetBrains Mono Variable', monospace;
+
+  /* Layout */
+  --container-width: 1280px;
+  --header-height: 80px;
+
+  /* Border radius */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Shadows */
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 40px rgba(52, 211, 153, 0.12);
+}
+
+/* Light mode */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #f5f8f6;
+  --color-surface: #ffffff;
+  --color-surface-hover: #eaf1ed;
+
+  --color-accent: #047857;
+  --color-accent-hover: #065f46;
+  --color-accent-soft: #047857;
+  --color-on-accent: #ffffff;
+
+  --color-text: #14231c;
+  --color-muted: #52645b;
+
+  --color-border: #d4e0d9;
+  --color-glow: rgba(4, 120, 87, 0.08);
+  --color-glass: rgba(255, 255, 255, 0.8);
+  --color-grid: rgba(0, 0, 0, 0.045);
+
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 40px rgba(4, 120, 87, 0.08);
+}
