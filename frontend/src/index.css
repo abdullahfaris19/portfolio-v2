@@ -1,6 +1,9 @@
 
 @import "tailwindcss";
 @import "./styles/theme.css";
+@import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/header.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

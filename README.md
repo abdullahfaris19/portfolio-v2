@@ -28,3 +28,20 @@ If you are developing a production application, we recommend using TypeScript wi
 - Development-only design preview
 - Reusable navigation buttons
 - Scroll position management
+
+
+## Lesson 05 — Premium Animated Header
+
+Implemented a responsive navigation system featuring:
+
+- Floating glassmorphism header
+- GSAP entrance animations
+- Animated active-page indicator
+- Scroll-aware header styling
+- Responsive mobile navigation
+- Animated hamburger button
+- GitHub and LinkedIn integration
+- Contact section navigation
+- Keyboard accessibility
+- Reduced-motion support
+- Reusable navigation components
