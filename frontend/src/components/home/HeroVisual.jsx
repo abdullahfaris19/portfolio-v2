@@ -2,13 +2,6 @@
 import { useState } from 'react'
 
 import {
-  FaReact,
-  FaJsSquare,
-  FaNodeJs,
-} from 'react-icons/fa'
-
-import {
-  Zap,
   Pause,
   Play,
   MousePointer2,
@@ -18,28 +11,7 @@ import InteractiveScene from '../three/InteractiveScene'
 
 import useReducedMotion from '../../hooks/useReducedMotion'
 
-const technologies = [
-  {
-    name: 'React',
-    Icon: FaReact,
-    position: 'react',
-  },
-  {
-    name: 'JavaScript',
-    Icon: FaJsSquare,
-    position: 'javascript',
-  },
-  {
-    name: 'Node.js',
-    Icon: FaNodeJs,
-    position: 'node',
-  },
-  {
-    name: 'GSAP',
-    Icon: Zap,
-    position: 'gsap',
-  },
-]
+import HeroTechOrbit from './HeroTechOrbit'
 
 function HeroVisual() {
   const [paused, setPaused] =
@@ -60,36 +32,24 @@ function HeroVisual() {
         {/* Existing emerald lighting */}
         <div className="hero-visual-glow" />
 
-        {/* Existing orbital rings */}
+        {/* Existing decorative orbital rings */}
         <div className="hero-orbit orbit-one" />
 
         <div className="hero-orbit orbit-two" />
 
         <div className="hero-orbit orbit-three" />
 
-        {/* New real 3D scene */}
+        {/* Preserve existing Three.js cube */}
         <InteractiveScene
           paused={paused}
           reducedMotion={reducedMotion}
         />
 
-        {/* Preserve existing technology badges */}
-        {technologies.map(
-          ({ name, Icon, position }) => (
-
-            <div
-              key={name}
-              className={`hero-tech-chip tech-chip-${position}`}
-            >
-
-              <Icon className="tech-chip-icon" />
-
-              <span>{name}</span>
-
-            </div>
-
-          )
-        )}
+        {/* New animated technology orbit */}
+        <HeroTechOrbit
+          paused={paused}
+          reducedMotion={reducedMotion}
+        />
 
         {/* Existing particles */}
         <span className="hero-particle particle-one" />
@@ -100,41 +60,49 @@ function HeroVisual() {
 
       </div>
 
-      {/* Interaction controls */}
+      {/* Existing animation controls */}
       <div className="three-scene-controls">
 
         {!reducedMotion && (
 
           <button
             type="button"
+
             onClick={() =>
               setPaused(
                 (previous) => !previous
               )
             }
+
             aria-label={
               paused
                 ? 'Resume hero animation'
                 : 'Pause hero animation'
             }
+
             title={
               paused
                 ? 'Resume animation'
                 : 'Pause animation'
             }
+
             className="hero-animation-control"
           >
 
             {paused ? (
+
               <Play
                 size={16}
                 aria-hidden="true"
               />
+
             ) : (
+
               <Pause
                 size={16}
                 aria-hidden="true"
               />
+
             )}
 
           </button>

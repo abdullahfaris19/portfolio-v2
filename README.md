@@ -137,3 +137,41 @@ cube using Three.js, React Three Fiber and Drei.
 - React Suspense
 - IntersectionObserver API
 - Page Visibility API
+
+
+
+## Lesson 09 — Animated Technology Stack
+
+Implemented an interactive technology stack
+section with animated brand icons and
+categorized technology filtering.
+
+### Features
+
+- 18 technologies across five categories
+- Centralized technology data
+- Interactive category filtering
+- Dynamic technology result counter
+- GSAP ScrollTrigger entrance animations
+- Staggered filter transitions
+- Magnetic icon hover effects
+- Mouse-responsive card spotlights
+- Animated hero technology orbit
+- Counter-rotating technology badges
+- Shared pause and resume controls
+- Viewport and tab visibility detection
+- Responsive technology grid
+- Light and dark mode compatibility
+- Reduced-motion accessibility
+
+### Components
+
+- TechnologyStack
+- TechnologyCard
+- TechnologyFilters
+- TechnologyIcon
+- HeroTechOrbit
+
+Technology data is stored separately to
+support future MongoDB and admin dashboard
+integration.

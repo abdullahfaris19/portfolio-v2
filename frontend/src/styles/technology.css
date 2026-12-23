@@ -1,0 +1,588 @@
+
+/* =========================================
+   TECHNOLOGY STACK SECTION
+========================================= */
+
+.technology-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.technology-section-container {
+  position: relative;
+  z-index: 1;
+}
+
+.technology-section-glow {
+  position: absolute;
+  z-index: -1;
+
+  top: 10%;
+  right: -250px;
+
+  width: 700px;
+  height: 700px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    var(--color-glow),
+    transparent 68%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+.technology-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 24px;
+}
+
+.technology-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 10px 20px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background: var(--color-surface);
+
+  color: var(--color-muted);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .technology-filter:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+
+    transform: translateY(-2px);
+  }
+}
+
+.technology-filter.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+
+  color: var(--color-on-accent);
+
+  box-shadow:
+    0 4px 20px var(--color-glow);
+}
+
+.technology-filter.is-active:hover {
+  color: var(--color-on-accent);
+}
+
+.technology-filter:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   RESULT COUNTER
+========================================= */
+
+.technology-result-count {
+  margin-bottom: 20px;
+
+  font-family: var(--font-code);
+  font-size: 11px;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+
+  color: var(--color-muted);
+}
+
+.technology-result-count span {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* =========================================
+   TECHNOLOGY GRID
+========================================= */
+
+.technology-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+/* =========================================
+   TECHNOLOGY CARDS
+========================================= */
+
+.technology-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 180px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-surface);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.technology-card-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+
+  padding: 22px 10px;
+
+  text-align: center;
+}
+
+.technology-spotlight {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  background: radial-gradient(
+    circle at
+      var(--spotlight-x)
+      var(--spotlight-y),
+
+    color-mix(
+      in srgb,
+      var(--technology-color) 15%,
+      transparent
+    ),
+
+    transparent 72%
+  );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .technology-card:hover {
+    transform: translateY(-6px);
+
+    border-color: color-mix(
+      in srgb,
+      var(--technology-color) 65%,
+      var(--color-border)
+    );
+
+    box-shadow:
+      var(--shadow-card),
+      0 0 28px var(--color-glow);
+  }
+
+  .technology-card:hover
+  .technology-spotlight {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   TECHNOLOGY ICONS
+========================================= */
+
+.technology-icon-container {
+  display: grid;
+  place-items: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin-bottom: 15px;
+
+  border-radius: 18px;
+
+  background: color-mix(
+    in srgb,
+    var(--technology-color) 8%,
+    transparent
+  );
+
+  color: var(--technology-color);
+
+  transition:
+    background 300ms ease,
+    transform 300ms ease;
+}
+
+.technology-icon-motion {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  transform-origin: center;
+}
+
+.technology-brand-icon {
+  width: 43px;
+  height: 43px;
+}
+
+.technology-text-icon {
+  display: grid;
+  place-items: center;
+
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .technology-card:hover
+  .technology-icon-container {
+    transform: scale(1.08);
+
+    background: color-mix(
+      in srgb,
+      var(--technology-color) 13%,
+      transparent
+    );
+  }
+}
+
+/* =========================================
+   CARD TYPOGRAPHY
+========================================= */
+
+.technology-name {
+  margin-bottom: 7px;
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+
+  color: var(--color-text);
+
+  overflow-wrap: anywhere;
+}
+
+.technology-category {
+  font-family: var(--font-code);
+  font-size: 9px;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+
+  color: var(--color-muted);
+}
+
+.technology-bottom-note {
+  margin-top: 35px;
+
+  text-align: center;
+
+  font-family: var(--font-code);
+  font-size: 11px;
+
+  letter-spacing: 1px;
+
+  color: var(--color-muted);
+}
+
+/* =========================================
+   LIGHT MODE ICON CONTRAST
+========================================= */
+
+[data-theme='light']
+.technology-card {
+  --technology-color: var(--color-accent);
+}
+
+[data-theme='light']
+.technology-icon-container {
+  filter: saturate(1.1);
+}
+
+[data-theme='light']
+.technology-brand-icon {
+  filter: brightness(0.78);
+}
+
+/* =========================================
+   HERO TECHNOLOGY ORBIT
+========================================= */
+
+.hero-tech-orbit {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  display: grid;
+  place-items: center;
+
+  pointer-events: none;
+}
+
+.hero-orbit-track {
+  position: relative;
+
+  width: min(74%, 390px);
+  aspect-ratio: 1;
+
+  transform-origin: center;
+
+  pointer-events: none;
+}
+
+.hero-orbit-position {
+  position: absolute;
+
+  width: 0;
+  height: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.orbit-position-0 {
+  top: 14.65%;
+  left: 14.65%;
+}
+
+.orbit-position-1 {
+  top: 14.65%;
+  left: 85.35%;
+}
+
+.orbit-position-2 {
+  top: 85.35%;
+  left: 85.35%;
+}
+
+.orbit-position-3 {
+  top: 85.35%;
+  left: 14.65%;
+}
+
+.hero-orbit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background: var(--color-glass);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: var(--shadow-card);
+
+  color: var(--color-text);
+
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transform-origin: center;
+
+  pointer-events: auto;
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.hero-orbit-icon {
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+
+  color: var(--orbit-icon-color);
+}
+
+.hero-orbit-badge:hover {
+  border-color: var(--color-accent);
+
+  box-shadow:
+    0 0 24px var(--color-glow);
+}
+
+[data-theme='light']
+.hero-orbit-icon {
+  filter: brightness(0.7);
+}
+
+/* =========================================
+   RESPONSIVE TECHNOLOGY GRID
+========================================= */
+
+@media (max-width: 1199px) {
+  .technology-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-orbit-badge {
+    padding: 9px 10px;
+
+    font-size: 10px;
+  }
+
+  .hero-orbit-icon {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 767px) {
+  .technology-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .technology-card,
+  .technology-card-content {
+    min-height: 155px;
+  }
+
+  .technology-icon-container {
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 12px;
+  }
+
+  .technology-brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .technology-name {
+    font-size: 13px;
+  }
+
+  .technology-category {
+    font-size: 8px;
+  }
+
+  .technology-filter {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+  .hero-orbit-track {
+    width: min(68%, 250px);
+  }
+}
+
+@media (max-width: 479px) {
+  .technology-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-filters {
+    gap: 7px;
+  }
+
+  .technology-filter {
+    padding: 8px 12px;
+
+    font-size: 11px;
+  }
+
+  .hero-orbit-track {
+    width: min(65%, 190px);
+  }
+
+  .hero-orbit-badge {
+    padding: 7px;
+
+    border-radius: 9px;
+  }
+
+  .hero-orbit-badge span {
+    display: none;
+  }
+
+  .hero-orbit-icon {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-section *,
+  .hero-tech-orbit * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .technology-card:hover,
+  .technology-icon-container,
+  .technology-filter:hover {
+    transform: none;
+  }
+}

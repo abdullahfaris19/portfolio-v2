@@ -7,6 +7,8 @@ import {
 
 import Hero from '../../components/home/Hero'
 
+import TechnologyStack from '../../components/technology/TechnologyStack'
+
 import GlassCard from '../../components/ui/GlassCard'
 import SectionHeading from '../../components/ui/SectionHeading'
 import BackendStatus from '../../components/ui/BackendStatus'
@@ -42,7 +44,7 @@ function Home() {
   return (
     <>
 
-      {/* Premium animated hero */}
+      {/* Existing premium animated hero */}
       <Hero />
 
       {/* Existing expertise section */}
@@ -95,6 +97,9 @@ function Home() {
         </div>
 
       </section>
+
+      {/* New animated technology stack */}
+      <TechnologyStack />
 
       {/* Existing development backend status */}
       {import.meta.env.DEV && (

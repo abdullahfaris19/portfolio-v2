@@ -4,6 +4,7 @@
 @import "./styles/theme-toggle.css";
 @import "./styles/hero.css";
 @import "./styles/three-scene.css";
+@import "./styles/technology.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {
