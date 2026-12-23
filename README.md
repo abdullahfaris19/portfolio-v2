@@ -65,3 +65,40 @@ Features:
 - Theme-compatible AF personal branding
 - Keyboard accessibility
 - Reduced-motion support
+
+
+## Lesson 07 — Premium Animated Hero
+
+Implemented a premium responsive hero section
+for the Abdullah Faris developer portfolio.
+
+### Features
+
+- Borderless opportunity status indicator
+- Pulsing emerald status dot
+- Cinematic GSAP text reveal animations
+- Animated gradient typography
+- CSS 3D rotating technology cube
+- Six technology-themed cube faces
+- Floating technology badges
+- Mouse-responsive parallax
+- Decorative orbital rings and particles
+- Animated background grid
+- Animation pause and resume controls
+- Social media integration
+- Smooth scroll navigation
+- Light and dark mode compatibility
+- Responsive mobile layout
+- Reduced-motion accessibility
+
+### Components
+
+- Hero
+- HeroContent
+- HeroVisual
+- TechCube
+- HeroBackground
+- ScrollIndicator
+
+The CSS 3D visual provides the foundation for
+the interactive Three.js scene in Lesson 08.
