@@ -2,6 +2,7 @@
 @import "./styles/theme.css";
 @import "./styles/header.css";
 @import "./styles/theme-toggle.css";
+@import "./styles/hero.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {
