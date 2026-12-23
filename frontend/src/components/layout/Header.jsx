@@ -14,6 +14,7 @@ import MobileNavigation from './MobileNavigation'
 import MenuToggle from './MenuToggle'
 
 import useScrollState from '../../hooks/useScrollState'
+import ThemeToggle from '../ui/ThemeToggle'
 
 gsap.registerPlugin(useGSAP)
 
@@ -162,6 +163,7 @@ function Header() {
 
           {/* Desktop actions */}
           <div className="header-desktop-actions">
+            <ThemeToggle />
 
             <a
               href="https://github.com/abdullahfaris19"
@@ -195,11 +197,17 @@ function Header() {
           </div>
 
           {/* Mobile menu toggle */}
-          <MenuToggle
-            ref={toggleRef}
-            isOpen={menuOpen}
-            onClick={toggleMenu}
-          />
+          <div className="header-mobile-actions">
+
+  <ThemeToggle />
+
+  <MenuToggle
+    ref={toggleRef}
+    isOpen={menuOpen}
+    onClick={toggleMenu}
+  />
+
+</div>
 
         </div>
 
