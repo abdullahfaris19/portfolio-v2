@@ -3,6 +3,49 @@
   <head>
     <meta charset="UTF-8" />
 
+
+<script>
+  (function () {
+    let savedTheme = null;
+
+    try {
+      savedTheme =
+        localStorage.getItem('portfolio-theme');
+    } catch {
+      // Storage may be unavailable.
+    }
+
+    const systemTheme = window.matchMedia(
+      '(prefers-color-scheme: dark)'
+    ).matches
+      ? 'dark'
+      : 'light';
+
+    const theme =
+      savedTheme === 'dark' ||
+      savedTheme === 'light'
+        ? savedTheme
+        : systemTheme;
+
+    document.documentElement.setAttribute(
+      'data-theme',
+      theme
+    );
+
+    document.documentElement.style.colorScheme =
+      theme;
+
+    document.documentElement.style.backgroundColor =
+      theme === 'dark'
+        ? '#080B0A'
+        : '#F5F8F6';
+  })();
+</script>
+
+
+
+  <meta name="theme-color" content="#080B0A" />
+
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"

@@ -45,3 +45,23 @@ Implemented a responsive navigation system featuring:
 - Keyboard accessibility
 - Reduced-motion support
 - Reusable navigation components
+
+
+## Lesson 06 — Global Theme System
+
+Implemented a responsive light and dark mode system.
+
+Features:
+
+- React Context theme management
+- Reusable ThemeProvider
+- Custom useTheme hook
+- Animated GSAP theme toggle
+- LocalStorage preference persistence
+- Operating system theme detection
+- Initial theme flash prevention
+- Dynamic browser theme colour
+- Desktop and mobile theme controls
+- Theme-compatible AF personal branding
+- Keyboard accessibility
+- Reduced-motion support
