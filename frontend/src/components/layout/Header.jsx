@@ -1,116 +1,215 @@
 
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+
+import { ArrowUpRight } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
-const navigation = [
-  { label: 'Home', path: '/' },
-  { label: 'Projects', path: '/projects' },
-  { label: 'About & Contact', path: '/about' },
-]
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+
+import BrandLogo from './BrandLogo'
+import DesktopNavigation from './DesktopNavigation'
+import MobileNavigation from './MobileNavigation'
+import MenuToggle from './MenuToggle'
+
+import useScrollState from '../../hooks/useScrollState'
+
+gsap.registerPlugin(useGSAP)
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef(null)
+  const toggleRef = useRef(null)
 
-  const navClass = ({ isActive }) =>
-    `rounded-lg px-4 py-2 text-sm font-medium
-    transition-colors ${
-      isActive
-        ? 'bg-[var(--color-glow)] text-brand'
-        : 'text-subtle hover:text-brand'
-    }`
+  const location = useLocation()
+
+  const [openLocation, setOpenLocation] = useState(null)
+
+  const menuOpen = openLocation === location.key
+
+  const isScrolled = useScrollState(24)
+
+  const closeMenu = () => {
+    setOpenLocation(null)
+  }
+
+  const toggleMenu = () => {
+    setOpenLocation(
+      menuOpen ? null : location.key
+    )
+  }
+
+  // Header entrance animation
+  useGSAP(
+    () => {
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+
+      if (reducedMotion) return
+
+      gsap.fromTo(
+        headerRef.current,
+        {
+          opacity: 0,
+          y: -24,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+        }
+      )
+    },
+    {
+      scope: headerRef,
+    }
+  )
+
+  // Close mobile menu with Escape
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenLocation(null)
+
+        toggleRef.current?.focus()
+      }
+    }
+
+    window.addEventListener(
+      'keydown',
+      handleKeyDown
+    )
+
+    return () => {
+      window.removeEventListener(
+        'keydown',
+        handleKeyDown
+      )
+    }
+  }, [menuOpen])
+
+  // Close when clicking outside the header
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handlePointerDown = (event) => {
+      if (
+        !headerRef.current?.contains(event.target)
+      ) {
+        setOpenLocation(null)
+      }
+    }
+
+    document.addEventListener(
+      'pointerdown',
+      handlePointerDown
+    )
+
+    return () => {
+      document.removeEventListener(
+        'pointerdown',
+        handlePointerDown
+      )
+    }
+  }, [menuOpen])
+
+  // Close mobile menu when switching to desktop
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      '(min-width: 1024px)'
+    )
+
+    const handleResize = (event) => {
+      if (event.matches) {
+        setOpenLocation(null)
+      }
+    }
+
+    mediaQuery.addEventListener(
+      'change',
+      handleResize
+    )
+
+    return () => {
+      mediaQuery.removeEventListener(
+        'change',
+        handleResize
+      )
+    }
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-glass)] backdrop-blur-xl">
+    <header
+      ref={headerRef}
+      className={`portfolio-header ${
+        isScrolled ? 'is-scrolled' : ''
+      }`}
+    >
 
-      <div className="site-container flex h-20 items-center justify-between">
+      <div className="header-container">
 
-        <Link
-          to="/"
-          onClick={() => setMenuOpen(false)}
-          className="font-display text-xl font-bold tracking-tight"
-        >
-          FARIS<span className="text-brand">.DEV</span>
-        </Link>
+        <div className="header-shell">
 
-        {/* Desktop navigation */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-2 md:flex"
-        >
-          {navigation.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={navClass}
+          {/* Brand */}
+          <BrandLogo onClick={closeMenu} />
+
+          {/* Desktop navigation */}
+          <DesktopNavigation />
+
+          {/* Desktop actions */}
+          <div className="header-desktop-actions">
+
+            <a
+              href="https://github.com/abdullahfaris19"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="header-social-button"
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
 
-        {/* GitHub link */}
-        <a
-          href="https://github.com/abdullahfaris19"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden items-center gap-2 text-sm text-subtle transition-colors hover:text-brand md:flex"
-        >
-          <FaGithub size={20} aria-hidden="true" />
-          GitHub
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+              <FaGithub
+                size={21}
+                aria-hidden="true"
+              />
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          className="rounded-lg border border-[var(--color-border)] p-2 md:hidden"
-        >
-          {menuOpen ? (
-            <X size={24} aria-hidden="true" />
-          ) : (
-            <Menu size={24} aria-hidden="true" />
-          )}
-        </button>
+            </a>
+
+            <Link
+              to="/about#contact"
+              className="header-contact-button"
+            >
+
+              Let's Talk
+
+              <ArrowUpRight
+                size={17}
+                aria-hidden="true"
+              />
+
+            </Link>
+
+          </div>
+
+          {/* Mobile menu toggle */}
+          <MenuToggle
+            ref={toggleRef}
+            isOpen={menuOpen}
+            onClick={toggleMenu}
+          />
+
+        </div>
+
+        {/* Animated mobile navigation */}
+        <MobileNavigation
+          isOpen={menuOpen}
+          onClose={closeMenu}
+        />
 
       </div>
-
-      {/* Mobile navigation */}
-      {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className="site-container flex flex-col gap-2 pb-5 md:hidden"
-        >
-          {navigation.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={navClass}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-
-          <a
-            href="https://github.com/abdullahfaris19"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-3 text-sm text-subtle"
-          >
-            <FaGithub size={18} aria-hidden="true" />
-            GitHub
-          </a>
-        </nav>
-      )}
 
     </header>
   )

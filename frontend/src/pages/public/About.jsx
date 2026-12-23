@@ -128,7 +128,10 @@ function About() {
       </div>
 
       {/* Contact section */}
-      <div className="mt-20">
+<div
+  id="contact"
+  className="mt-20"
+>
 
         <SectionHeading
           label="04 / Contact"
