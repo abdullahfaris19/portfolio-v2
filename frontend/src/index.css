@@ -3,6 +3,7 @@
 @import "./styles/header.css";
 @import "./styles/theme-toggle.css";
 @import "./styles/hero.css";
+@import "./styles/three-scene.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

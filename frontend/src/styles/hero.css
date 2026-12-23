@@ -143,31 +143,51 @@
   padding: 0;
 }
 
+
 .hero-status-dot {
+  position: relative;
+
   display: inline-block;
 
   width: 8px;
   height: 8px;
 
   flex-shrink: 0;
+
   border-radius: 50%;
 
   background: var(--color-accent);
 
-  animation: hero-status-pulse 2s infinite;
+  box-shadow:
+    0 0 8px var(--color-accent);
+}
+
+.hero-status-dot::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+
+  background: var(--color-accent);
+
+  pointer-events: none;
+
+  animation:
+    hero-status-pulse 2s ease-out infinite;
 }
 
 @keyframes hero-status-pulse {
   0% {
-    box-shadow: 0 0 0 0 var(--color-glow);
+    transform: scale(1);
+    opacity: 0.65;
   }
 
-  70% {
-    box-shadow: 0 0 0 9px transparent;
-  }
-
+  75%,
   100% {
-    box-shadow: 0 0 0 0 transparent;
+    transform: scale(3);
+    opacity: 0;
   }
 }
 

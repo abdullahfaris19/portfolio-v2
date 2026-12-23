@@ -1,8 +1,5 @@
 
-import {
-  useRef,
-  useState,
-} from 'react'
+import { useState } from 'react'
 
 import {
   FaReact,
@@ -14,14 +11,12 @@ import {
   Zap,
   Pause,
   Play,
+  MousePointer2,
 } from 'lucide-react'
 
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import InteractiveScene from '../three/InteractiveScene'
 
-import TechCube from './TechCube'
-
-gsap.registerPlugin(useGSAP)
+import useReducedMotion from '../../hooks/useReducedMotion'
 
 const technologies = [
   {
@@ -47,120 +42,38 @@ const technologies = [
 ]
 
 function HeroVisual() {
-  const visualRef = useRef(null)
-  const sceneRef = useRef(null)
+  const [paused, setPaused] =
+    useState(false)
 
-  const tiltRef = useRef(null)
-
-  const [paused, setPaused] = useState(false)
-
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia()
-
-      media.add(
-        '(prefers-reduced-motion: no-preference) and (pointer: fine)',
-        () => {
-          const scene = sceneRef.current
-
-          if (!scene) return
-
-          tiltRef.current = {
-            x: gsap.quickTo(
-              scene,
-              'rotationX',
-              {
-                duration: 0.7,
-                ease: 'power3.out',
-              }
-            ),
-
-            y: gsap.quickTo(
-              scene,
-              'rotationY',
-              {
-                duration: 0.7,
-                ease: 'power3.out',
-              }
-            ),
-          }
-
-          return () => {
-            tiltRef.current = null
-          }
-        }
-      )
-
-      return () => media.revert()
-    },
-    {
-      scope: visualRef,
-    }
-  )
-
-  const handlePointerMove = (event) => {
-    if (
-      paused ||
-      !tiltRef.current ||
-      event.pointerType === 'touch'
-    ) {
-      return
-    }
-
-    const bounds =
-      visualRef.current.getBoundingClientRect()
-
-    const x =
-      (event.clientX - bounds.left) /
-      bounds.width - 0.5
-
-    const y =
-      (event.clientY - bounds.top) /
-      bounds.height - 0.5
-
-    tiltRef.current.x(-y * 16)
-    tiltRef.current.y(x * 16)
-  }
-
-  const resetTilt = () => {
-    tiltRef.current?.x(0)
-    tiltRef.current?.y(0)
-  }
-
-  const toggleAnimation = () => {
-    resetTilt()
-
-    setPaused((previous) => !previous)
-  }
+  const reducedMotion =
+    useReducedMotion()
 
   return (
     <div
-      ref={visualRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetTilt}
       className={`hero-visual ${
         paused ? 'is-paused' : ''
       }`}
     >
 
-      <div
-        ref={sceneRef}
-        className="hero-scene"
-        aria-hidden="true"
-      >
+      <div className="hero-scene">
 
-        {/* Emerald lighting */}
+        {/* Existing emerald lighting */}
         <div className="hero-visual-glow" />
 
-        {/* Decorative orbital rings */}
+        {/* Existing orbital rings */}
         <div className="hero-orbit orbit-one" />
+
         <div className="hero-orbit orbit-two" />
+
         <div className="hero-orbit orbit-three" />
 
-        {/* Rotating technology cube */}
-        <TechCube />
+        {/* New real 3D scene */}
+        <InteractiveScene
+          paused={paused}
+          reducedMotion={reducedMotion}
+        />
 
-        {/* Floating technology badges */}
+        {/* Preserve existing technology badges */}
         {technologies.map(
           ({ name, Icon, position }) => (
 
@@ -178,37 +91,68 @@ function HeroVisual() {
           )
         )}
 
-        {/* Decorative particles */}
+        {/* Existing particles */}
         <span className="hero-particle particle-one" />
+
         <span className="hero-particle particle-two" />
+
         <span className="hero-particle particle-three" />
 
       </div>
 
-      {/* Animation control */}
-      <button
-        type="button"
-        onClick={toggleAnimation}
-        aria-label={
-          paused
-            ? 'Resume hero animation'
-            : 'Pause hero animation'
-        }
-        title={
-          paused
-            ? 'Resume animation'
-            : 'Pause animation'
-        }
-        className="hero-animation-control"
-      >
+      {/* Interaction controls */}
+      <div className="three-scene-controls">
 
-        {paused ? (
-          <Play size={16} aria-hidden="true" />
-        ) : (
-          <Pause size={16} aria-hidden="true" />
+        {!reducedMotion && (
+
+          <button
+            type="button"
+            onClick={() =>
+              setPaused(
+                (previous) => !previous
+              )
+            }
+            aria-label={
+              paused
+                ? 'Resume hero animation'
+                : 'Pause hero animation'
+            }
+            title={
+              paused
+                ? 'Resume animation'
+                : 'Pause animation'
+            }
+            className="hero-animation-control"
+          >
+
+            {paused ? (
+              <Play
+                size={16}
+                aria-hidden="true"
+              />
+            ) : (
+              <Pause
+                size={16}
+                aria-hidden="true"
+              />
+            )}
+
+          </button>
+
         )}
 
-      </button>
+        <span className="three-interaction-hint">
+
+          <MousePointer2
+            size={13}
+            aria-hidden="true"
+          />
+
+          Drag to rotate 3D model
+
+        </span>
+
+      </div>
 
       <span className="hero-visual-caption">
         Creative development / 01
