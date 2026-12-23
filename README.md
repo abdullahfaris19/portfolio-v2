@@ -102,3 +102,38 @@ for the Abdullah Faris developer portfolio.
 
 The CSS 3D visual provides the foundation for
 the interactive Three.js scene in Lesson 08.
+
+
+## Lesson 08 — Interactive 3D Elements
+
+Implemented a real interactive 3D technology
+cube using Three.js, React Three Fiber and Drei.
+
+### Features
+
+- Real WebGL 3D rendering
+- Rounded technology cube geometry
+- Glossy emerald materials
+- Six programming technology icons
+- Cinematic scene lighting
+- Automatic camera rotation
+- Smooth floating animation
+- Drag-to-rotate interaction
+- Pause and resume controls
+- Light and dark mode compatibility
+- Reduced-motion accessibility
+- CSS fallback for unsupported devices
+- Lazy loading and Suspense
+- Viewport visibility optimization
+- Browser tab visibility optimization
+- Improved opportunity status pulse
+
+### Technologies
+
+- Three.js
+- React Three Fiber
+- Drei
+- React Icons
+- React Suspense
+- IntersectionObserver API
+- Page Visibility API
