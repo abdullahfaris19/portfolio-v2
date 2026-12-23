@@ -29,7 +29,9 @@ function Footer() {
               to="/"
               className="font-display text-2xl font-bold"
             >
-              FARIS<span className="text-brand">.DEV</span>
+              <span className="font-display font-bold">
+  Abdullah <span className="text-brand">Faris</span>
+</span>
             </Link>
 
             <p className="mt-4 max-w-sm text-sm text-subtle">
