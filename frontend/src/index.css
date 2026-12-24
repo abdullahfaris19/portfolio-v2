@@ -6,6 +6,7 @@
 @import "./styles/three-scene.css";
 @import "./styles/technology.css";
 @import "./styles/projects.css";
+@import "./styles/project-gallery.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {
