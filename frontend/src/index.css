@@ -5,6 +5,7 @@
 @import "./styles/hero.css";
 @import "./styles/three-scene.css";
 @import "./styles/technology.css";
+@import "./styles/projects.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

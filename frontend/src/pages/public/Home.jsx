@@ -12,6 +12,7 @@ import TechnologyStack from '../../components/technology/TechnologyStack'
 import GlassCard from '../../components/ui/GlassCard'
 import SectionHeading from '../../components/ui/SectionHeading'
 import BackendStatus from '../../components/ui/BackendStatus'
+import FeaturedProjects from '../../components/projects/FeaturedProjects'
 
 const skills = [
   {
@@ -100,6 +101,8 @@ function Home() {
 
       {/* New animated technology stack */}
       <TechnologyStack />
+
+      <FeaturedProjects />
 
       {/* Existing development backend status */}
       {import.meta.env.DEV && (
