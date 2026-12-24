@@ -1,0 +1,201 @@
+
+import { useRef } from 'react'
+
+import { Link } from 'react-router-dom'
+
+import { ArrowUpRight } from 'lucide-react'
+
+import gsap from 'gsap'
+
+import {
+  ScrollTrigger,
+} from 'gsap/ScrollTrigger'
+
+import { useGSAP } from '@gsap/react'
+
+import SectionHeading from '../ui/SectionHeading'
+
+import ProjectCard from './ProjectCard'
+
+import {
+  getFeaturedProjects,
+} from '../../data/projects'
+
+gsap.registerPlugin(
+  useGSAP,
+  ScrollTrigger
+)
+
+function FeaturedProjects() {
+  const sectionRef = useRef(null)
+
+  const featuredProjects =
+    getFeaturedProjects()
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia()
+
+      media.add(
+        '(prefers-reduced-motion: no-preference)',
+        () => {
+          gsap.from(
+            '.featured-projects-intro',
+            {
+              y: 35,
+              opacity: 0,
+
+              duration: 0.85,
+              ease: 'power3.out',
+
+              clearProps:
+                'transform,opacity',
+
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 85%',
+                once: true,
+              },
+            }
+          )
+
+          const cards =
+            sectionRef.current.querySelectorAll(
+              '.project-card'
+            )
+
+          cards.forEach((card) => {
+            gsap.fromTo(
+              card,
+              {
+                y: 45,
+                opacity: 0,
+                scale: 0.97,
+              },
+              {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+
+                duration: 0.8,
+                ease: 'power3.out',
+
+                clearProps:
+                  'transform,opacity',
+
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 92%',
+                  once: true,
+                },
+              }
+            )
+          })
+
+          gsap.from(
+            '.featured-projects-footer',
+            {
+              y: 20,
+              opacity: 0,
+
+              duration: 0.65,
+              ease: 'power2.out',
+
+              clearProps:
+                'transform,opacity',
+
+              scrollTrigger: {
+                trigger:
+                  '.featured-projects-footer',
+
+                start: 'top 95%',
+                once: true,
+              },
+            }
+          )
+        }
+      )
+
+      return () => media.revert()
+    },
+    {
+      scope: sectionRef,
+    }
+  )
+
+  if (!featuredProjects.length) {
+    return null
+  }
+
+  return (
+    <section
+      ref={sectionRef}
+      id="featured-projects"
+      className="featured-projects-section section-padding"
+      aria-label="Featured projects"
+    >
+
+      <div
+        className="featured-projects-glow"
+        aria-hidden="true"
+      />
+
+      <div className="site-container featured-projects-container">
+
+        <div className="featured-projects-intro">
+
+          <SectionHeading
+            label="03 / Selected Work"
+            title="Featured"
+            highlight="projects."
+            description="A collection of digital experiences built with creativity, precision and modern technologies."
+          />
+
+        </div>
+
+        <div className="featured-projects-grid">
+
+          {featuredProjects.map(
+            (project, index) => (
+
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                featured
+              />
+
+            )
+          )}
+
+        </div>
+
+        <div className="featured-projects-footer">
+
+          <p>
+            Explore more of my development work.
+          </p>
+
+          <Link
+            to="/projects"
+            className="view-all-projects-button"
+          >
+
+            View All Projects
+
+            <ArrowUpRight
+              size={19}
+              aria-hidden="true"
+            />
+
+          </Link>
+
+        </div>
+
+      </div>
+
+    </section>
+  )
+}
+
+export default FeaturedProjects

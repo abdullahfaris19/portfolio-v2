@@ -175,3 +175,46 @@ categorized technology filtering.
 Technology data is stored separately to
 support future MongoDB and admin dashboard
 integration.
+
+
+## Lesson 10 — Bento Grid and Featured Projects
+
+Implemented a responsive project showcase
+using a premium Bento Grid layout.
+
+### Features
+
+- Centralized project data
+- Dynamic featured project selection
+- Featured project ordering
+- Responsive Bento Grid
+- Reusable project cards
+- Project screenshot support
+- Labelled fallback illustrations
+- Lazy-loaded WebP images
+- GSAP scroll reveal animations
+- Interactive 3D card tilt
+- Mouse-responsive spotlight
+- Image zoom and shine effects
+- Dynamic project status indicators
+- Technology tags
+- Project case study navigation
+- Conditional GitHub and live demo links
+- Light and dark mode compatibility
+- Reduced-motion accessibility
+
+### Components
+
+- FeaturedProjects
+- ProjectCard
+- ProjectPreview
+- ProjectStatus
+
+### Project Images
+
+Project screenshots are stored in:
+
+frontend/public/images/projects/
+
+The project data structure is prepared
+for future MongoDB and CMS integration.
