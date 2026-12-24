@@ -218,3 +218,64 @@ frontend/public/images/projects/
 
 The project data structure is prepared
 for future MongoDB and CMS integration.
+
+
+
+## Lesson 11 — Projects Page and Filtering
+
+Implemented a premium interactive project
+gallery using reusable project components.
+
+### Features
+
+- Responsive Projects page
+- Animated page introduction
+- Dynamic project statistics
+- Real-time project search
+- Category filtering
+- Technology filtering
+- Combined search and filters
+- Featured-first sorting
+- Alphabetical sorting
+- Grid and list layouts
+- Dynamic results counter
+- Removable active filter chips
+- Reset filters functionality
+- Custom empty results state
+- GSAP gallery animations
+- URL-based filter persistence
+- Browser navigation support
+- Light and dark mode compatibility
+- Keyboard accessibility
+- Reduced-motion support
+
+### New Components
+
+- ProjectsHeader
+- ProjectFilters
+- ProjectResults
+- ProjectGallery
+- ProjectsEmptyState
+
+### Hooks and Utilities
+
+- useProjectFilters
+- projectFilters.js
+
+### Reused Components
+
+- ProjectCard
+- ProjectPreview
+- ProjectStatus
+
+### URL Parameters
+
+- q: Search query
+- category: Project category
+- tech: Technology
+- sort: Sorting method
+- view: Gallery layout
+
+The project gallery uses centralized mock
+data and is prepared for future backend
+and CMS integration.
