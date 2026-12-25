@@ -1,153 +1,186 @@
 
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 
 import {
-  ArrowLeft,
   ArrowUpRight,
-  BriefcaseBusiness,
-  Layers,
-  Code2,
-  FolderCode,
+  List,
 } from 'lucide-react'
 
-import { FaGithub } from 'react-icons/fa'
+import {
+  caseStudySections,
+} from '../../data/caseStudies'
 
-import ProjectPreview from '../projects/ProjectPreview'
+function CaseStudyNavigation({ progress }) {
+  const [activeSection, setActiveSection] =
+    useState('overview')
 
-function CaseStudyHero({
-  project,
-  study,
-  index,
-}) {
-  const statistics = [
-    {
-      label: 'Project type',
-      value: study.type,
-      Icon: Layers,
-    },
-    {
-      label: 'My role',
-      value: study.role,
-      Icon: BriefcaseBusiness,
-    },
-    {
-      label: 'Context',
-      value: study.context,
-      Icon: FolderCode,
-    },
-    {
-      label: 'Technologies',
-      value: `${study.stack.length} technologies`,
-      Icon: Code2,
-    },
-  ]
+  useEffect(() => {
+    let frameId = null
+
+    const updateActiveSection = () => {
+      frameId = null
+
+      const headerHeight =
+        parseFloat(
+          getComputedStyle(
+            document.documentElement
+          ).getPropertyValue('--header-height')
+        ) || 112
+
+      const offset = headerHeight + 60
+
+      let currentSection = 'overview'
+
+      for (const section of caseStudySections) {
+        const element =
+          document.getElementById(section.id)
+
+        if (
+          element &&
+          element.getBoundingClientRect().top <= offset
+        ) {
+          currentSection = section.id
+        }
+      }
+
+      setActiveSection(currentSection)
+    }
+
+    const handleScroll = () => {
+      if (frameId !== null) return
+
+      frameId = requestAnimationFrame(
+        updateActiveSection
+      )
+    }
+
+    updateActiveSection()
+
+    window.addEventListener(
+      'scroll',
+      handleScroll,
+      { passive: true }
+    )
+
+    window.addEventListener(
+      'resize',
+      handleScroll
+    )
+
+    return () => {
+      window.removeEventListener(
+        'scroll',
+        handleScroll
+      )
+
+      window.removeEventListener(
+        'resize',
+        handleScroll
+      )
+
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId)
+      }
+    }
+  }, [])
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id)
+
+    if (!element) return
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    element.focus({ preventScroll: true })
+
+    element.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'start',
+    })
+
+    setActiveSection(id)
+  }
 
   return (
-    <header className="case-hero">
+    <aside className="case-sidebar">
 
-      <Link
-        to="/projects"
-        className="case-back-link case-hero-reveal"
+      <nav
+        className="case-navigation"
+        aria-label="Case study sections"
       >
-        <ArrowLeft size={17} aria-hidden="true" />
-        Back to Projects
-      </Link>
 
-      <div className="case-hero-meta case-hero-reveal">
+        <div className="case-navigation-heading">
+          <List size={17} aria-hidden="true" />
+          On this page
+        </div>
 
-        <p className="case-eyebrow">
-          {String(index + 1).padStart(2, '0')}
-          {' / PROJECT CASE STUDY'}
-        </p>
+        <div className="case-nav-progress">
 
-        <span className="case-project-status">
-          <span aria-hidden="true" />
-          {project.status}
-        </span>
+          <div className="case-nav-progress-label">
+            <span>Reading progress</span>
+            <strong>{Math.round(progress)}%</strong>
+          </div>
 
-      </div>
+          <div
+            className="case-nav-progress-track"
+            aria-hidden="true"
+          >
+            <div
+              style={{ width: `${progress}%` }}
+            />
+          </div>
 
-      <h1 className="case-hero-title case-hero-reveal">
-        {project.title}
-      </h1>
+        </div>
 
-      <p className="case-hero-description case-hero-reveal">
-        {study.tagline}
-      </p>
+        <div className="case-navigation-links">
 
-      <div className="case-hero-tags case-hero-reveal">
+          {caseStudySections.map(
+            (section, index) => (
 
-        <span>{project.category}</span>
+              <button
+                key={section.id}
+                type="button"
+                className={
+                  `case-nav-link ${
+                    activeSection === section.id
+                      ? 'is-active'
+                      : ''
+                  }`
+                }
+                aria-current={
+                  activeSection === section.id
+                    ? 'location'
+                    : undefined
+                }
+                onClick={() =>
+                  scrollToSection(section.id)
+                }
+              >
 
-        {(project.technologies || []).map(
-          (technology) => (
-            <span key={technology}>
-              {technology}
-            </span>
-          )
-        )}
+                <span className="case-nav-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
 
-      </div>
+                <span>{section.label}</span>
 
-      {(project.liveUrl || project.githubUrl) && (
+                <ArrowUpRight
+                  size={13}
+                  aria-hidden="true"
+                />
 
-        <div className="case-hero-actions case-hero-reveal">
+              </button>
 
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="case-button case-button-primary"
-            >
-              Live Demo
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          )}
-
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="case-button case-button-secondary"
-            >
-              <FaGithub size={18} aria-hidden="true" />
-              Source Code
-            </a>
+            )
           )}
 
         </div>
 
-      )}
+      </nav>
 
-      <div className="case-hero-preview case-hero-reveal">
-
-        <ProjectPreview project={project} />
-
-      </div>
-
-      <div className="case-stat-grid">
-
-        {statistics.map(
-          ({ label, value, Icon }) => (
-
-            <div
-              key={label}
-              className="case-stat-card case-hero-reveal"
-            >
-              <Icon size={23} aria-hidden="true" />
-              <span>{label}</span>
-              <strong>{value}</strong>
-            </div>
-
-          )
-        )}
-
-      </div>
-
-    </header>
+    </aside>
   )
 }
 
-export default CaseStudyHero
+export default CaseStudyNavigation
