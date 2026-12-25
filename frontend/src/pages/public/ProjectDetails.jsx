@@ -1,19 +1,227 @@
 
-import { useParams } from 'react-router-dom'
+import { useRef } from 'react'
+
 import {
+  Link,
+  useParams,
+} from 'react-router-dom'
+
+import {
+  FolderSearch,
   ArrowLeft,
-  ArrowUpRight,
-  FolderCode,
 } from 'lucide-react'
 
-import { FaGithub } from 'react-icons/fa'
+import gsap from 'gsap'
 
-import Button from '../../components/ui/Button'
-import GlassCard from '../../components/ui/GlassCard'
+import { useGSAP } from '@gsap/react'
+
+import {
+  ScrollTrigger,
+} from 'gsap/ScrollTrigger'
 
 import { projects } from '../../data/projects'
 
-import NotFound from './NotFound'
+import {
+  getCaseStudy,
+} from '../../data/caseStudies'
+
+import useReadingProgress from '../../hooks/useReadingProgress'
+
+import CaseStudyHero from '../../components/case-study/CaseStudyHero'
+
+import CaseStudyNavigation from '../../components/case-study/CaseStudyNavigation'
+
+import CaseStudyOverview from '../../components/case-study/CaseStudyOverview'
+
+import CaseStudyFeatures from '../../components/case-study/CaseStudyFeatures'
+
+import CaseStudyArchitecture from '../../components/case-study/CaseStudyArchitecture'
+
+import CaseStudyGallery from '../../components/case-study/CaseStudyGallery'
+
+import CaseStudyTechStack from '../../components/case-study/CaseStudyTechStack'
+
+import CaseStudyTimeline from '../../components/case-study/CaseStudyTimeline'
+
+import CaseStudyChallenges from '../../components/case-study/CaseStudyChallenges'
+
+import CaseStudyLearning from '../../components/case-study/CaseStudyLearning'
+
+import CaseStudyPagination from '../../components/case-study/CaseStudyPagination'
+
+gsap.registerPlugin(
+  useGSAP,
+  ScrollTrigger
+)
+
+function CaseStudyPage({
+  project,
+  study,
+  index,
+  previous,
+  next,
+}) {
+  const pageRef = useRef(null)
+
+  const progress = useReadingProgress(pageRef)
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia()
+
+      media.add(
+        '(prefers-reduced-motion: no-preference)',
+        () => {
+
+          // Hero entrance animation
+
+          gsap.fromTo(
+            '.case-hero-reveal',
+            {
+              y: 25,
+              opacity: 0,
+            },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.085,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          )
+
+          // Scroll-triggered section animations
+
+          const elements =
+            pageRef.current.querySelectorAll(
+              '.case-reveal'
+            )
+
+          elements.forEach((element) => {
+
+            gsap.fromTo(
+              element,
+              {
+                y: 28,
+                opacity: 0,
+              },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.65,
+                ease: 'power3.out',
+
+                scrollTrigger: {
+                  trigger: element,
+                  start: 'top 92%',
+                  once: true,
+                },
+
+                clearProps: 'transform,opacity',
+              }
+            )
+
+          })
+
+          ScrollTrigger.refresh()
+        }
+      )
+
+      return () => media.revert()
+    },
+    {
+      scope: pageRef,
+    }
+  )
+
+  return (
+    <article
+      ref={pageRef}
+      className="case-study-page"
+    >
+
+      <div
+        className="case-reading-progress"
+        aria-hidden="true"
+      >
+
+        <div
+          style={{
+            transform: `scaleX(${progress / 100})`,
+          }}
+        />
+
+      </div>
+
+      <div
+        className="case-page-background"
+        aria-hidden="true"
+      />
+
+      <div className="site-container case-page-container">
+
+        <CaseStudyHero
+          project={project}
+          study={study}
+          index={index}
+        />
+
+        <div className="case-content-layout">
+
+          <CaseStudyNavigation
+            progress={progress}
+          />
+
+          <div className="case-main-content">
+
+            <CaseStudyOverview
+              study={study}
+            />
+
+            <CaseStudyFeatures
+              features={study.features}
+            />
+
+            <CaseStudyArchitecture
+              architecture={study.architecture}
+              status={study.architectureStatus}
+            />
+
+            <CaseStudyGallery
+              images={study.gallery}
+            />
+
+            <CaseStudyTechStack
+              stack={study.stack}
+            />
+
+            <CaseStudyTimeline
+              timeline={study.timeline}
+            />
+
+            <CaseStudyChallenges
+              challenges={study.challenges}
+            />
+
+            <CaseStudyLearning
+              learning={study.learning}
+            />
+
+          </div>
+
+        </div>
+
+        <CaseStudyPagination
+          previous={previous}
+          next={next}
+        />
+
+      </div>
+
+    </article>
+  )
+}
 
 function ProjectDetails() {
   const { slug } = useParams()
@@ -22,121 +230,93 @@ function ProjectDetails() {
     (item) => item.slug === slug
   )
 
+  const study = getCaseStudy(slug)
+
+  // Invalid project URL
+
   if (!project) {
-    return <NotFound />
-  }
+    return (
+      <section className="site-container case-unavailable">
 
-  return (
-    <section className="site-container section-padding">
-
-      <Button
-        to="/projects"
-        variant="ghost"
-        icon={ArrowLeft}
-        className="mb-8"
-      >
-        Back to Projects
-      </Button>
-
-      <p className="mb-4 font-mono text-sm text-brand">
-        {project.category} / CASE STUDY
-      </p>
-
-      <h1 className="max-w-4xl text-4xl leading-tight md:text-6xl">
-        {project.title}
-      </h1>
-
-      <p className="mt-6 max-w-3xl text-lg text-subtle">
-        {project.description}
-      </p>
-
-      <div className="my-8 flex flex-wrap gap-4">
-
-        {project.liveUrl && (
-          <Button
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            icon={ArrowUpRight}
-          >
-            Live Demo
-          </Button>
-        )}
-
-        {project.githubUrl && (
-          <Button
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            icon={FaGithub}
-          >
-            Source Code
-          </Button>
-        )}
-
-      </div>
-
-      <div className="grid-background mb-10 flex aspect-video items-center justify-center rounded-3xl border border-[var(--color-border)] bg-panel">
-
-        <FolderCode
-          size={80}
-          className="text-brand opacity-60"
+        <FolderSearch
+          size={48}
           aria-hidden="true"
         />
 
-      </div>
+        <h1>Project not found</h1>
 
-      <div className="grid gap-6 md:grid-cols-3">
+        <p>
+          The requested project could not be found.
+        </p>
 
-        <GlassCard className="md:col-span-2">
+        <Link
+          to="/projects"
+          className="case-button case-button-primary"
+        >
+          <ArrowLeft size={17} aria-hidden="true" />
+          Back to Projects
+        </Link>
 
-          <h2 className="mb-5 text-2xl">
-            Project Overview
-          </h2>
+      </section>
+    )
+  }
 
-          <p className="text-subtle">
-            {project.overview}
-          </p>
+  // Future projects without case study content
 
-        </GlassCard>
+  if (!study) {
+    return (
+      <section className="site-container case-unavailable">
 
-        <GlassCard>
+        <FolderSearch
+          size={48}
+          aria-hidden="true"
+        />
 
-          <h2 className="mb-5 text-xl">
-            Project Information
-          </h2>
+        <h1>{project.title}</h1>
 
-          <p className="text-xs text-subtle">
-            STATUS
-          </p>
+        <p>
+          {project.overview || project.description}
+        </p>
 
-          <p className="mb-6 mt-2 text-brand">
-            {project.status}
-          </p>
+        <p>
+          A detailed case study will be added soon.
+        </p>
 
-          <p className="mb-3 text-xs text-subtle">
-            TECHNOLOGIES
-          </p>
+        <Link
+          to="/projects"
+          className="case-button case-button-primary"
+        >
+          <ArrowLeft size={17} aria-hidden="true" />
+          Back to Projects
+        </Link>
 
-          <div className="flex flex-wrap gap-2">
+      </section>
+    )
+  }
 
-            {project.technologies.map((technology) => (
-              <span
-                key={technology}
-                className="rounded-lg bg-page px-3 py-2 font-mono text-xs"
-              >
-                {technology}
-              </span>
-            ))}
+  const availableProjects = projects.filter(
+    (item) => getCaseStudy(item.slug)
+  )
 
-          </div>
+  const index = availableProjects.findIndex(
+    (item) => item.slug === slug
+  )
 
-        </GlassCard>
+  const previous =
+    availableProjects[index - 1] || null
 
-      </div>
+  const next =
+    availableProjects[index + 1] || null
 
-    </section>
+  return (
+    <CaseStudyPage
+      key={slug}
+      project={project}
+      study={study}
+      index={index}
+      previous={previous}
+      next={next}
+    />
   )
 }
 

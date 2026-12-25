@@ -279,3 +279,72 @@ gallery using reusable project components.
 The project gallery uses centralized mock
 data and is prepared for future backend
 and CMS integration.
+
+
+
+## Lesson 12 — Project Case Studies
+
+Implemented dynamic and responsive project
+case study pages for the portfolio.
+
+### Projects
+
+- Inventory and Warehouse Management
+- Velora Coffee
+- Thaibah Center
+- Studio Management System
+
+### Features
+
+- Dynamic slug-based project details
+- Premium animated case study hero
+- Project metadata and technology tags
+- Project overview, problem and solution
+- Feature Bento Grid
+- Development status indicators
+- Dynamic architecture diagrams
+- Screenshot gallery
+- Accessible native dialog image lightbox
+- Keyboard image navigation
+- Technology stack breakdown
+- Development timeline
+- Challenges and solutions
+- Learning outcomes
+- Sticky section navigation
+- Active section tracking
+- Reading progress indicator
+- Previous and next project navigation
+- GSAP scroll-triggered animations
+- Light and dark mode compatibility
+- Reduced-motion support
+- Responsive layouts
+- Invalid project fallback
+- Future case study fallback
+
+### Data Structure
+
+Project summaries remain in projects.js.
+
+Detailed project content is maintained
+in caseStudies.js.
+
+Both data sources are connected using
+the unique project slug.
+
+### Screenshot Assets
+
+Screenshots are stored under:
+
+frontend/public/projects/case-studies/
+
+Gallery entries are configured in
+caseStudies.js after actual screenshots
+are prepared.
+
+### Development Status
+
+Implemented and planned functionality
+are documented separately.
+
+The case study data remains local and
+is prepared for future CMS integration.
