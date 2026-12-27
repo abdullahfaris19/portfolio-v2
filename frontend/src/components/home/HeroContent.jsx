@@ -1,8 +1,10 @@
 
 import { Link } from 'react-router-dom'
+import { profile } from '../../config/profile'
 
 import {
   ArrowUpRight,
+  FileText,
   Mail,
 } from 'lucide-react'
 
@@ -29,7 +31,7 @@ function HeroContent() {
 
       {/* Personal introduction */}
       <p className="hero-eyebrow hero-reveal">
-        Hello, I'm Abdullah Faris
+        Hello, I'm {profile.name}
       </p>
 
       {/* Main heading */}
@@ -85,7 +87,7 @@ function HeroContent() {
         </Link>
 
         <a
-          href="https://github.com/abdullahfaris19"
+          href={profile.socials.github.url}
           target="_blank"
           rel="noopener noreferrer"
           className="hero-secondary-button"
@@ -102,6 +104,17 @@ function HeroContent() {
 
       </div>
 
+      <Link
+  to="/about#professional-profile"
+  className="hero-cv-link"
+>
+  <FileText size={18} aria-hidden="true" />
+
+  View CV
+
+  <ArrowUpRight size={16} aria-hidden="true" />
+</Link>
+
       {/* Social links */}
       <div className="hero-socials hero-reveal">
 
@@ -115,7 +128,7 @@ function HeroContent() {
         />
 
         <a
-          href="https://github.com/abdullahfaris19"
+          href={profile.socials.github.url}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile"
@@ -128,7 +141,7 @@ function HeroContent() {
         </a>
 
         <a
-          href="https://www.linkedin.com/in/abdullah-faris-ab3553338"
+          href={profile.socials.linkedin.url}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"
@@ -146,6 +159,7 @@ function HeroContent() {
           className="hero-social-link"
         >
           <Mail
+            to="/about#contact"
             size={21}
             aria-hidden="true"
           />

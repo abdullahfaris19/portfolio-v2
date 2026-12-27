@@ -10,6 +10,7 @@
 @import "./styles/case-study.css";
 @import './styles/about.css';
 @import './styles/experience.css';
+@import './styles/profile.css';
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

@@ -9,7 +9,8 @@ import {
   FaLinkedin,
 } from 'react-icons/fa'
 
-import { profile } from '../../data/profile'
+
+import { profile } from '../../config/profile'
 
 function AboutContact() {
   return (
@@ -26,7 +27,7 @@ function AboutContact() {
 
           <p className="about-eyebrow">
             <span />
-            08 / Get in touch
+            09 / Get in touch
           </p>
 
           <h2 id="about-contact-title">
@@ -54,7 +55,7 @@ function AboutContact() {
           </a>
 
           <a
-            href={profile.socialLinks.github}
+            href={profile.socials.github.url}
             target="_blank"
             rel="noopener noreferrer"
             className="about-button about-button-secondary"
@@ -64,7 +65,7 @@ function AboutContact() {
           </a>
 
           <a
-            href={profile.socialLinks.linkedin}
+            href={profile.socials.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
             className="about-button about-button-secondary"
