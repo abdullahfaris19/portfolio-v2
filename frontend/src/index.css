@@ -11,6 +11,7 @@
 @import './styles/about.css';
 @import './styles/experience.css';
 @import './styles/profile.css';
+@import './styles/contact.css';
 
 /* Connect our design tokens to Tailwind */
 @theme inline {
