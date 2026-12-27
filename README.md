@@ -552,3 +552,71 @@ size limits, rate limiting and utility classes.
 ### Database
 
 MongoDB Atlas integration is planned for Lesson 19.
+
+
+## MongoDB Atlas Integration
+
+Portfolio V2.0 uses MongoDB Atlas as its cloud database
+and Mongoose as its Object Data Modeling library.
+
+### Database Features
+
+- Secure environment-based database configuration
+- Centralized Mongoose connection management
+- Configurable connection pooling
+- Database connection timeout handling
+- Database health and readiness checks
+- Graceful database disconnection
+- Automated database unit tests
+- Independent live database diagnostics
+- Frontend API and database status monitoring
+
+### Environment Variables
+
+| Variable | Description |
+|---|---|
+| MONGODB_URI | MongoDB Atlas connection URI |
+| MONGODB_DB_NAME | Application database name |
+| MONGODB_MAX_POOL_SIZE | Maximum connection pool size |
+| MONGODB_SERVER_SELECTION_TIMEOUT_MS | Connection timeout |
+
+Create backend/.env using backend/.env.example.
+
+Never commit actual database credentials.
+
+### Database Health Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | API health and database connection status |
+| GET | /api/health/ready | Database reachability and API readiness |
+
+The readiness endpoint returns HTTP 200 when the
+database is ready and HTTP 503 when unavailable.
+
+### Database Diagnostics
+
+Run a live MongoDB connection check:
+
+```bash
+npm run db:check
+```
+
+Run automated backend tests:
+
+```bash
+npm run test:backend
+```
+
+Automated tests do not require a live MongoDB connection.
+
+### Database Security
+
+- Database credentials are stored in ignored .env files.
+- Database users should follow least-privilege access.
+- MongoDB Atlas network access should be restricted.
+- Sensitive connection strings must not appear in logs.
+
+### Development Progress
+
+Lesson 19: MongoDB Atlas integration.

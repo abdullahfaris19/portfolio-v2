@@ -11,7 +11,8 @@
     "lint": "npm run lint --prefix frontend",
     "start": "npm run start --prefix backend",
     "install:all": "npm ci --prefix frontend && npm ci --prefix backend",
-    "test:backend": "npm run test --prefix backend"
+    "test:backend": "npm run test --prefix backend",
+    "db:check": "npm run db:check --prefix backend"
   },
   "repository": {
     "type": "git",

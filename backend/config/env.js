@@ -50,6 +50,35 @@ const envSchema = z.object({
     .int()
     .positive()
     .default(200),
+
+  MONGODB_URI: z
+    .string()
+    .default('')
+    .refine(
+      (value) =>
+        value === '' ||
+        /^mongodb(\+srv)?:\/\//.test(value),
+      'Invalid MongoDB connection string'
+    ),
+
+  MONGODB_DB_NAME: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]+$/)
+    .default('portfolio_v2'),
+
+  MONGODB_MAX_POOL_SIZE: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(100)
+    .default(10),
+
+  MONGODB_SERVER_SELECTION_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .min(1000)
+    .max(60000)
+    .default(10000),
 })
 
 const result = envSchema.safeParse(process.env)
