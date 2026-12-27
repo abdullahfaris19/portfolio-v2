@@ -1,8 +1,10 @@
+import { Router } from 'express'
 
-import express from 'express'
-import { getHealth } from '../controllers/healthController.js'
+import {
+  getHealth,
+} from '../controllers/healthController.js'
 
-const router = express.Router()
+const router = Router()
 
 router.get('/', getHealth)
 

@@ -1,72 +1,96 @@
+import app from './app.js'
 
-import express from 'express'
-import cors from 'cors'
-import dotenv from 'dotenv'
-import helmet from 'helmet'
-import morgan from 'morgan'
+import { env } from './config/env.js'
 
-import healthRoutes from './routes/healthRoutes.js'
+let server
 
-import {
-  notFound,
-  errorHandler,
-} from './middleware/errorMiddleware.js'
+let isShuttingDown = false
 
-dotenv.config()
-
-const app = express()
-
-const PORT = process.env.PORT || 5000
-
-const CLIENT_URL =
-  process.env.CLIENT_URL || 'http://localhost:5173'
-
-// Security headers
-app.use(helmet())
-
-// Frontend communication
-app.use(
-  cors({
-    origin: CLIENT_URL,
-    credentials: true,
+function startServer() {
+  server = app.listen(env.PORT, () => {
+    console.log('')
+    console.log('-----------------------------------')
+    console.log('Portfolio V2.0 Backend')
+    console.log('-----------------------------------')
+    console.log(`Server: http://localhost:${env.PORT}`)
+    console.log(`Environment: ${env.NODE_ENV}`)
+    console.log(`Frontend: ${env.CLIENT_URL}`)
+    console.log(`Process ID: ${process.pid}`)
+    console.log('-----------------------------------')
+    console.log('')
   })
-)
 
-// Parse JSON requests
-app.use(express.json({ limit: '1mb' }))
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(
+        `Port ${env.PORT} is already in use.`
+      )
+    } else {
+      console.error('Server error:', error)
+    }
 
-app.use(express.urlencoded({
-  extended: true,
-  limit: '1mb',
-}))
-
-// Development logging
-if (process.env.NODE_ENV !== 'production') {
-  app.use(morgan('dev'))
+    process.exit(1)
+  })
 }
 
-// Root endpoint
-app.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Welcome to Portfolio V2.0 Backend',
-    version: '1.0.0',
+function shutdown(signal, exitCode = 0) {
+  if (isShuttingDown) {
+    return
+  }
+
+  isShuttingDown = true
+
+  console.log('')
+  console.log(`${signal} received.`)
+  console.log('Shutting down server...')
+
+  if (!server) {
+    process.exit(exitCode)
+    return
+  }
+
+  const timeout = setTimeout(() => {
+    console.error('Shutdown timeout exceeded.')
+
+    process.exit(1)
+  }, 10000)
+
+  timeout.unref()
+
+  server.close((error) => {
+    clearTimeout(timeout)
+
+    if (error) {
+      console.error('Shutdown error:', error)
+
+      process.exit(1)
+      return
+    }
+
+    console.log('Server closed successfully.')
+
+    process.exit(exitCode)
   })
+}
+
+process.on('SIGINT', () => {
+  shutdown('SIGINT')
 })
 
-// API routes
-app.use('/api/health', healthRoutes)
-
-// Error handling
-app.use(notFound)
-app.use(errorHandler)
-
-// Start server
-app.listen(PORT, () => {
-  console.log('-----------------------------------')
-  console.log('Portfolio V2.0 Backend')
-  console.log(`Server: http://localhost:${PORT}`)
-  console.log(`Environment: ${process.env.NODE_ENV}`)
-  console.log(`Frontend: ${CLIENT_URL}`)
-  console.log('-----------------------------------')
+process.on('SIGTERM', () => {
+  shutdown('SIGTERM')
 })
+
+process.on('unhandledRejection', (error) => {
+  console.error('Unhandled rejection:', error)
+
+  shutdown('Unhandled rejection', 1)
+})
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught exception:', error)
+
+  shutdown('Uncaught exception', 1)
+})
+
+startServer()

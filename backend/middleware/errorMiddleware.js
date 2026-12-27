@@ -1,33 +1,89 @@
+import ApiError from '../utils/ApiError.js'
 
-export const notFound = (req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route not found: ${req.originalUrl}`,
-  })
+import {
+  isDevelopment,
+  isTest,
+} from '../config/env.js'
+
+export function notFound(req, res, next) {
+  next(
+    new ApiError(
+      404,
+      `Route not found: ${req.method} ${req.path}`
+    )
+  )
 }
 
-export const errorHandler = (err, req, res, next) => {
-  console.error(err)
-
+export function errorHandler(
+  error,
+  req,
+  res,
+  next
+) {
   if (res.headersSent) {
-    return next(err)
+    return next(error)
   }
 
-  const candidate = err.statusCode || err.status || 500
+  let statusCode =
+    error.statusCode ||
+    error.status ||
+    500
 
-  const statusCode =
-    Number.isInteger(candidate) &&
-    candidate >= 400 &&
-    candidate <= 599
-      ? candidate
-      : 500
+  if (
+    !Number.isInteger(statusCode) ||
+    statusCode < 400 ||
+    statusCode > 599
+  ) {
+    statusCode = 500
+  }
 
-  res.status(statusCode).json({
+  let message =
+    error.message ||
+    'Internal server error.'
+
+  let errors =
+    Array.isArray(error.errors)
+      ? error.errors
+      : []
+
+  // Invalid JSON request body
+  if (error.type === 'entity.parse.failed') {
+    statusCode = 400
+    message = 'Invalid JSON request body.'
+    errors = []
+  }
+
+  // Request body exceeds configured limit
+  if (error.type === 'entity.too.large') {
+    statusCode = 413
+    message = 'Request body is too large.'
+    errors = []
+  }
+
+  if (statusCode >= 500) {
+    if (!isTest) {
+      console.error(
+        `[${req.method}] ${req.path}`,
+        error
+      )
+    }
+
+    if (!isDevelopment) {
+      message = 'Internal server error.'
+      errors = []
+    }
+  }
+
+  const response = {
     success: false,
-    message:
-      statusCode >= 500 &&
-      process.env.NODE_ENV === 'production'
-        ? 'Internal server error'
-        : err.message || 'Something went wrong',
-  })
+    statusCode,
+    message,
+    errors,
+  }
+
+  if (isDevelopment) {
+    response.stack = error.stack
+  }
+
+  return res.status(statusCode).json(response)
 }
