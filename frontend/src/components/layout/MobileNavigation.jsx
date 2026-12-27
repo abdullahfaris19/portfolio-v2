@@ -8,6 +8,8 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
+import { profile } from '../../config/profile'
+
 gsap.registerPlugin(useGSAP)
 
 const navigation = [
@@ -165,7 +167,7 @@ function MobileNavigation({ isOpen, onClose }) {
         <div className="flex flex-wrap gap-3">
 
           <a
-            href="https://github.com/abdullahfaris19"
+            href={profile.socials.github.url}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
@@ -176,7 +178,7 @@ function MobileNavigation({ isOpen, onClose }) {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/abdullah-faris-ab3553338"
+            href={profile.socials.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}

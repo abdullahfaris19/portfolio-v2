@@ -428,3 +428,51 @@ Experience records are currently stored locally and structured for future backen
 ### Privacy
 
 Private internship repository links and confidential business information are not included in the public portfolio.
+
+## Lesson 15 — CV and Social Links
+
+Implemented a professional profile section within the existing About page.
+
+### Features
+
+- Downloadable PDF curriculum vitae.
+- Native PDF resume preview modal.
+- Animated CSS document illustration.
+- PDF availability and file signature checking.
+- Resume file metadata and availability indicators.
+- GitHub and LinkedIn profile cards.
+- Email integration and clipboard functionality.
+- Optional Fiverr profile support.
+- Centralized personal profile configuration.
+- GSAP and ScrollTrigger entrance animations.
+- Responsive light and dark mode support.
+- Keyboard accessibility and reduced-motion support.
+- Graceful handling of unavailable resume files.
+
+### Configuration
+
+`frontend/src/config/profile.js`
+
+Personal profile information, resume settings and social links are maintained through a centralized configuration file.
+
+### Resume location
+
+`frontend/public/documents/abdullah-faris-cv.pdf`
+
+Replace this file to update the downloadable resume.
+
+### Route
+
+`/#/about#professional-profile`
+
+### Feature branch
+
+`feature/cv-social-links`
+
+### Technologies
+
+React, GSAP, ScrollTrigger, Lucide React, React Icons, CSS, Fetch API, Clipboard API and the native HTML dialog element.
+
+### Future integration
+
+Profile and resume configuration will be connected to the backend and admin dashboard in upcoming lessons.

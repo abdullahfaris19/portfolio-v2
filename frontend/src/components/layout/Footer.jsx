@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { Mail, ArrowUp } from 'lucide-react'
+import { profile } from '../../config/profile'
 
 function Footer() {
   const year = new Date().getFullYear()
@@ -68,7 +69,7 @@ function Footer() {
             <div className="flex items-center gap-4 text-subtle">
 
               <a
-                href="https://github.com/abdullahfaris19"
+                href={profile.socials.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
@@ -78,7 +79,7 @@ function Footer() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/abdullah-faris-ab3553338"
+                href={profile.socials.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
@@ -88,7 +89,8 @@ function Footer() {
               </a>
 
               <Link
-                to="/about"
+                
+                to={`mailto:${profile.email}`}
                 aria-label="Contact me"
                 className="hover:text-brand"
               >
@@ -103,7 +105,7 @@ function Footer() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-6">
 
           <p className="text-xs text-subtle">
-            © {year} Mohammadu Faris Abdulla.
+            © {year} {profile.name}.
             All rights reserved.
           </p>
 

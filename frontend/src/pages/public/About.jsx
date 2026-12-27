@@ -15,6 +15,7 @@ import StrengthsGrid from '../../components/about/StrengthsGrid'
 
 import EducationTimeline from '../../components/about/EducationTimeline'
 import ExperienceTimeline from '../../components/experience/ExperienceTimeline'
+import ProfessionalProfile from '../../components/profile/ProfessionalProfile'
 
 import Qualifications from '../../components/about/Qualifications'
 
@@ -212,6 +213,8 @@ if (
 <Qualifications />
 
 <CareerGoals />
+
+<ProfessionalProfile />
 
 <AboutContact />
 
