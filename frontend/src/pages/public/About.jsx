@@ -21,7 +21,7 @@ import Qualifications from '../../components/about/Qualifications'
 
 import CareerGoals from '../../components/about/CareerGoals'
 
-import AboutContact from '../../components/about/AboutContact'
+import ContactSection from '../../components/contact/ContactSection'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -216,8 +216,7 @@ if (
 
 <ProfessionalProfile />
 
-<AboutContact />
-
+<ContactSection />
       </div>
 
     </div>

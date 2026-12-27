@@ -476,3 +476,18 @@ React, GSAP, ScrollTrigger, Lucide React, React Icons, CSS, Fetch API, Clipboard
 ### Future integration
 
 Profile and resume configuration will be connected to the backend and admin dashboard in upcoming lessons.
+
+### Contact Form
+
+- Responsive contact form with reusable components.
+- Client-side validation and accessible error messages.
+- Inquiry categories for internships, employment,
+  freelance projects and collaborations.
+- Message character counter and submission loading state.
+- GSAP animations and light/dark theme support.
+- Centralized professional contact information.
+- Simulated contact service for frontend development.
+- Express API and MongoDB integration planned for Lesson 25.
+
+Note: Contact form submissions are currently simulated.
+No messages are transmitted or stored.
