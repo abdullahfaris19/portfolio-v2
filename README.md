@@ -491,3 +491,17 @@ Profile and resume configuration will be connected to the backend and admin dash
 
 Note: Contact form submissions are currently simulated.
 No messages are transmitted or stored.
+
+### Motion and Animation System
+
+- GSAP-powered page entrance transitions.
+- Global scroll progress indicator.
+- Floating back-to-top button with circular progress.
+- Reusable scroll reveal component.
+- Centralized animation configuration.
+- Route-aware scroll management.
+- Browser history scroll restoration.
+- Reduced-motion accessibility support.
+- Responsive light and dark theme styling.
+- Animation and event listener cleanup.
+- RequestAnimationFrame-based scroll updates.

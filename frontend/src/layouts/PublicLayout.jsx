@@ -4,7 +4,15 @@ import { Outlet } from 'react-router-dom'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 
+import ScrollProgress from '../components/motion/ScrollProgress'
+import BackToTop from '../components/motion/BackToTop'
+import PageTransition from '../components/motion/PageTransition'
+
+import useScrollProgress from '../hooks/useScrollProgress'
+
 function PublicLayout() {
+  const { progress, scrollY } = useScrollProgress()
+
   return (
     <div className="flex min-h-screen flex-col bg-page text-foreground">
 
@@ -22,6 +30,7 @@ function PublicLayout() {
         Skip to main content
       </a>
 
+        <ScrollProgress progress={progress} />
       <Header />
 
       <main
@@ -29,10 +38,17 @@ function PublicLayout() {
         tabIndex={-1}
         className="flex-1 outline-none"
       >
-        <Outlet />
+        <PageTransition>
+  <Outlet />
+</PageTransition>
       </main>
 
       <Footer />
+
+<BackToTop
+  progress={progress}
+  scrollY={scrollY}
+/>
 
     </div>
   )
