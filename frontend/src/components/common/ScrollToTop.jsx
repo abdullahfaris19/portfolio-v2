@@ -1,48 +1,133 @@
+import {
+  useLayoutEffect,
+  useRef,
+} from 'react'
 
-import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import {
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom'
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+const scrollPositions = new Map()
 
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
+const MAX_SAVED_POSITIONS = 100
 
-    if (hash) {
-      const frame = requestAnimationFrame(() => {
-        const sectionId = hash.slice(1)
+function saveScrollPosition(key) {
+  scrollPositions.delete(key)
 
-        const section =
-          document.getElementById(sectionId)
+  scrollPositions.set(
+    key,
+    window.scrollY
+  )
 
-        if (section) {
-          section.scrollIntoView({
-            behavior: reducedMotion
-              ? 'instant'
-              : 'smooth',
+  if (
+    scrollPositions.size >
+    MAX_SAVED_POSITIONS
+  ) {
+    const oldestKey =
+      scrollPositions.keys().next().value
+
+    scrollPositions.delete(oldestKey)
+  }
+}
+
+export default function ScrollToTop() {
+  const {
+    pathname,
+    hash,
+    key,
+  } = useLocation()
+
+  const navigationType = useNavigationType()
+
+  const previousLocationRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const previousRestoration =
+      window.history.scrollRestoration
+
+    window.history.scrollRestoration = 'manual'
+
+    return () => {
+      window.history.scrollRestoration =
+        previousRestoration
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+
+    const previous = previousLocationRef.current
+
+previousLocationRef.current = {
+  pathname,
+  hash,
+}
+
+if (
+  previous &&
+  previous.pathname === pathname &&
+  previous.hash === hash &&
+  navigationType !== 'POP'
+) {
+  return
+}
+
+    let frameId = null
+
+    function restoreScroll() {
+      if (hash) {
+        let targetId = hash.slice(1)
+
+        try {
+          targetId = decodeURIComponent(targetId)
+        } catch {
+          // Keep the original ID if decoding fails.
+        }
+
+        const target =
+          document.getElementById(targetId)
+
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'instant',
             block: 'start',
           })
-        } else {
-          window.scrollTo({
-            top: 0,
-            behavior: 'instant',
-          })
-        }
-      })
 
-      return () => cancelAnimationFrame(frame)
+          return
+        }
+      }
+
+      const savedPosition =
+        navigationType === 'POP'
+          ? scrollPositions.get(key)
+          : undefined
+
+      window.scrollTo({
+        top: savedPosition ?? 0,
+        left: 0,
+        behavior: 'instant',
+      })
     }
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    })
-  }, [pathname, hash])
+    restoreScroll()
+
+    frameId = window.requestAnimationFrame(
+      restoreScroll
+    )
+
+    return () => {
+      saveScrollPosition(key)
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId)
+      }
+    }
+  }, [
+    pathname,
+    hash,
+    key,
+    navigationType,
+  ])
 
   return null
 }
-
-export default ScrollToTop
