@@ -420,3 +420,59 @@ test('API exposes rate limit headers', async () => {
 
   await response.json()
 })
+
+
+// ========================================
+// DATABASE HEALTH STATUS
+// ========================================
+
+test('Health endpoint includes database status', async () => {
+  const response = await fetch(
+    `${baseURL}/api/health`
+  )
+
+  const body = await response.json()
+
+  assert.equal(response.status, 200)
+
+  assert.equal(
+    body.data.database.connected,
+    false
+  )
+
+  assert.equal(
+    body.data.database.status,
+    'disconnected'
+  )
+})
+
+// ========================================
+// DATABASE READINESS
+// ========================================
+
+test('Readiness returns 503 when database is disconnected', async () => {
+  const response = await fetch(
+    `${baseURL}/api/health/ready`
+  )
+
+  const body = await response.json()
+
+  assert.equal(response.status, 503)
+
+  assert.equal(body.success, false)
+
+  assert.equal(
+    body.data.status,
+    'unavailable'
+  )
+
+  assert.equal(
+    body.data.database.connected,
+    false
+  )
+
+  assert.equal(
+    body.data.database.reachable,
+    false
+  )
+})

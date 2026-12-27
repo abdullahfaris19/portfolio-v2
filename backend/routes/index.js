@@ -16,8 +16,10 @@ router.get('/', (req, res) => {
         version: '1.0.0',
 
         endpoints: {
-          health: '/api/health',
-        },
+  health: '/api/health',
+
+  readiness: '/api/health/ready',
+},
       },
       'Welcome to Portfolio V2.0 API'
     )
