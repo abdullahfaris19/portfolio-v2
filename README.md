@@ -691,3 +691,85 @@ Database credentials must never be committed.
 ### Development Progress
 
 Lesson 20: Database models.
+
+## Project REST API
+
+The Project API provides public portfolio content
+and administrative project management operations.
+
+### Public Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/projects | Published projects |
+| GET | /api/projects/featured | Featured projects |
+| GET | /api/projects/:slug | Project details |
+
+### Administrative Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/admin/projects | List all projects |
+| GET | /api/admin/projects/:id | Project details |
+| POST | /api/admin/projects | Create draft |
+| PATCH | /api/admin/projects/:id | Update project |
+| PATCH | /api/admin/projects/:id/publish | Publish |
+| PATCH | /api/admin/projects/:id/archive | Archive |
+| PATCH | /api/admin/projects/:id/draft | Return to draft |
+| DELETE | /api/admin/projects/:id | Delete archived project |
+
+### API Features
+
+- Zod request validation
+- Mongoose document validation
+- Search and category filtering
+- Pagination and sorting
+- Featured project retrieval
+- Duplicate slug handling
+- Draft, published and archived content states
+- Optimistic concurrency protection
+- Explicit public field selection
+- Protected administrative endpoints
+
+### Temporary Development Security
+
+Administrative routes are disabled outside
+development and isolated automated tests.
+
+Development requests require a local connection
+and a valid X-Dev-Admin-Key header.
+
+The key must never be committed or exposed
+to the frontend.
+
+Full administrator authentication will be
+implemented in Lesson 23.
+
+### Testing
+
+Run automated backend tests:
+
+```bash
+npm run test:backend
+```
+
+Verify database connectivity:
+
+```bash
+npm run db:check
+```
+
+Run live Project API verification:
+
+```bash
+npm run api:check
+```
+
+The live API diagnostic creates and removes
+temporary development data.
+
+Do not run it against production databases.
+
+### Development Progress
+
+Lesson 21: Project CRUD REST API.

@@ -204,7 +204,10 @@ const projectSchema = new Schema(
     },
   },
 
-  schemaOptions('projects')
+  {
+  ...schemaOptions('projects'),
+  optimisticConcurrency: true,
+}
 )
 
 // ========================================
@@ -215,6 +218,13 @@ projectSchema.pre('validate', function () {
   if (!this.slug && this.title) {
     this.slug = createSlug(this.title)
   }
+
+  if (this.slug === 'featured') {
+  this.invalidate(
+    'slug',
+    'This project slug is reserved.'
+  )
+}
 
   if (
     this.startDate &&
