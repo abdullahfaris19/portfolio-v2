@@ -505,3 +505,50 @@ No messages are transmitted or stored.
 - Responsive light and dark theme styling.
 - Animation and event listener cleanup.
 - RequestAnimationFrame-based scroll updates.
+
+
+
+## Backend Architecture
+
+The backend is built with Node.js and Express.js
+using a modular REST API architecture.
+
+### Backend Features
+
+- Centralized environment validation using Zod.
+- Standardized API responses and errors.
+- Global error-handling middleware.
+- Helmet HTTP security headers.
+- Configurable CORS origin validation.
+- API rate limiting.
+- Request body size protection.
+- Centralized API routing.
+- Graceful server shutdown.
+- Native Node.js watch mode.
+- Automated integration and unit testing.
+
+### Available API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | / | Backend welcome response |
+| GET | /api | API information |
+| GET | /api/health | Application health status |
+
+### Backend Testing
+
+Run from the project root:
+
+npm run test:backend
+
+Run from the backend directory:
+
+npm test
+
+The test suite covers API responses, CORS,
+security headers, malformed requests, request
+size limits, rate limiting and utility classes.
+
+### Database
+
+MongoDB Atlas integration is planned for Lesson 19.
