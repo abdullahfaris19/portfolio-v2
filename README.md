@@ -620,3 +620,74 @@ Automated tests do not require a live MongoDB connection.
 ### Development Progress
 
 Lesson 19: MongoDB Atlas integration.
+
+
+## Database Models
+
+Portfolio V2.0 uses Mongoose schemas to manage
+dynamic portfolio content in MongoDB Atlas.
+
+### Collections
+
+| Collection | Purpose |
+|---|---|
+| projects | Portfolio projects and case studies |
+| skills | Technical skills and categories |
+| experiences | Professional experience and internships |
+| educations | Academic qualifications |
+| users | Administrator accounts |
+| messages | Contact form submissions |
+| profiles | Personal information and website settings |
+
+### Model Features
+
+- Schema-level field validation
+- Automatic creation and update timestamps
+- Unique project and skill slugs
+- Unique administrator email addresses
+- Draft, published and archived content states
+- Reusable media metadata schemas
+- Project references in experience records
+- Configurable content display order
+- Sensitive administrator field protection
+- Database indexes for common queries
+
+### Database Commands
+
+Check MongoDB connectivity:
+
+```bash
+npm run db:check
+```
+
+Initialize collections and verify database operations:
+
+```bash
+npm run db:models
+```
+
+Run automated backend tests:
+
+```bash
+npm run test:backend
+```
+
+The live model diagnostic creates a temporary draft
+project, verifies CRUD operations and removes the
+diagnostic record.
+
+Run it only against the development database.
+
+### Security
+
+Administrator authentication and password hashing
+will be implemented in Lesson 23.
+
+Public API endpoints must return only approved
+public fields and published content.
+
+Database credentials must never be committed.
+
+### Development Progress
+
+Lesson 20: Database models.
