@@ -9,6 +9,7 @@
 @import "./styles/project-gallery.css";
 @import "./styles/case-study.css";
 @import './styles/about.css';
+@import './styles/experience.css';
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

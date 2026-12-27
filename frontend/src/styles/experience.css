@@ -1,0 +1,1022 @@
+
+/* ========================================
+   LESSON 14 - EXPERIENCE TIMELINE
+======================================== */
+
+.experience-section {
+  position: relative;
+  scroll-margin-top: 24px;
+}
+
+/* ========================================
+   TIMELINE
+======================================== */
+
+.experience-timeline {
+  position: relative;
+}
+
+.experience-timeline-track {
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 25px;
+
+  width: 2px;
+
+  background: var(--color-border);
+  border-radius: 999px;
+
+  pointer-events: none;
+}
+
+.experience-timeline-fill {
+  position: absolute;
+  inset: 0;
+
+  background: var(--color-accent);
+  border-radius: inherit;
+
+  transform-origin: top;
+  box-shadow: var(--shadow-glow);
+}
+
+.experience-timeline-list {
+  display: grid;
+  gap: 30px;
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.experience-timeline-item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    52px minmax(0, 1fr);
+
+  align-items: start;
+  gap: 28px;
+}
+
+.experience-timeline-marker {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  background: var(--color-surface);
+  color: var(--color-accent);
+
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+
+  box-shadow: var(--shadow-glow);
+}
+
+.experience-card-wrapper {
+  min-width: 0;
+}
+
+/* ========================================
+   EXPERIENCE CARD
+======================================== */
+
+.experience-card {
+  min-width: 0;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.experience-card:hover,
+.experience-card.is-expanded {
+  border-color: var(--color-accent);
+}
+
+.experience-card-summary {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.experience-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.experience-organization-logo {
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background: var(--color-glow);
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.experience-organization-logo span {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+
+  color: var(--color-accent);
+}
+
+.experience-organization-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.experience-role-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-role-info h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.25;
+
+  color: var(--color-text);
+}
+
+.experience-role-info p {
+  margin-top: 7px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: var(--color-accent);
+}
+
+/* ========================================
+   STATUS
+======================================== */
+
+.experience-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.experience-status-completed {
+  background: var(--color-glow);
+  color: var(--color-accent);
+}
+
+.experience-status-ongoing {
+  background: rgba(96, 165, 250, 0.09);
+  color: #93c5fd;
+}
+
+[data-theme='light']
+.experience-status-ongoing {
+  background: rgba(29, 78, 216, 0.07);
+  color: #1d4ed8;
+}
+
+.experience-status-planned {
+  background: var(--color-background);
+  color: var(--color-muted);
+}
+
+/* ========================================
+   EXPERIENCE INFORMATION
+======================================== */
+
+.experience-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+
+  margin-top: 25px;
+}
+
+.experience-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.experience-meta svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.experience-program {
+  margin-top: 22px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  color: var(--color-text);
+}
+
+.experience-description {
+  margin-top: 12px;
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   RELATED PROJECT
+======================================== */
+
+.experience-project {
+  display: grid;
+
+  grid-template-columns:
+    52px minmax(0, 1fr);
+
+  align-items: start;
+  gap: 18px;
+
+  margin-top: 26px;
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      var(--color-glow),
+      transparent 70%
+    ),
+    var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.experience-project-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  background: var(--color-glow);
+
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
+  color: var(--color-accent);
+}
+
+.experience-project-content {
+  min-width: 0;
+}
+
+.experience-small-label {
+  display: block;
+
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  color: var(--color-accent);
+}
+
+.experience-project h4 {
+  margin-top: 10px;
+
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.35;
+}
+
+.experience-project-type {
+  display: block;
+
+  margin-top: 7px;
+
+  font-size: 12px;
+  color: var(--color-accent);
+}
+
+.experience-project p {
+  margin-top: 14px;
+
+  font-size: 13px;
+  line-height: 1.85;
+
+  color: var(--color-muted);
+}
+
+.experience-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 44px;
+  margin-top: 10px;
+
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color 200ms ease;
+}
+
+.experience-project-link svg {
+  transition: transform 250ms ease;
+}
+
+.experience-project-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.experience-project-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   TECHNOLOGY BADGES
+======================================== */
+
+.experience-technology-section {
+  margin-top: 28px;
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 15px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-technologies li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background: var(--color-background);
+
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.experience-technologies li > svg,
+.experience-tech-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+
+  color: var(--color-accent);
+}
+
+/* ========================================
+   EXPAND AND COLLAPSE
+======================================== */
+
+.experience-expand-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 50px;
+
+  padding: 13px 18px;
+  margin-top: 30px;
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--color-text);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.experience-expand-button:hover {
+  background: var(--color-glow);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.experience-expand-button svg {
+  color: var(--color-accent);
+
+  transition: transform 350ms ease;
+}
+
+.experience-card.is-expanded
+.experience-expand-button svg {
+  transform: rotate(180deg);
+}
+
+.experience-expand-panel {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.experience-expand-panel[hidden] {
+  display: none !important;
+}
+
+.experience-details {
+  display: grid;
+  gap: 34px;
+
+  padding:
+    0
+    clamp(24px, 4vw, 40px)
+    clamp(24px, 4vw, 40px);
+}
+
+.experience-detail-section {
+  padding-top: 30px;
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 22px;
+}
+
+.experience-detail-heading > svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.experience-detail-heading h4 {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.4;
+}
+
+/* ========================================
+   RESPONSIBILITIES
+======================================== */
+
+.experience-responsibility-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.experience-responsibility-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 19px;
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.experience-responsibility-card > svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+
+  color: var(--color-accent);
+}
+
+.experience-responsibility-card > div {
+  min-width: 0;
+}
+
+.experience-responsibility-card h5 {
+  margin-bottom: 9px;
+
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.experience-responsibility-card p {
+  font-size: 12px;
+  line-height: 1.85;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   MILESTONE PROGRESS
+======================================== */
+
+.experience-progress-panel {
+  padding: 20px;
+  margin-bottom: 30px;
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.experience-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.experience-progress-header p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.experience-progress-header span {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.experience-progress-header strong {
+  font-family: var(--font-heading);
+  font-size: 28px;
+
+  color: var(--color-accent);
+}
+
+.experience-progress-track {
+  height: 7px;
+
+  overflow: hidden;
+
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.experience-progress-fill {
+  height: 100%;
+
+  background: var(--color-accent);
+  border-radius: inherit;
+
+  transform-origin: left;
+  transition: width 400ms ease;
+}
+
+/* ========================================
+   DEVELOPMENT MILESTONES
+======================================== */
+
+.experience-milestones {
+  position: relative;
+
+  display: grid;
+  gap: 22px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-milestones::before {
+  content: '';
+
+  position: absolute;
+
+  top: 17px;
+  bottom: 17px;
+  left: 16px;
+
+  width: 1px;
+
+  background: var(--color-border);
+}
+
+.experience-milestone {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    34px minmax(0, 1fr);
+
+  align-items: start;
+  gap: 15px;
+}
+
+.experience-milestone-marker {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.experience-milestone-marker.is-completed {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.experience-milestone-marker.is-ongoing {
+  color: #93c5fd;
+}
+
+[data-theme='light']
+.experience-milestone-marker.is-ongoing {
+  color: #1d4ed8;
+}
+
+.experience-milestone-content {
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.experience-milestone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+.experience-phase {
+  font-family: var(--font-code);
+  font-size: 11px;
+
+  color: var(--color-accent);
+}
+
+.experience-milestone-content h5 {
+  margin-bottom: 8px;
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.experience-milestone-content p {
+  font-size: 13px;
+  line-height: 1.85;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   SKILLS
+======================================== */
+
+.experience-skills,
+.experience-planned-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.experience-skills li {
+  padding: 9px 14px;
+
+  background: var(--color-glow);
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  font-size: 12px;
+
+  color: var(--color-accent-soft);
+}
+
+/* ========================================
+   LEARNING OUTCOMES
+======================================== */
+
+.experience-learning-list {
+  display: grid;
+  gap: 15px;
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.experience-learning-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 15px;
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  color: var(--color-muted);
+}
+
+.experience-learning-list svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+
+  color: var(--color-accent);
+}
+
+/* ========================================
+   PLANNED TECHNOLOGIES
+======================================== */
+
+.experience-planned-description {
+  margin-bottom: 15px;
+
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.experience-planned-technologies li {
+  padding: 8px 13px;
+
+  border: 1px dashed var(--color-border);
+  border-radius: 9px;
+
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.experience-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+
+  padding: 45px 24px;
+
+  text-align: center;
+}
+
+.experience-empty-state > svg {
+  color: var(--color-accent);
+}
+
+.experience-empty-state h3 {
+  font-size: 24px;
+}
+
+.experience-empty-state p {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1023px) {
+
+  .experience-timeline-item {
+    gap: 20px;
+  }
+
+  .experience-responsibility-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+  .experience-timeline-item {
+    grid-template-columns:
+      36px minmax(0, 1fr);
+
+    gap: 12px;
+  }
+
+  .experience-timeline-marker {
+    width: 36px;
+    height: 36px;
+  }
+
+  .experience-timeline-marker svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .experience-timeline-track {
+    left: 17px;
+    top: 18px;
+    bottom: 18px;
+  }
+
+  .experience-card-summary {
+    padding: 22px;
+  }
+
+  .experience-details {
+    padding: 0 22px 22px;
+  }
+
+  .experience-card-header {
+    gap: 12px;
+  }
+
+  .experience-organization-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .experience-organization-logo span {
+    font-size: 21px;
+  }
+
+  .experience-role-info h3 {
+    font-size: 21px;
+  }
+
+  .experience-project {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .experience-project-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 479px) {
+
+  .experience-timeline-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .experience-timeline-track {
+    display: none;
+  }
+
+  .experience-card-summary {
+    padding: 18px;
+  }
+
+  .experience-details {
+    padding: 0 18px 18px;
+  }
+
+  .experience-card-header {
+    align-items: flex-start;
+  }
+
+  .experience-role-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .experience-role-info h3 {
+    font-size: 20px;
+  }
+
+  .experience-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .experience-project {
+    padding: 16px;
+  }
+
+  .experience-progress-panel {
+    padding: 16px;
+  }
+
+  .experience-progress-header strong {
+    font-size: 24px;
+  }
+
+  .experience-milestone-top {
+    justify-content: flex-start;
+  }
+
+  .experience-responsibility-card {
+    padding: 15px;
+  }
+
+  .experience-technologies li {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-section *,
+  .experience-section *::before,
+  .experience-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .experience-timeline-fill {
+    transform: scaleY(1) !important;
+  }
+
+  .experience-project-link:hover svg {
+    transform: none;
+  }
+
+}

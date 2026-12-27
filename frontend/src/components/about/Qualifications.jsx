@@ -41,7 +41,7 @@ function Qualifications() {
 
         <p className="about-eyebrow">
           <span />
-          05 / Qualifications
+          06 / Qualifications
         </p>
 
         <h2 id="qualifications-title">

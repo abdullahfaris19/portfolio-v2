@@ -14,6 +14,7 @@ import AboutBiography from '../../components/about/AboutBiography'
 import StrengthsGrid from '../../components/about/StrengthsGrid'
 
 import EducationTimeline from '../../components/about/EducationTimeline'
+import ExperienceTimeline from '../../components/experience/ExperienceTimeline'
 
 import Qualifications from '../../components/about/Qualifications'
 
@@ -134,6 +135,50 @@ function About() {
           )
         }
 
+
+
+// Lesson 14 - Professional experience timeline
+
+const experienceTimeline =
+  pageRef.current.querySelector(
+    '.experience-timeline'
+  )
+
+const experienceTimelineFill =
+  pageRef.current.querySelector(
+    '.experience-timeline-fill'
+  )
+
+if (
+  experienceTimeline &&
+  experienceTimelineFill
+) {
+  gsap.fromTo(
+    experienceTimelineFill,
+    {
+      scaleY: 0,
+    },
+    {
+      scaleY: 1,
+
+      ease: 'none',
+
+      scrollTrigger: {
+        trigger: experienceTimeline,
+
+        start: 'top 80%',
+
+        end: 'bottom 65%',
+
+        scrub: 0.6,
+
+        invalidateOnRefresh: true,
+      },
+    }
+  )
+}
+
+
         ScrollTrigger.refresh()
       }
     )
@@ -158,15 +203,17 @@ function About() {
 
         <AboutBiography />
 
-        <StrengthsGrid />
+<StrengthsGrid />
 
-        <EducationTimeline />
+<EducationTimeline />
 
-        <Qualifications />
+<ExperienceTimeline />
 
-        <CareerGoals />
+<Qualifications />
 
-        <AboutContact />
+<CareerGoals />
+
+<AboutContact />
 
       </div>
 

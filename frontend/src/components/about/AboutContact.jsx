@@ -26,7 +26,7 @@ function AboutContact() {
 
           <p className="about-eyebrow">
             <span />
-            07 / Get in touch
+            08 / Get in touch
           </p>
 
           <h2 id="about-contact-title">
