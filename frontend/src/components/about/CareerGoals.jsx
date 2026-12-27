@@ -37,7 +37,7 @@ function CareerGoals() {
 
           <p className="about-eyebrow">
             <span />
-            06 / Looking ahead
+            07 / Looking ahead
           </p>
 
           <h2 id="career-title">

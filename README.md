@@ -386,3 +386,45 @@ The data is currently stored locally and structured for future backend and admin
 ### Feature branch
 
 `feature/about-education`
+
+## Lesson 14 — Internship Experience Timeline
+
+Implemented a responsive professional experience section within the existing About page.
+
+### Features
+
+- Data-driven professional experience timeline.
+- Big Brains full-stack development internship profile.
+- Organization logo with initials fallback.
+- Internship duration and status indicators.
+- Related portfolio project case study integration.
+- Expandable experience cards with GSAP animations.
+- Internship responsibilities and learning outcomes.
+- Development milestones and calculated milestone progress.
+- Technology badges and professional skills.
+- Separation of completed work and planned development.
+- Responsive light and dark mode support.
+- Keyboard accessibility and reduced-motion support.
+- ScrollTrigger position recalculation after card expansion.
+
+### Technologies
+
+React, GSAP, ScrollTrigger, Lucide React, React Icons and CSS.
+
+### Data source
+
+`frontend/src/data/experience.js`
+
+Experience records are currently stored locally and structured for future backend and admin dashboard integration.
+
+### Route
+
+`/#/about#experience`
+
+### Feature branch
+
+`feature/experience-timeline`
+
+### Privacy
+
+Private internship repository links and confidential business information are not included in the public portfolio.
