@@ -348,3 +348,41 @@ are documented separately.
 
 The case study data remains local and
 is prepared for future CMS integration.
+
+
+
+## Lesson 13 — About and Education
+
+Implemented a responsive, animated About page featuring:
+
+- Professional introduction and personal biography.
+- Profile photograph with monogram fallback.
+- Reusable personal profile and education data.
+- Interactive strengths Bento Grid.
+- GSAP-powered magnetic icons and spotlight effects.
+- Animated education timeline.
+- Qualifications and academic achievements.
+- Career goals and professional interests.
+- Email, GitHub and LinkedIn integration.
+- Responsive light and dark mode support.
+- Reduced-motion accessibility support.
+- Existing contact anchor compatibility.
+
+### Technologies
+
+React, GSAP, ScrollTrigger, Lucide React, React Icons and CSS.
+
+### Data structure
+
+- `frontend/src/data/profile.js`
+- `frontend/src/data/education.js`
+
+The data is currently stored locally and structured for future backend and admin dashboard integration.
+
+### Route
+
+`/#/about`
+
+### Feature branch
+
+`feature/about-education`
