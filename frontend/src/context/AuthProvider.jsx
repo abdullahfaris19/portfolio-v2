@@ -135,17 +135,21 @@ export default function AuthProvider({ children }) {
   }, [beginOperation, finishOperation])
 
   // Initial session restoration.
-  useEffect(() => {
+useEffect(() => {
+  const timer = window.setTimeout(() => {
     void refreshSession()
+  }, 0)
 
-    return () => {
-      const operation = requestRef.current
+  return () => {
+    window.clearTimeout(timer)
 
-      requestRef.current = null
+    const operation = requestRef.current
 
-      operation?.controller.abort()
-    }
-  }, [refreshSession])
+    requestRef.current = null
+
+    operation?.controller.abort()
+  }
+}, [refreshSession])
 
   // Periodically verify active administrator sessions.
   useEffect(() => {
@@ -249,13 +253,15 @@ export default function AuthProvider({ children }) {
 
       if (accepted) {
         throw new Error(
-          'The browser session could not be restored. Check the API address and cookie configuration.'
-        )
+  'The browser session could not be restored. Check the API address and cookie configuration.',
+  { cause: error }
+)
       }
 
       throw new Error(
-        getLoginErrorMessage(error)
-      )
+  getLoginErrorMessage(error),
+  { cause: error }
+)
 
     } finally {
       if (finishOperation(operation)) {
@@ -307,8 +313,9 @@ export default function AuthProvider({ children }) {
       }
 
       throw new Error(
-        'Logout could not be confirmed. Please check your connection and try again.'
-      )
+  'Logout could not be confirmed. Please check your connection and try again.',
+  { cause: error }
+)
 
     } finally {
       if (finishOperation(operation)) {
