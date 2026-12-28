@@ -7,6 +7,7 @@ import {
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import express from 'express'
+import cookieParser from 'cookie-parser'
 
 // ========================================
 // TEST ENVIRONMENT
@@ -14,8 +15,14 @@ import express from 'express'
 
 process.env.NODE_ENV = 'test'
 process.env.MONGODB_URI = ''
-process.env.ENABLE_DEV_ADMIN_API = 'true'
-process.env.DEV_ADMIN_API_KEY = 'c'.repeat(64)
+
+const { createTestAdminAuth } = await import(
+  './helpers/adminSession.js'
+)
+
+const testAuth = createTestAdminAuth({
+  legacyKey: 'c'.repeat(64),
+})
 
 // ========================================
 // DYNAMIC IMPORTS
@@ -224,6 +231,8 @@ const app = express()
 
 app.use(express.json())
 
+app.use(cookieParser())
+
 app.use(
   '/api/experiences',
   createExperienceRouter(
@@ -234,7 +243,8 @@ app.use(
 app.use(
   '/api/admin/experiences',
   createAdminExperienceRouter(
-    experienceController
+    experienceController,
+    testAuth.guard
   )
 )
 
@@ -248,7 +258,8 @@ app.use(
 app.use(
   '/api/admin/educations',
   createAdminEducationRouter(
-    educationController
+    educationController,
+    testAuth.guard
   )
 )
 
@@ -287,15 +298,10 @@ async function request(
   {
     method = 'GET',
     body,
-    admin = false,
-    key = 'c'.repeat(64),
+    auth = 'none',
   } = {}
 ) {
-  const headers = {}
-
-  if (admin) {
-    headers['X-Dev-Admin-Key'] = key
-  }
+  const headers = testAuth.headersFor(auth)
 
   if (body !== undefined) {
     headers['Content-Type'] =
@@ -448,19 +454,18 @@ for (const resource of resources) {
     assert.equal(result.status, 400)
   })
 
-  test(`${resource.name}: admin key required`, async () => {
+  test(`${resource.name}: admin session required`, async () => {
     const result =
       await request(adminPath)
 
     assert.equal(result.status, 401)
   })
 
-  test(`${resource.name}: incorrect admin key rejected`, async () => {
+  test(`${resource.name}: invalid JWT rejected`, async () => {
     const result = await request(
       adminPath,
       {
-        admin: true,
-        key: 'incorrect',
+        auth: 'invalid',
       }
     )
 
@@ -470,7 +475,7 @@ for (const resource of resources) {
   test(`${resource.name}: authorized admin list`, async () => {
     const result = await request(
       adminPath,
-      { admin: true }
+      { auth: 'valid' }
     )
 
     assert.equal(result.status, 200)
@@ -481,24 +486,13 @@ for (const resource of resources) {
     )
   })
 
-  test(`${resource.name}: disabled admin API returns 404`, async () => {
-    const previous =
-      process.env.ENABLE_DEV_ADMIN_API
+  test(`${resource.name}: legacy administrator key is rejected`, async () => {
+    const result = await request(
+      adminPath,
+      { auth: 'legacy' }
+    )
 
-    try {
-      process.env.ENABLE_DEV_ADMIN_API =
-        'false'
-
-      const result = await request(
-        adminPath,
-        { admin: true }
-      )
-
-      assert.equal(result.status, 404)
-    } finally {
-      process.env.ENABLE_DEV_ADMIN_API =
-        previous
-    }
+    assert.equal(result.status, 401)
   })
 
   test(`${resource.name}: unauthorized creation rejected`, async () => {
@@ -516,7 +510,7 @@ for (const resource of resources) {
   test(`${resource.name}: admin draft filter works`, async () => {
     const result = await request(
       `${adminPath}?publicationStatus=draft`,
-      { admin: true }
+      { auth: 'valid' }
     )
 
     assert.equal(result.status, 200)
@@ -533,7 +527,7 @@ for (const resource of resources) {
       {
         method: 'POST',
         body: resource.fixture,
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -557,7 +551,7 @@ for (const resource of resources) {
       {
         method: 'POST',
         body,
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -575,7 +569,7 @@ for (const resource of resources) {
           publicationStatus: 'published',
         },
 
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -585,7 +579,7 @@ for (const resource of resources) {
   test(`${resource.name}: individual record retrieved`, async () => {
     const result = await request(
       `${adminPath}/${recordId}`,
-      { admin: true }
+      { auth: 'valid' }
     )
 
     assert.equal(result.status, 200)
@@ -594,7 +588,7 @@ for (const resource of resources) {
   test(`${resource.name}: invalid ID rejected`, async () => {
     const result = await request(
       `${adminPath}/invalid-id`,
-      { admin: true }
+      { auth: 'valid' }
     )
 
     assert.equal(result.status, 400)
@@ -603,7 +597,7 @@ for (const resource of resources) {
   test(`${resource.name}: missing record returns 404`, async () => {
     const result = await request(
       `${adminPath}/${missingId}`,
-      { admin: true }
+      { auth: 'valid' }
     )
 
     assert.equal(result.status, 404)
@@ -615,7 +609,7 @@ for (const resource of resources) {
       {
         method: 'PATCH',
         body: resource.update,
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -638,7 +632,7 @@ for (const resource of resources) {
       {
         method: 'PATCH',
         body: {},
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -655,7 +649,7 @@ for (const resource of resources) {
           unknownField: 'invalid',
         },
 
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -674,7 +668,7 @@ for (const resource of resources) {
         `${adminPath}/${recordId}/${action}`,
         {
           method: 'PATCH',
-          admin: true,
+          auth: 'valid',
         }
       )
 
@@ -692,7 +686,7 @@ for (const resource of resources) {
       `${adminPath}/${recordId}`,
       {
         method: 'DELETE',
-        admin: true,
+        auth: 'valid',
       }
     )
 
@@ -720,7 +714,7 @@ test('Experience rejects invalid date format', async () => {
         startDate: 'invalid-date',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -738,7 +732,7 @@ test('Experience rejects invalid work mode', async () => {
         workMode: 'invalid',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -756,7 +750,7 @@ test('Experience rejects invalid related project ID', async () => {
         relatedProjects: ['invalid-id'],
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -778,7 +772,7 @@ test('Experience rejects duplicate project IDs', async () => {
         ],
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -796,7 +790,7 @@ test('Experience rejects unsafe website URL', async () => {
         companyWebsite: 'javascript:alert(1)',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -831,7 +825,7 @@ test('Education rejects invalid start year', async () => {
         startYear: 1800,
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -849,7 +843,7 @@ test('Education rejects invalid status', async () => {
         status: 'invalid',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -867,7 +861,7 @@ test('Education rejects unsafe credential URL', async () => {
         credentialUrl: 'javascript:alert(1)',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -885,4 +879,38 @@ test('Education accepts status filter', async () => {
     calls.at(-1).query.status,
     'in-progress'
   )
+})
+
+// Regression: a valid JWT is insufficient for a write without CSRF.
+test('Experience creation requires CSRF protection', async () => {
+  const callCount = calls.length
+
+  const result = await request(
+    '/api/admin/experiences',
+    {
+      method: 'POST',
+      auth: 'no-csrf',
+      body: experienceFixture,
+    }
+  )
+
+  assert.equal(result.status, 403)
+  assert.equal(calls.length, callCount)
+})
+
+// Regression: a valid JWT is insufficient for a write without CSRF.
+test('Education creation requires CSRF protection', async () => {
+  const callCount = calls.length
+
+  const result = await request(
+    '/api/admin/educations',
+    {
+      method: 'POST',
+      auth: 'no-csrf',
+      body: educationFixture,
+    }
+  )
+
+  assert.equal(result.status, 403)
+  assert.equal(calls.length, callCount)
 })

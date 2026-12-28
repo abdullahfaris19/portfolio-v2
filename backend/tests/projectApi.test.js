@@ -4,16 +4,23 @@ import {
   test,
 } from 'node:test'
 
+import cookieParser from 'cookie-parser'
+
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import express from 'express'
 
 process.env.NODE_ENV = 'test'
+process.env.MONGODB_URI = ''
 
-process.env.ENABLE_DEV_ADMIN_API = 'true'
+const { createTestAdminAuth } = await import(
+  './helpers/adminSession.js'
+)
 
-process.env.DEV_ADMIN_API_KEY =
-  'a'.repeat(64)
+const testAuth = createTestAdminAuth({
+  legacyKey: 'a'.repeat(64),
+})
+
 
 const {
   createProjectController,
@@ -51,8 +58,6 @@ const {
 // ========================================
 
 const projectId = '507f1f77bcf86cd799439011'
-
-const adminKey = 'a'.repeat(64)
 
 const validProject = {
   title: 'Test Portfolio Project',
@@ -191,6 +196,8 @@ const app = express()
 
 app.use(express.json())
 
+app.use(cookieParser())
+
 app.use(
   '/api/projects',
   createProjectRouter(controller)
@@ -198,7 +205,7 @@ app.use(
 
 app.use(
   '/api/admin/projects',
-  createAdminProjectRouter(controller)
+  createAdminProjectRouter(controller, testAuth.guard)
 )
 
 app.use(notFound)
@@ -236,15 +243,10 @@ async function request(
   {
     method = 'GET',
     body,
-    admin = false,
-    key = adminKey,
+    auth = 'none',
   } = {}
 ) {
-  const headers = {}
-
-  if (admin) {
-    headers['X-Dev-Admin-Key'] = key
-  }
+  const headers = testAuth.headersFor(auth)
 
   if (body !== undefined) {
     headers['Content-Type'] =
@@ -398,7 +400,7 @@ test('Unknown project returns 404', async () => {
 // ADMIN SECURITY TESTS
 // ========================================
 
-test('Admin listing requires administrator key', async () => {
+test('Admin listing requires a session', async () => {
   const result = await request(
     '/api/admin/projects'
   )
@@ -406,22 +408,21 @@ test('Admin listing requires administrator key', async () => {
   assert.equal(result.status, 401)
 })
 
-test('Admin listing rejects incorrect key', async () => {
+test('Admin listing rejects an invalid JWT', async () => {
   const result = await request(
     '/api/admin/projects',
     {
-      admin: true,
-      key: 'incorrect-key',
+      auth: 'invalid',
     }
   )
 
   assert.equal(result.status, 401)
 })
 
-test('Admin listing accepts valid key', async () => {
+test('Admin listing accepts a valid session', async () => {
   const result = await request(
     '/api/admin/projects',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -432,22 +433,13 @@ test('Admin listing accepts valid key', async () => {
   )
 })
 
-test('Disabled development admin API returns 404', async () => {
-  const previous =
-    process.env.ENABLE_DEV_ADMIN_API
+test('Legacy project administrator key is rejected', async () => {
+  const result = await request(
+    '/api/admin/projects',
+    { auth: 'legacy' }
+  )
 
-  try {
-    process.env.ENABLE_DEV_ADMIN_API = 'false'
-
-    const result = await request(
-      '/api/admin/projects',
-      { admin: true }
-    )
-
-    assert.equal(result.status, 404)
-  } finally {
-    process.env.ENABLE_DEV_ADMIN_API = previous
-  }
+  assert.equal(result.status, 401)
 })
 
 test('Unauthorized project creation is rejected', async () => {
@@ -469,7 +461,7 @@ test('Unauthorized project creation is rejected', async () => {
 test('Admin listing supports draft filter', async () => {
   const result = await request(
     '/api/admin/projects?publicationStatus=draft',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -486,7 +478,7 @@ test('Admin project creation returns 201', async () => {
     {
       method: 'POST',
       body: validProject,
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -509,7 +501,7 @@ test('Project creation requires title', async () => {
         category: 'frontend',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -527,7 +519,7 @@ test('Project creation rejects publication override', async () => {
         publicationStatus: 'published',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -548,7 +540,7 @@ test('Project creation rejects unsafe URL', async () => {
         },
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -566,7 +558,7 @@ test('Duplicate project slug returns 409', async () => {
         slug: 'duplicate-project',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -576,7 +568,7 @@ test('Duplicate project slug returns 409', async () => {
 test('Admin project details returns project', async () => {
   const result = await request(
     `/api/admin/projects/${projectId}`,
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -585,7 +577,7 @@ test('Admin project details returns project', async () => {
 test('Invalid project ID returns 400', async () => {
   const result = await request(
     '/api/admin/projects/invalid-id',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 400)
@@ -601,7 +593,7 @@ test('Admin can update project title', async () => {
         title: 'Updated Project Title',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -619,7 +611,7 @@ test('Empty project update is rejected', async () => {
     {
       method: 'PATCH',
       body: {},
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -636,7 +628,7 @@ test('Project slug cannot be changed through update', async () => {
         slug: 'changed-slug',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -648,7 +640,7 @@ test('Admin can publish project', async () => {
     `/api/admin/projects/${projectId}/publish`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -665,7 +657,7 @@ test('Admin can archive project', async () => {
     `/api/admin/projects/${projectId}/archive`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -682,7 +674,7 @@ test('Admin can return project to draft', async () => {
     `/api/admin/projects/${projectId}/draft`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -699,7 +691,7 @@ test('Admin delete returns successful response', async () => {
     `/api/admin/projects/${projectId}`,
     {
       method: 'DELETE',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -709,4 +701,21 @@ test('Admin delete returns successful response', async () => {
     result.body.data.deleted,
     true
   )
+})
+
+// Regression: a valid JWT is insufficient for a write without CSRF.
+test('Project creation requires CSRF protection', async () => {
+  const callCount = calls.length
+
+  const result = await request(
+    '/api/admin/projects',
+    {
+      method: 'POST',
+      auth: 'no-csrf',
+      body: validProject,
+    }
+  )
+
+  assert.equal(result.status, 403)
+  assert.equal(calls.length, callCount)
 })

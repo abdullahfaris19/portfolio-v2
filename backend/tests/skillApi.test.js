@@ -7,11 +7,18 @@ import {
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import express from 'express'
+import cookieParser from 'cookie-parser'
 
 process.env.NODE_ENV = 'test'
 process.env.MONGODB_URI = ''
-process.env.ENABLE_DEV_ADMIN_API = 'true'
-process.env.DEV_ADMIN_API_KEY = 'b'.repeat(64)
+
+const { createTestAdminAuth } = await import(
+  './helpers/adminSession.js'
+)
+
+const testAuth = createTestAdminAuth({
+  legacyKey: 'b'.repeat(64),
+})
 
 const {
   createSkillController,
@@ -184,6 +191,8 @@ const app = express()
 
 app.use(express.json())
 
+app.use(cookieParser())
+
 app.use(
   '/api/skills',
   createSkillRouter(controller)
@@ -191,7 +200,7 @@ app.use(
 
 app.use(
   '/api/admin/skills',
-  createAdminSkillRouter(controller)
+  createAdminSkillRouter(controller, testAuth.guard)
 )
 
 app.use(notFound)
@@ -229,15 +238,10 @@ async function request(
   {
     method = 'GET',
     body,
-    admin = false,
-    key = 'b'.repeat(64),
+    auth = 'none',
   } = {}
 ) {
-  const headers = {}
-
-  if (admin) {
-    headers['X-Dev-Admin-Key'] = key
-  }
+  const headers = testAuth.headersFor(auth)
 
   if (body !== undefined) {
     headers['Content-Type'] =
@@ -381,7 +385,7 @@ test('Grouped skills accepts featured filter', async () => {
 // SECURITY TESTS
 // ========================================
 
-test('Admin skills requires key', async () => {
+test('Admin skills requires a session', async () => {
   const result = await request(
     '/api/admin/skills'
   )
@@ -389,22 +393,21 @@ test('Admin skills requires key', async () => {
   assert.equal(result.status, 401)
 })
 
-test('Admin skills rejects incorrect key', async () => {
+test('Admin skills rejects an invalid JWT', async () => {
   const result = await request(
     '/api/admin/skills',
     {
-      admin: true,
-      key: 'incorrect',
+      auth: 'invalid',
     }
   )
 
   assert.equal(result.status, 401)
 })
 
-test('Admin skills accepts correct key', async () => {
+test('Admin skills accepts a valid session', async () => {
   const result = await request(
     '/api/admin/skills',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -415,24 +418,13 @@ test('Admin skills accepts correct key', async () => {
   )
 })
 
-test('Disabled admin skills API returns 404', async () => {
-  const previous =
-    process.env.ENABLE_DEV_ADMIN_API
+test('Legacy skill administrator key is rejected', async () => {
+  const result = await request(
+    '/api/admin/skills',
+    { auth: 'legacy' }
+  )
 
-  try {
-    process.env.ENABLE_DEV_ADMIN_API =
-      'false'
-
-    const result = await request(
-      '/api/admin/skills',
-      { admin: true }
-    )
-
-    assert.equal(result.status, 404)
-  } finally {
-    process.env.ENABLE_DEV_ADMIN_API =
-      previous
-  }
+  assert.equal(result.status, 401)
 })
 
 test('Unauthorized skill creation is rejected', async () => {
@@ -454,7 +446,7 @@ test('Unauthorized skill creation is rejected', async () => {
 test('Admin supports draft filter', async () => {
   const result = await request(
     '/api/admin/skills?publicationStatus=draft',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -471,7 +463,7 @@ test('Admin creates draft skill', async () => {
     {
       method: 'POST',
       body: validSkill,
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -491,7 +483,7 @@ test('Skill creation requires name', async () => {
       body: {
         category: 'frontend',
       },
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -509,7 +501,7 @@ test('Skill creation rejects invalid color', async () => {
         color: 'invalid',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -527,7 +519,7 @@ test('Skill creation rejects unsafe URL', async () => {
         iconUrl: 'javascript:alert(1)',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -545,7 +537,7 @@ test('Skill creation rejects publication override', async () => {
         publicationStatus: 'published',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -563,7 +555,7 @@ test('Duplicate skill returns 409', async () => {
         slug: 'duplicate',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -573,7 +565,7 @@ test('Duplicate skill returns 409', async () => {
 test('Admin retrieves individual skill', async () => {
   const result = await request(
     `/api/admin/skills/${skillId}`,
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 200)
@@ -582,7 +574,7 @@ test('Admin retrieves individual skill', async () => {
 test('Invalid skill ID returns 400', async () => {
   const result = await request(
     '/api/admin/skills/invalid-id',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 400)
@@ -591,7 +583,7 @@ test('Invalid skill ID returns 400', async () => {
 test('Missing skill returns 404', async () => {
   const result = await request(
     '/api/admin/skills/507f1f77bcf86cd799439012',
-    { admin: true }
+    { auth: 'valid' }
   )
 
   assert.equal(result.status, 404)
@@ -607,7 +599,7 @@ test('Admin updates skill proficiency', async () => {
         level: 'advanced',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -625,7 +617,7 @@ test('Empty skill update is rejected', async () => {
     {
       method: 'PATCH',
       body: {},
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -642,7 +634,7 @@ test('Skill slug cannot be updated', async () => {
         slug: 'changed-slug',
       },
 
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -654,7 +646,7 @@ test('Admin publishes skill', async () => {
     `/api/admin/skills/${skillId}/publish`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -671,7 +663,7 @@ test('Admin archives skill', async () => {
     `/api/admin/skills/${skillId}/archive`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -688,7 +680,7 @@ test('Admin returns skill to draft', async () => {
     `/api/admin/skills/${skillId}/draft`,
     {
       method: 'PATCH',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -705,7 +697,7 @@ test('Admin deletes skill', async () => {
     `/api/admin/skills/${skillId}`,
     {
       method: 'DELETE',
-      admin: true,
+      auth: 'valid',
     }
   )
 
@@ -715,4 +707,21 @@ test('Admin deletes skill', async () => {
     result.body.data.deleted,
     true
   )
+})
+
+// Regression: a valid JWT is insufficient for a write without CSRF.
+test('Skill creation requires CSRF protection', async () => {
+  const callCount = calls.length
+
+  const result = await request(
+    '/api/admin/skills',
+    {
+      method: 'POST',
+      auth: 'no-csrf',
+      body: validSkill,
+    }
+  )
+
+  assert.equal(result.status, 403)
+  assert.equal(calls.length, callCount)
 })

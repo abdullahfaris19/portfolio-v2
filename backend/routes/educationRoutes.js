@@ -34,7 +34,8 @@ export function createEducationRouter(
 // ========================================
 
 export function createAdminEducationRouter(
-  controller = educationController
+  controller = educationController,
+  guard
 ) {
   return createAdminContentRouter({
     controller,
@@ -47,6 +48,8 @@ export function createAdminEducationRouter(
 
     updateSchema:
       updateEducationSchema,
+
+    guard,
   })
 }
 

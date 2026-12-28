@@ -6,6 +6,13 @@ import { once } from 'node:events'
 
 import app from '../app.js'
 
+import {
+  DiagnosticAuthError,
+  requireDiagnosticCredentials,
+  createLiveAdminSession,
+  closeLiveAdminSession,
+} from './adminSession.js'
+
 import { env } from '../config/env.js'
 
 import {
@@ -18,12 +25,10 @@ import { Project } from '../models/index.js'
 let server
 let baseUrl
 let projectId
+let adminSession
 
 const diagnosticSlug =
   `api-diagnostic-${randomUUID()}`
-
-const adminKey =
-  process.env.DEV_ADMIN_API_KEY || ''
 
 // ========================================
 // HTTP REQUEST HELPER
@@ -40,7 +45,8 @@ async function request(
   const headers = {}
 
   if (admin) {
-    headers['X-Dev-Admin-Key'] = adminKey
+    if (!adminSession) throw new DiagnosticAuthError('Session is unavailable.')
+    Object.assign(headers, adminSession.headers)
   }
 
   if (body !== undefined) {
@@ -59,6 +65,7 @@ async function request(
           ? undefined
           : JSON.stringify(body),
 
+      redirect: 'error',
       signal: AbortSignal.timeout(15000),
     }
   )
@@ -94,14 +101,7 @@ async function checkProjectApi() {
       )
     }
 
-    if (
-      process.env.ENABLE_DEV_ADMIN_API !== 'true' ||
-      !/^[a-f0-9]{64}$/i.test(adminKey)
-    ) {
-      throw new Error(
-        'Development administrator API is not configured.'
-      )
-    }
+    requireDiagnosticCredentials()
 
     console.log('Connecting to MongoDB...')
 
@@ -118,6 +118,9 @@ async function checkProjectApi() {
       `http://127.0.0.1:${server.address().port}/api`
 
     console.log('')
+    adminSession = await createLiveAdminSession(baseUrl)
+    console.log('[PASS] Administrator JWT session established')
+
     console.log('Running live Project API verification...')
     console.log('')
 
@@ -514,8 +517,8 @@ async function checkProjectApi() {
     console.error('Project API verification failed.')
     console.error('Error type:', error.name)
 
-    if (error.name === 'AssertionError') {
-      console.error('Assertion:', error.message)
+    if (['AssertionError', 'DiagnosticAuthError'].includes(error.name)) {
+      console.error('Details:', error.message)
     }
 
     if (error.code) {
@@ -525,12 +528,6 @@ async function checkProjectApi() {
     process.exitCode = 1
 
   } finally {
-    if (server) {
-      await new Promise((resolve) => {
-        server.close(resolve)
-      })
-    }
-
     if (Project.db.readyState === 1) {
       try {
         // Remove only records belonging to this diagnostic.
@@ -543,6 +540,20 @@ async function checkProjectApi() {
 
         process.exitCode = 1
       }
+    }
+
+    try {
+      await closeLiveAdminSession(adminSession)
+    } catch (error) {
+      console.error('Diagnostic logout failed:', error.name)
+      if (error.name === 'DiagnosticAuthError') console.error(error.message)
+      process.exitCode = 1
+    }
+
+    if (server) {
+      await new Promise((resolve) => {
+        server.close(resolve)
+      })
     }
 
     try {

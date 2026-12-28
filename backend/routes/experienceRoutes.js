@@ -34,7 +34,8 @@ export function createExperienceRouter(
 // ========================================
 
 export function createAdminExperienceRouter(
-  controller = experienceController
+  controller = experienceController,
+  guard
 ) {
   return createAdminContentRouter({
     controller,
@@ -47,6 +48,8 @@ export function createAdminExperienceRouter(
 
     updateSchema:
       updateExperienceSchema,
+
+    guard,
   })
 }
 

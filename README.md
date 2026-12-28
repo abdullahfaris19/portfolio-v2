@@ -681,7 +681,7 @@ Run it only against the development database.
 ### Security
 
 Administrator authentication and password hashing
-will be implemented in Lesson 23.
+are implemented in Lesson 23.
 
 Public API endpoints must return only approved
 public fields and published content.
@@ -731,19 +731,15 @@ and administrative project management operations.
 - Explicit public field selection
 - Protected administrative endpoints
 
-### Temporary Development Security
+### Administrator Security
 
-Administrative routes are disabled outside
-development and isolated automated tests.
+Administrative routes require a valid JWT session
+and an active administrator account. State-changing
+requests also require the session CSRF token and
+the configured trusted origin.
 
-Development requests require a local connection
-and a valid X-Dev-Admin-Key header.
-
-The key must never be committed or exposed
-to the frontend.
-
-Full administrator authentication will be
-implemented in Lesson 23.
+The former development-key authentication has
+been removed.
 
 ### Testing
 
@@ -759,7 +755,7 @@ Verify database connectivity:
 npm run db:check
 ```
 
-Run live Project API verification:
+Run live Project API verification with temporary administrator credentials:
 
 ```bash
 npm run api:check
@@ -828,14 +824,12 @@ through public content endpoints.
 - Education year validation
 - Related project reference validation
 - Archive-before-delete protection
-- Development-only administrative access
+- JWT administrator authentication
+- Session-bound CSRF protection
 
-Production administrator authentication
-will be implemented in Lesson 23.
-
-Development administrator credentials
-must never be exposed to the frontend
-or committed to version control.
+Administrator credentials, JWT signing secrets
+and MongoDB credentials must never be committed
+to version control.
 
 ### Testing
 
@@ -857,8 +851,8 @@ Run live content API diagnostics:
 npm run db:content
 ```
 
-Live diagnostics require the development
-backend to be running.
+Live diagnostics require the development backend
+to be running and temporary administrator credentials.
 
 Diagnostic records use unique identifiers
 and are removed after testing.
@@ -868,3 +862,35 @@ and are removed after testing.
 Skills, Experience and Education REST APIs,
 reusable CRUD architecture, validation,
 publication workflows and database diagnostics.
+
+## Lesson 23 - Administrator Authentication
+
+- Passwords are hashed with bcrypt.
+- JWT sessions expire after 30 minutes by default.
+- Sessions use HTTP-only, SameSite cookies and Secure cookies in production.
+- Administrative writes require a trusted origin and a session-bound CSRF token.
+- Logout increments the administrator token version, revoking prior sessions.
+- Public registration is disabled; create the administrator using the local bootstrap script.
+
+| Method | Endpoint |
+|--------|----------|
+| POST | /api/auth/login |
+| GET | /api/auth/me |
+| POST | /api/auth/logout |
+
+### Local diagnostics
+
+Configure a private JWT_SECRET and JWT_TTL_SECONDS in backend/.env.
+Create the administrator with npm run admin:create from backend.
+
+For live diagnostics, supply PORTFOLIO_ADMIN_EMAIL and
+PORTFOLIO_ADMIN_PASSWORD as temporary process environment variables.
+Never save the password in a tracked file or command history.
+
+From the project root, run npm run db:auth, npm run api:check,
+and npm run db:content sequentially against the development database.
+The auth and content diagnostics require the local server to be running.
+Project diagnostics start their own temporary loopback server.
+Each diagnostic logs out its session, which revokes other existing sessions
+for that administrator.
+Run npm run test:backend for the automated test suite.
