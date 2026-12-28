@@ -1,8 +1,6 @@
 import { Router } from 'express'
 
-import {
-  developmentAdminGuard,
-} from '../middleware/developmentAdminMiddleware.js'
+import { protectAdmin } from '../middleware/authMiddleware.js'
 
 import {
   validateRequest,
@@ -39,14 +37,19 @@ export function createPublicContentRouter({
 
 export function createAdminContentRouter({
   controller,
+
   querySchema,
+
   createSchema,
+
   updateSchema,
+
+  guard = protectAdmin,
 }) {
   const router = Router()
 
   // Protect every administrative route.
-  router.use(developmentAdminGuard)
+  router.use(...guard)
 
   router.get(
     '/',

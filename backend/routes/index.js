@@ -5,6 +5,7 @@ import ApiResponse from '../utils/ApiResponse.js'
 import healthRoutes from './healthRoutes.js'
 import projectRoutes from './projectRoutes.js'
 import adminProjectRoutes from './adminProjectRoutes.js'
+import authRoutes from './authRoutes.js'
 
 import {
   skillRoutes,
@@ -78,6 +79,8 @@ router.use('/skills', skillRoutes)
 router.use('/experiences', experienceRoutes)
 
 router.use('/educations', educationRoutes)
+
+router.use('/auth', authRoutes)
 
 // ========================================
 // ADMINISTRATIVE ROUTES

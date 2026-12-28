@@ -4,9 +4,7 @@ import {
   projectController,
 } from '../controllers/projectController.js'
 
-import {
-  developmentAdminGuard,
-} from '../middleware/developmentAdminMiddleware.js'
+import { protectAdmin } from '../middleware/authMiddleware.js'
 
 import {
   validateRequest,
@@ -20,12 +18,13 @@ import {
 } from '../validators/projectValidator.js'
 
 export function createAdminProjectRouter(
-  controller = projectController
+  controller = projectController,
+  guard = protectAdmin
 ) {
   const router = Router()
 
   // Protect every administrative route.
-  router.use(developmentAdminGuard)
+  router.use(...guard)
 
   router.get(
     '/',

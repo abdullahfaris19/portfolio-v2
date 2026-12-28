@@ -48,7 +48,8 @@ export function createSkillRouter(
 // ========================================
 
 export function createAdminSkillRouter(
-  controller = skillController
+  controller = skillController,
+  guard
 ) {
   return createAdminContentRouter({
     controller,
@@ -58,6 +59,8 @@ export function createAdminSkillRouter(
     createSchema: createSkillSchema,
 
     updateSchema: updateSkillSchema,
+
+    guard,
   })
 }
 

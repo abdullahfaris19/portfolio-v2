@@ -1,6 +1,7 @@
 import app from './app.js'
 
 import { env } from './config/env.js'
+import { getAuthConfig } from './config/auth.js'
 
 import {
   connectDatabase,
@@ -17,6 +18,7 @@ let isShuttingDown = false
 
 async function startServer() {
   try {
+    getAuthConfig()
     console.log('')
     console.log('Connecting to MongoDB Atlas...')
 

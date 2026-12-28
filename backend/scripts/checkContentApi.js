@@ -3,6 +3,15 @@ import 'dotenv/config'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 
+import { env } from '../config/env.js'
+
+import {
+  DiagnosticAuthError,
+  requireDiagnosticCredentials,
+  createLiveAdminSession,
+  closeLiveAdminSession,
+} from './adminSession.js'
+
 import {
   connectDatabase,
   disconnectDatabase,
@@ -19,10 +28,9 @@ import {
 // ========================================
 
 const baseUrl =
-  'http://127.0.0.1:5000/api'
+  `http://127.0.0.1:${env.PORT}/api`
 
-const adminKey =
-  process.env.DEV_ADMIN_API_KEY
+let adminSession
 
 const runId = randomUUID()
 
@@ -38,27 +46,18 @@ let passedChecks = 0
 
 function validateEnvironment() {
   assert.equal(
-    process.env.NODE_ENV,
+    env.NODE_ENV,
     'development',
     'Diagnostics require development mode.'
   )
 
   assert.equal(
-    process.env.MONGODB_DB_NAME,
+    env.MONGODB_DB_NAME,
     'portfolio_v2',
     'Unexpected database name.'
   )
 
-  assert.equal(
-    process.env.ENABLE_DEV_ADMIN_API,
-    'true',
-    'Development admin API is disabled.'
-  )
-
-  assert.ok(
-    adminKey && adminKey.length >= 32,
-    'Development admin key is missing.'
-  )
+  requireDiagnosticCredentials()
 }
 
 // ========================================
@@ -79,8 +78,8 @@ async function request(
   }
 
   if (admin) {
-    headers['X-Dev-Admin-Key'] =
-      adminKey
+    if (!adminSession) throw new DiagnosticAuthError('Session is unavailable.')
+    Object.assign(headers, adminSession.headers)
   }
 
   if (body !== undefined) {
@@ -99,6 +98,7 @@ async function request(
           ? undefined
           : JSON.stringify(body),
 
+      redirect: 'error',
       signal:
         AbortSignal.timeout(15000),
     }
@@ -665,6 +665,9 @@ async function main() {
 
     pass('Development database reachable')
 
+    adminSession = await createLiveAdminSession(baseUrl)
+    console.log('[PASS] Administrator JWT session established')
+
     for (const resource of resources) {
       await checkResource(resource)
     }
@@ -678,7 +681,7 @@ async function main() {
       error.name
     )
 
-    if (error.name === 'AssertionError') {
+    if (['AssertionError', 'DiagnosticAuthError'].includes(error.name)) {
       console.error(error.message)
     }
 
@@ -699,6 +702,14 @@ async function main() {
 
         process.exitCode = 1
       }
+    }
+
+    try {
+      await closeLiveAdminSession(adminSession)
+    } catch (error) {
+      console.error('Diagnostic logout failed:', error.name)
+      if (error.name === 'DiagnosticAuthError') console.error(error.message)
+      process.exitCode = 1
     }
 
     try {

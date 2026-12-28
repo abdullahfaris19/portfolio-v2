@@ -1,12 +1,16 @@
 import express from 'express'
+import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
+
 
 import {
   env,
   isDevelopment,
 } from './config/env.js'
+
+
 
 import apiRoutes from './routes/index.js'
 
@@ -70,6 +74,7 @@ app.use(
     allowedHeaders: [
       'Content-Type',
       'Authorization',
+      'X-CSRF-Token',
     ],
   })
 )
@@ -104,6 +109,8 @@ app.use(
     limit: '1mb',
   })
 )
+
+app.use(cookieParser())
 
 // ========================================
 // ROOT ENDPOINT
