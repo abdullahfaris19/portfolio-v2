@@ -76,7 +76,10 @@ const skillSchema = new mongoose.Schema(
     displayOrder: displayOrderField(),
   },
 
-  schemaOptions('skills')
+  {
+  ...schemaOptions('skills'),
+  optimisticConcurrency: true,
+}
 )
 
 skillSchema.pre('validate', function () {

@@ -10,7 +10,8 @@
     "test:watch": "node --test --watch",
     "db:check": "node scripts/checkDatabase.js",
     "db:models": "node scripts/checkModels.js",
-    "api:check": "node scripts/checkProjectApi.js"
+    "api:check": "node scripts/checkProjectApi.js",
+    "db:content": "node scripts/checkContentApi.js"
   },
   "keywords": [],
   "author": "Abdullah Faris",

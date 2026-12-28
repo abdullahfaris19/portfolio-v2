@@ -6,6 +6,21 @@ import healthRoutes from './healthRoutes.js'
 import projectRoutes from './projectRoutes.js'
 import adminProjectRoutes from './adminProjectRoutes.js'
 
+import {
+  skillRoutes,
+  adminSkillRoutes,
+} from './skillRoutes.js'
+
+import {
+  experienceRoutes,
+  adminExperienceRoutes,
+} from './experienceRoutes.js'
+
+import {
+  educationRoutes,
+  adminEducationRoutes,
+} from './educationRoutes.js'
+
 const router = Router()
 
 // ========================================
@@ -25,7 +40,19 @@ router.get('/', (req, res) => {
 
       projects: '/api/projects',
 
-      featuredProjects: '/api/projects/featured',
+      featuredProjects:
+        '/api/projects/featured',
+
+      skills: '/api/skills',
+
+      groupedSkills:
+        '/api/skills/grouped',
+
+      experiences:
+        '/api/experiences',
+
+      educations:
+        '/api/educations',
     },
   }
 
@@ -46,10 +73,34 @@ router.use('/health', healthRoutes)
 
 router.use('/projects', projectRoutes)
 
+router.use('/skills', skillRoutes)
+
+router.use('/experiences', experienceRoutes)
+
+router.use('/educations', educationRoutes)
+
 // ========================================
 // ADMINISTRATIVE ROUTES
 // ========================================
 
-router.use('/admin/projects', adminProjectRoutes)
+router.use(
+  '/admin/projects',
+  adminProjectRoutes
+)
+
+router.use(
+  '/admin/skills',
+  adminSkillRoutes
+)
+
+router.use(
+  '/admin/experiences',
+  adminExperienceRoutes
+)
+
+router.use(
+  '/admin/educations',
+  adminEducationRoutes
+)
 
 export default router
