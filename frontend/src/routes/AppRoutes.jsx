@@ -4,6 +4,8 @@ import {
   Navigate,
 } from 'react-router-dom'
 
+import AdminContentPreview from '../pages/admin/AdminContentPreview'
+
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
 import AdminAuthLayout from '../layouts/AdminAuthLayout'
@@ -102,6 +104,46 @@ function AppRoutes() {
               path="dashboard"
               element={<AdminDashboard />}
             />
+
+            <Route
+  path="projects"
+  element={
+    <AdminContentPreview
+      key="projects"
+      resource="projects"
+    />
+  }
+/>
+
+<Route
+  path="skills"
+  element={
+    <AdminContentPreview
+      key="skills"
+      resource="skills"
+    />
+  }
+/>
+
+<Route
+  path="experiences"
+  element={
+    <AdminContentPreview
+      key="experiences"
+      resource="experiences"
+    />
+  }
+/>
+
+<Route
+  path="educations"
+  element={
+    <AdminContentPreview
+      key="educations"
+      resource="educations"
+    />
+  }
+/>
 
             <Route
               path="*"
