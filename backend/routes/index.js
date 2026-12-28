@@ -6,6 +6,7 @@ import healthRoutes from './healthRoutes.js'
 import projectRoutes from './projectRoutes.js'
 import adminProjectRoutes from './adminProjectRoutes.js'
 import authRoutes from './authRoutes.js'
+import dashboardRoutes from './dashboardRoutes.js'
 
 import {
   skillRoutes,
@@ -106,4 +107,9 @@ router.use(
   adminEducationRoutes
 )
 
+
+router.use(
+  '/admin/dashboard',
+  dashboardRoutes
+)
 export default router

@@ -894,3 +894,45 @@ Project diagnostics start their own temporary loopback server.
 Each diagnostic logs out its session, which revokes other existing sessions
 for that administrator.
 Run npm run test:backend for the automated test suite.
+
+
+## Professional Administrator Dashboard
+
+Lesson 25 introduces a protected content management
+dashboard for Portfolio V2.0.
+
+### Features
+
+- Responsive and collapsible navigation
+- Administrator account menu and secure logout
+- Live MongoDB record counts
+- Project publication statistics
+- Recently updated projects
+- API and database health monitoring
+- Paginated administrator content previews
+- Loading, error and empty states
+- GSAP animations
+- Light and dark theme support
+
+### Dashboard API
+
+GET /api/admin/dashboard
+
+A valid administrator session is required.
+
+The dashboard endpoint provides a read-only summary
+of projects, skills, experience and education.
+
+### Frontend Route
+
+/#/admin/dashboard
+
+### Testing
+
+npm run test:backend
+npm run lint
+npm run build
+
+### Development Progress
+
+Lesson 25: Professional Administrator Dashboard.
