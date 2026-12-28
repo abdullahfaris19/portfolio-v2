@@ -119,7 +119,10 @@ const experienceSchema = new mongoose.Schema(
     displayOrder: displayOrderField(),
   },
 
-  schemaOptions('experiences')
+  {
+  ...schemaOptions('experiences'),
+  optimisticConcurrency: true,
+}
 )
 
 experienceSchema.pre('validate', function () {

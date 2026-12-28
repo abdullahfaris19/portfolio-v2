@@ -773,3 +773,98 @@ Do not run it against production databases.
 ### Development Progress
 
 Lesson 21: Project CRUD REST API.
+
+## Content Management APIs
+
+The backend provides REST APIs for managing
+portfolio skills, professional experience,
+and education qualifications.
+
+### Public Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/skills | Published skills |
+| GET | /api/skills/grouped | Skills grouped by category |
+| GET | /api/experiences | Published experience |
+| GET | /api/educations | Published education |
+
+### Administrative Resources
+
+- /api/admin/skills
+- /api/admin/experiences
+- /api/admin/educations
+
+Each administrative resource supports:
+
+- Paginated listing
+- Individual record retrieval
+- Draft creation
+- Record updates
+- Publishing
+- Archiving
+- Returning records to draft
+- Archived record deletion
+
+### Publication Workflow
+
+Draft -> Published -> Archived
+
+Published and archived records can be
+returned to draft.
+
+Only published records are exposed
+through public content endpoints.
+
+### Validation and Security
+
+- Strict Zod request validation
+- Mongoose document validation
+- Writable field allowlists
+- Public response field allowlists
+- Pagination and filtering
+- Duplicate skill slug protection
+- Employment date validation
+- Education year validation
+- Related project reference validation
+- Archive-before-delete protection
+- Development-only administrative access
+
+Production administrator authentication
+will be implemented in Lesson 23.
+
+Development administrator credentials
+must never be exposed to the frontend
+or committed to version control.
+
+### Testing
+
+Run automated backend tests:
+
+```bash
+npm run test:backend
+```
+
+Run database connectivity diagnostics:
+
+```bash
+npm run db:check
+```
+
+Run live content API diagnostics:
+
+```bash
+npm run db:content
+```
+
+Live diagnostics require the development
+backend to be running.
+
+Diagnostic records use unique identifiers
+and are removed after testing.
+
+### Lesson 22
+
+Skills, Experience and Education REST APIs,
+reusable CRUD architecture, validation,
+publication workflows and database diagnostics.

@@ -94,7 +94,10 @@ const educationSchema = new mongoose.Schema(
     displayOrder: displayOrderField(),
   },
 
-  schemaOptions('educations')
+  {
+  ...schemaOptions('educations'),
+  optimisticConcurrency: true,
+}
 )
 
 educationSchema.pre('validate', function () {
