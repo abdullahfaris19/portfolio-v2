@@ -1,46 +1,130 @@
+import { useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
 
-import { Link, Outlet } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
+import {
+  LayoutDashboard,
+  LogOut,
+} from 'lucide-react'
 
-function AdminLayout() {
+import useAuth from '../hooks/useAuth'
+
+export default function AdminLayout() {
+  const {
+    user,
+    logout,
+    busy,
+  } = useAuth()
+
+  const [error, setError] = useState('')
+
+  const loggingOut = busy === 'logout'
+
+  async function handleLogout() {
+    setError('')
+
+    try {
+      await logout()
+    } catch (logoutError) {
+      setError(logoutError.message)
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-page text-foreground">
+    <div className="admin-dashboard-layout">
 
-      <header className="border-b border-[var(--color-border)] bg-panel">
+      <aside className="admin-sidebar">
 
-        <div className="site-container flex h-20 items-center justify-between">
+        <div className="admin-sidebar-content">
 
-          <div className="flex items-center gap-3">
+          <nav aria-label="Administrator navigation">
 
-            <ShieldCheck
-              size={26}
-              className="text-brand"
-              aria-hidden="true"
-            />
+            <NavLink
+              to="/admin/dashboard"
+              end
+              className={({ isActive }) =>
+                `admin-nav-link ${
+                  isActive ? 'admin-nav-active' : ''
+                }`
+              }
+            >
+              <LayoutDashboard
+                size={19}
+                aria-hidden="true"
+              />
+              Overview
+            </NavLink>
 
-            <span className="font-display text-lg font-bold">
-              FARIS<span className="text-brand">.CMS</span>
-            </span>
-
-          </div>
-
-          <Link
-            to="/"
-            className="text-sm text-subtle hover:text-brand"
-          >
-            Back to Portfolio
-          </Link>
+          </nav>
 
         </div>
 
-      </header>
+        <div className="admin-sidebar-account">
 
-      <main className="site-container py-16">
+          <div className="admin-account">
+
+            <div
+              className="admin-avatar"
+              aria-hidden="true"
+            >
+              {user?.name
+                ?.trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((part) => part[0])
+                .join('')
+                .toUpperCase() || 'A'}
+            </div>
+
+            <div className="admin-account-details">
+
+              <strong>{user?.name}</strong>
+
+              <span>Administrator</span>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            className="admin-logout-button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+          >
+
+            {loggingOut ? (
+              <span
+                className="admin-spinner"
+                aria-hidden="true"
+              />
+            ) : (
+              <LogOut
+                size={18}
+                aria-hidden="true"
+              />
+            )}
+
+            {loggingOut ? 'Signing out...' : 'Sign out'}
+
+          </button>
+
+          {error && (
+            <p
+              className="admin-alert"
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
+
+        </div>
+
+      </aside>
+
+      <div className="admin-dashboard-content">
         <Outlet />
-      </main>
+      </div>
 
     </div>
   )
 }
-
-export default AdminLayout
