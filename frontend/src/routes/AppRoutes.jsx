@@ -1,4 +1,3 @@
-
 import {
   Routes,
   Route,
@@ -7,6 +6,7 @@ import {
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
+import AdminAuthLayout from '../layouts/AdminAuthLayout'
 import AdminLayout from '../layouts/AdminLayout'
 
 // Public pages
@@ -19,15 +19,23 @@ import DesignPreview from '../pages/public/DesignPreview'
 
 // Admin pages
 import AdminLogin from '../pages/admin/AdminLogin'
+import AdminDashboard from '../pages/admin/AdminDashboard'
+
+// Authentication guards
+import RequireAdmin from '../components/auth/RequireAdmin'
+import GuestOnly from '../components/auth/GuestOnly'
 
 function AppRoutes() {
   return (
     <Routes>
 
-      {/* Public routes */}
+      {/* Existing public routes */}
       <Route element={<PublicLayout />}>
 
-        <Route index element={<Home />} />
+        <Route
+          index
+          element={<Home />}
+        />
 
         <Route
           path="projects"
@@ -51,7 +59,7 @@ function AppRoutes() {
 
       </Route>
 
-      {/* Development-only design preview */}
+      {/* Existing development-only design preview */}
       {import.meta.env.DEV && (
         <Route
           path="/design-preview"
@@ -59,26 +67,55 @@ function AppRoutes() {
         />
       )}
 
-      {/* Admin routes */}
+      {/* Administrator authentication layout */}
       <Route
         path="/admin"
-        element={<AdminLayout />}
+        element={<AdminAuthLayout />}
       >
 
-        <Route
-          index
-          element={<Navigate to="login" replace />}
-        />
+        {/* Guests only */}
+        <Route element={<GuestOnly />}>
 
-        <Route
-          path="login"
-          element={<AdminLogin />}
-        />
+          <Route
+            path="login"
+            element={<AdminLogin />}
+          />
 
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
+        </Route>
+
+        {/* Authenticated administrators only */}
+        <Route element={<RequireAdmin />}>
+
+          <Route element={<AdminLayout />}>
+
+            <Route
+              index
+              element={
+                <Navigate
+                  to="/admin/dashboard"
+                  replace
+                />
+              }
+            />
+
+            <Route
+              path="dashboard"
+              element={<AdminDashboard />}
+            />
+
+            <Route
+              path="*"
+              element={
+                <Navigate
+                  to="/admin/dashboard"
+                  replace
+                />
+              }
+            />
+
+          </Route>
+
+        </Route>
 
       </Route>
 
