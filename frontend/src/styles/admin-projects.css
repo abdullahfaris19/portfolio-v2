@@ -1,0 +1,673 @@
+/* ========================================
+   ADMIN PROJECT MANAGEMENT
+======================================== */
+
+.project-manager {
+  --project-accent: #2563eb;
+  --project-border: color-mix(
+    in srgb,
+    currentColor 13%,
+    transparent
+  );
+
+  min-width: 0;
+}
+
+.project-toolbar,
+.project-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 17px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.project-button-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.project-button-primary:hover {
+  background: #1d4ed8;
+}
+
+.project-button-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.project-button-danger:hover {
+  background: #b91c1c;
+}
+
+.project-button:disabled,
+.project-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   FILTERS
+======================================== */
+
+.project-filters {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: end;
+  gap: 18px;
+
+  padding: 22px;
+}
+
+.project-search {
+  grid-column: span 2;
+}
+
+.project-search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 9px;
+
+  padding-inline: 12px;
+}
+
+.project-search-input input {
+  border: 0 !important;
+  padding-inline: 0 !important;
+}
+
+.project-search-input:focus-within {
+  border-color: var(--project-accent);
+}
+
+.project-filters .project-toolbar {
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   FIELD STYLING
+======================================== */
+
+.project-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.project-field > label,
+.project-field > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-field input,
+.project-field select,
+.project-field textarea {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 12px 13px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 9px;
+
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  transition: border-color 180ms ease;
+}
+
+.project-field select option {
+  color: CanvasText;
+  background: Canvas;
+}
+
+.project-field input,
+.project-field select {
+  min-height: 44px;
+}
+
+.project-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.project-field input::placeholder,
+.project-field textarea::placeholder {
+  color: inherit;
+  opacity: 0.48;
+}
+
+.project-field input[readonly] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.project-field [aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.project-required {
+  color: #dc2626;
+}
+
+.project-muted {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.project-text-danger {
+  color: #dc2626 !important;
+}
+
+/* ========================================
+   PROJECT TABLE
+======================================== */
+
+.project-table {
+  min-width: 800px;
+}
+
+.project-table td {
+  vertical-align: middle;
+}
+
+.project-table-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-bottom: 5px;
+}
+
+.project-featured-icon {
+  display: inline-flex;
+  align-items: center;
+
+  color: #d97706;
+}
+
+.project-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  margin-top: 9px;
+}
+
+.project-tech-tags span {
+  display: inline-flex;
+
+  padding: 3px 8px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 5px;
+
+  font-size: 0.7rem;
+}
+
+.project-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-action-button,
+.project-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-height: 36px;
+  padding: 6px 9px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 7px;
+
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.project-action-button:hover,
+.project-action-link:hover {
+  border-color: currentColor;
+  background: color-mix(
+    in srgb,
+    currentColor 6%,
+    transparent
+  );
+}
+
+/* ========================================
+   EDITOR
+======================================== */
+
+.project-editor-form,
+.project-editor-fields {
+  display: grid;
+  gap: 22px;
+
+  min-width: 0;
+}
+
+.project-editor-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.project-editor-panel {
+  display: grid;
+  gap: 20px;
+
+  padding: 26px;
+}
+
+.project-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 4px;
+}
+
+.project-section-heading h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.project-section-heading > svg {
+  flex-shrink: 0;
+  color: var(--project-accent);
+}
+
+.project-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.project-featured-control {
+  align-self: end;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 76px;
+  padding: 14px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.project-featured-control > svg {
+  flex-shrink: 0;
+  color: #d97706;
+}
+
+.project-featured-control > span {
+  flex: 1;
+}
+
+.project-featured-control strong {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.project-featured-control small {
+  display: block;
+  margin-top: 5px;
+
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.project-featured-control input {
+  width: 21px;
+  height: 21px;
+
+  accent-color: var(--project-accent);
+  cursor: pointer;
+}
+
+/* ========================================
+   CASE STUDY
+======================================== */
+
+.project-details summary {
+  cursor: pointer;
+}
+
+.project-details summary::after {
+  content: "+";
+
+  margin-left: auto;
+
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.project-details[open] summary::after {
+  content: "−";
+}
+
+.project-details-content {
+  display: grid;
+  gap: 22px;
+  padding-top: 20px;
+}
+
+/* ========================================
+   MEDIA
+======================================== */
+
+.project-media-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.project-media-summary > div {
+  padding: 20px;
+
+  border: 1px dashed var(--project-border);
+  border-radius: 12px;
+}
+
+/* ========================================
+   ALERTS
+======================================== */
+
+.project-alert {
+  padding: 14px 17px;
+
+  border: 1px solid currentColor;
+  border-radius: 10px;
+
+  line-height: 1.6;
+  font-size: 0.875rem;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.project-alert-success {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.project-alert-error {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.project-alert ul {
+  margin-top: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.project-alert button {
+  margin-top: 10px;
+}
+
+/* ========================================
+   SAVE BAR
+======================================== */
+
+.project-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 18px;
+
+  border: 1px solid var(--project-border);
+  border-radius: 12px;
+
+  background: color-mix(
+    in srgb,
+    currentColor 3%,
+    transparent
+  );
+}
+
+/* ========================================
+   CONFIRMATION DIALOG
+======================================== */
+
+.project-confirm {
+  position: fixed;
+  inset: 0;
+
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+
+  margin: auto;
+  padding: 28px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    currentColor 15%,
+    transparent
+  );
+
+  border-radius: 18px;
+
+  background: Canvas;
+  color: CanvasText;
+
+  box-shadow: 0 22px 90px rgba(0, 0, 0, 0.25);
+
+  overflow-y: auto;
+}
+
+.project-confirm::backdrop {
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.project-confirm-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+
+  border-radius: 14px;
+
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.project-confirm-icon[data-danger="true"] {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+.project-confirm h2 {
+  margin-bottom: 12px;
+
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.project-confirm p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.project-confirm .project-form-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+[data-theme="dark"] .project-manager {
+  --project-accent: #93c5fd;
+}
+
+[data-theme="dark"] .project-manager,
+[data-theme="dark"] .project-confirm {
+  color-scheme: dark;
+}
+
+[data-theme="light"] .project-manager,
+[data-theme="light"] .project-confirm {
+  color-scheme: light;
+}
+
+[data-theme="dark"] .project-alert-success {
+  color: #86efac;
+}
+
+[data-theme="dark"] .project-alert-error,
+[data-theme="dark"] .project-text-danger {
+  color: #fca5a5 !important;
+}
+
+[data-theme="dark"] .project-featured-icon {
+  color: #fbbf24;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.project-manager :is(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary
+):focus-visible,
+
+.project-confirm button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+  .project-filters {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .project-filters,
+  .project-form-grid,
+  .project-media-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-search {
+    grid-column: auto;
+  }
+
+  .project-filters,
+  .project-editor-panel {
+    padding: 16px;
+  }
+
+  .project-toolbar,
+  .project-form-actions {
+    width: 100%;
+  }
+
+  .project-toolbar > *,
+  .project-form-actions > * {
+    flex: 1;
+  }
+
+  .project-save-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-confirm {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-manager *,
+  .project-confirm * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

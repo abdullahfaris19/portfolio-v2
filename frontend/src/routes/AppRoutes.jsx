@@ -4,8 +4,6 @@ import {
   Navigate,
 } from 'react-router-dom'
 
-import AdminContentPreview from '../pages/admin/AdminContentPreview'
-
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
 import AdminAuthLayout from '../layouts/AdminAuthLayout'
@@ -22,6 +20,11 @@ import DesignPreview from '../pages/public/DesignPreview'
 // Admin pages
 import AdminLogin from '../pages/admin/AdminLogin'
 import AdminDashboard from '../pages/admin/AdminDashboard'
+import AdminContentPreview from '../pages/admin/AdminContentPreview'
+
+// Project management
+import AdminProjects from '../pages/admin/projects/AdminProjects'
+import AdminProjectEditor from '../pages/admin/projects/AdminProjectEditor'
 
 // Authentication guards
 import RequireAdmin from '../components/auth/RequireAdmin'
@@ -31,7 +34,8 @@ function AppRoutes() {
   return (
     <Routes>
 
-      {/* Existing public routes */}
+      {/* PUBLIC ROUTES */}
+
       <Route element={<PublicLayout />}>
 
         <Route
@@ -61,7 +65,8 @@ function AppRoutes() {
 
       </Route>
 
-      {/* Existing development-only design preview */}
+      {/* DEVELOPMENT PREVIEW */}
+
       {import.meta.env.DEV && (
         <Route
           path="/design-preview"
@@ -69,13 +74,13 @@ function AppRoutes() {
         />
       )}
 
-      {/* Administrator authentication layout */}
+      {/* ADMIN AUTHENTICATION */}
+
       <Route
         path="/admin"
         element={<AdminAuthLayout />}
       >
 
-        {/* Guests only */}
         <Route element={<GuestOnly />}>
 
           <Route
@@ -85,7 +90,8 @@ function AppRoutes() {
 
         </Route>
 
-        {/* Authenticated administrators only */}
+        {/* PROTECTED ADMIN ROUTES */}
+
         <Route element={<RequireAdmin />}>
 
           <Route element={<AdminLayout />}>
@@ -105,45 +111,58 @@ function AppRoutes() {
               element={<AdminDashboard />}
             />
 
+            {/* PROJECT MANAGEMENT */}
+
             <Route
-  path="projects"
-  element={
-    <AdminContentPreview
-      key="projects"
-      resource="projects"
-    />
-  }
-/>
+              path="projects"
+              element={<AdminProjects />}
+            />
 
-<Route
-  path="skills"
-  element={
-    <AdminContentPreview
-      key="skills"
-      resource="skills"
-    />
-  }
-/>
+            <Route
+              path="projects/new"
+              element={
+                <AdminProjectEditor mode="create" />
+              }
+            />
 
-<Route
-  path="experiences"
-  element={
-    <AdminContentPreview
-      key="experiences"
-      resource="experiences"
-    />
-  }
-/>
+            <Route
+              path="projects/:id/edit"
+              element={
+                <AdminProjectEditor mode="edit" />
+              }
+            />
 
-<Route
-  path="educations"
-  element={
-    <AdminContentPreview
-      key="educations"
-      resource="educations"
-    />
-  }
-/>
+            {/* EXISTING CONTENT MODULES */}
+
+            <Route
+              path="skills"
+              element={
+                <AdminContentPreview
+                  key="skills"
+                  resource="skills"
+                />
+              }
+            />
+
+            <Route
+              path="experiences"
+              element={
+                <AdminContentPreview
+                  key="experiences"
+                  resource="experiences"
+                />
+              }
+            />
+
+            <Route
+              path="educations"
+              element={
+                <AdminContentPreview
+                  key="educations"
+                  resource="educations"
+                />
+              }
+            />
 
             <Route
               path="*"

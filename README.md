@@ -936,3 +936,42 @@ npm run build
 ### Development Progress
 
 Lesson 25: Professional Administrator Dashboard.
+
+
+## Lesson 26 — Project Management CRUD Interface
+
+Implemented a database-connected React administration
+interface for portfolio project management.
+
+### Features
+
+- Create and edit portfolio projects
+- Search, filtering, sorting and pagination
+- Draft, publish and archive workflow
+- Permanent deletion of archived projects
+- Featured project management
+- GitHub, live demo and documentation links
+- Project case study editing
+- Client-side form validation
+- Confirmation dialogs
+- Responsive light and dark mode interface
+- Cookie-based administrator authentication
+- CSRF-protected mutation requests
+- Automated frontend form tests
+
+### Administrative routes
+
+- /#/admin/projects
+- /#/admin/projects/new
+- /#/admin/projects/:id/edit
+
+### Frontend tests
+
+Run:
+
+node --test frontend/tests/projectForm.test.js
+
+### Next steps
+
+Implement secure project image uploads and gallery
+management, followed by public portfolio data integration.
