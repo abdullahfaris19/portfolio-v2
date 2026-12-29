@@ -103,7 +103,17 @@ function ProjectActions({
           <Pencil size={15} aria-hidden="true" />
           Edit
         </Link>
+
+      
       )}
+
+      <Link
+  to={`/admin/projects/${id}/media`}
+  className="project-action-link"
+  aria-label={`Manage media for ${project.title}`}
+>
+  Media
+</Link>
 
       {status === 'draft' && (
         <button

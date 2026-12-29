@@ -975,3 +975,20 @@ node --test frontend/tests/projectForm.test.js
 
 Implement secure project image uploads and gallery
 management, followed by public portfolio data integration.
+
+
+### Lesson 27 — Part 3: React Image Uploader
+
+- Protected project media management page
+- Drag-and-drop image selection
+- Local image previews
+- JPEG, PNG and WebP validation
+- Cover and gallery image uploads
+- Alternative text support
+- Upload progress and cancellation
+- Cloudinary and MongoDB integration
+- CSRF-protected multipart requests
+- Media revision conflict protection
+- Archived project read-only protection
+- Responsive light and dark mode styling
+- Automated frontend image validation tests
