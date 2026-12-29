@@ -1,0 +1,351 @@
+{
+  "createFields": [
+    {
+      "name": "company",
+      "kind": "text",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "role",
+      "kind": "text",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "employmentType",
+      "kind": "select",
+      "required": true,
+      "options": [
+        "internship",
+        "full-time",
+        "part-time",
+        "freelance",
+        "contract",
+        "volunteer"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "workMode",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "remote",
+        "onsite",
+        "hybrid",
+        "unspecified"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "location",
+      "kind": "text",
+      "required": false,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "startDate",
+      "kind": "date",
+      "required": true,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "isCurrent",
+      "kind": "boolean",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "endDate",
+      "kind": "date",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": true
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "required": false,
+      "maxLength": 10000,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "responsibilities",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 30,
+      "itemMaxLength": 1000,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "achievements",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 30,
+      "itemMaxLength": 1000,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "technologies",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 40,
+      "itemMaxLength": 80,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "companyWebsite",
+      "kind": "text",
+      "required": false,
+      "maxLength": 2048,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "companyLogo",
+      "kind": "media-url",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "relatedProjects",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 20,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "displayOrder",
+      "kind": "number",
+      "required": false,
+      "minimum": 0,
+      "maximum": 100000,
+      "integer": true,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    }
+  ],
+  "updateFields": [
+    {
+      "name": "company",
+      "kind": "text",
+      "required": false,
+      "minLength": 1,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "role",
+      "kind": "text",
+      "required": false,
+      "minLength": 1,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "employmentType",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "internship",
+        "full-time",
+        "part-time",
+        "freelance",
+        "contract",
+        "volunteer"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "workMode",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "remote",
+        "onsite",
+        "hybrid",
+        "unspecified"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "location",
+      "kind": "text",
+      "required": false,
+      "maxLength": 150,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "startDate",
+      "kind": "date",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "isCurrent",
+      "kind": "boolean",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "endDate",
+      "kind": "date",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": true
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "required": false,
+      "maxLength": 10000,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "responsibilities",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 30,
+      "itemMaxLength": 1000,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "achievements",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 30,
+      "itemMaxLength": 1000,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "technologies",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 40,
+      "itemMaxLength": 80,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "companyWebsite",
+      "kind": "text",
+      "required": false,
+      "maxLength": 2048,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "companyLogo",
+      "kind": "media-url",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "relatedProjects",
+      "kind": "string-array",
+      "required": false,
+      "integer": false,
+      "maxItems": 20,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "displayOrder",
+      "kind": "number",
+      "required": false,
+      "minimum": 0,
+      "maximum": 100000,
+      "integer": true,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    }
+  ],
+  "filters": {
+    "employmentTypes": [
+      "internship",
+      "full-time",
+      "part-time",
+      "freelance",
+      "contract",
+      "volunteer"
+    ],
+    "workModes": [
+      "remote",
+      "onsite",
+      "hybrid",
+      "unspecified"
+    ],
+    "publicationStatuses": [
+      "draft",
+      "published",
+      "archived"
+    ],
+    "sorts": [
+      "display-order",
+      "newest",
+      "oldest"
+    ],
+    "currentSupported": true,
+    "featuredSupported": false,
+    "searchMaxLength": 100
+  }
+}

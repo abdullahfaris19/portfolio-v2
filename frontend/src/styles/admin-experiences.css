@@ -1,0 +1,319 @@
+/* =========================================
+   Portfolio V2
+   Experience Management
+   ========================================= */
+
+/* Date section */
+
+.experience-date-panel {
+  min-width: 0;
+
+  margin: 0;
+  padding: 20px;
+
+  border: 1px solid var(--skills-border);
+  border-radius: 13px;
+
+  background: var(--skills-surface);
+}
+
+.experience-date-panel legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 10px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.experience-date-panel legend svg {
+  color: var(--skills-accent);
+}
+
+.experience-date-panel input[type="date"] {
+  min-width: 0;
+}
+
+[data-theme="dark"]
+.experience-date-panel input[type="date"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"]
+.experience-date-panel input[type="date"] {
+  color-scheme: light;
+}
+
+.experience-current-toggle {
+  grid-column: 1 / -1;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--skills-border);
+  border-radius: 10px;
+
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Experience cards */
+
+.experience-record-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(100%, 360px), 1fr)
+    );
+
+  gap: 20px;
+
+  padding: 24px;
+}
+
+.experience-record-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 17px;
+  padding: 20px;
+
+  border: 1px solid var(--skills-border);
+  border-radius: 15px;
+
+  background: var(--skills-surface);
+
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.experience-record-card:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--skills-accent);
+}
+
+.experience-card-top {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.experience-company-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--skills-border);
+  border-radius: 12px;
+
+  color: var(--skills-accent);
+
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.experience-company-icon img {
+  width: 30px;
+  height: 30px;
+
+  object-fit: contain;
+}
+
+.experience-card-identity {
+  flex: 1;
+  min-width: 100px;
+}
+
+.experience-card-identity h3 {
+  margin: 0 0 6px;
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.experience-card-identity p {
+  margin: 0;
+
+  color: var(--skills-muted);
+
+  font-size: 0.85rem;
+
+  overflow-wrap: anywhere;
+}
+
+/* Tags */
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.experience-current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border-radius: 7px;
+
+  color: var(--skills-green);
+
+  background: rgba(34, 197, 94, 0.09);
+
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.experience-current-dot {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* Career metadata */
+
+.experience-record-meta {
+  display: grid;
+  gap: 9px;
+
+  color: var(--skills-muted);
+
+  font-size: 0.83rem;
+}
+
+.experience-record-meta > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  overflow-wrap: anywhere;
+}
+
+.experience-record-meta svg {
+  flex-shrink: 0;
+
+  color: var(--skills-accent);
+}
+
+.experience-description {
+  margin: 0;
+
+  display: -webkit-box;
+
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+
+  line-clamp: 4;
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+
+  color: var(--skills-muted);
+}
+
+.experience-card-counts {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.experience-card-counts span {
+  padding: 5px 9px;
+
+  border: 1px solid var(--skills-border);
+  border-radius: 6px;
+
+  color: var(--skills-muted);
+
+  font-size: 0.75rem;
+}
+
+/* Footer */
+
+.experience-card-footer {
+  display: grid;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 15px;
+
+  border-top: 1px solid var(--skills-border);
+}
+
+.experience-card-footer > span {
+  font-size: 0.75rem;
+}
+
+.experience-card-footer .skills-row-actions {
+  min-width: 0;
+  max-width: none;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .experience-record-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .experience-record-card {
+    padding: 16px;
+  }
+
+  .experience-card-top {
+    gap: 10px;
+  }
+
+  .experience-company-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .experience-date-panel {
+    padding: 14px;
+  }
+
+  .experience-card-footer .skills-row-actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-record-card {
+    transition: none;
+  }
+
+  .experience-record-card:hover {
+    transform: none;
+  }
+}
