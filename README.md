@@ -992,3 +992,25 @@ management, followed by public portfolio data integration.
 - Archived project read-only protection
 - Responsive light and dark mode styling
 - Automated frontend image validation tests
+
+
+### Lesson 27 — Part 4: Advanced Gallery Management
+
+Implemented complete project media management:
+
+- Drag-and-drop gallery reordering
+- Accessible gallery position controls
+- Alternative text editing
+- Gallery-to-cover image selection
+- Cover and gallery image removal
+- Full-size image lightbox
+- Confirmation dialogs
+- Media revision conflict protection
+- Concurrent mutation prevention
+- Archived project read-only protection
+- Authenticated and CSRF-protected requests
+- Responsive light and dark mode interface
+- Automated gallery ordering tests
+
+Cloudinary assets are not automatically deleted when
+project media references are removed.

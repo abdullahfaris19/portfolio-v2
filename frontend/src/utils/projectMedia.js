@@ -132,3 +132,54 @@ export function getSafeMediaUrl(value) {
     return ''
   }
 }
+
+export function createGalleryOrder(
+  count,
+  fromIndex,
+  toIndex
+) {
+  if (
+    !Number.isInteger(count) ||
+    count < 2 ||
+    !Number.isInteger(fromIndex) ||
+    !Number.isInteger(toIndex) ||
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    fromIndex >= count ||
+    toIndex >= count ||
+    fromIndex === toIndex
+  ) {
+    return null
+  }
+
+  const order = Array.from(
+    { length: count },
+    (_, index) => index
+  )
+
+  const [moved] = order.splice(fromIndex, 1)
+
+  order.splice(toIndex, 0, moved)
+
+  return order
+}
+
+export function isGalleryOrder(order) {
+  if (
+    !Array.isArray(order) ||
+    order.length < 2
+  ) {
+    return false
+  }
+
+  if (new Set(order).size !== order.length) {
+    return false
+  }
+
+  return order.every(
+    (index) =>
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index < order.length
+  )
+}

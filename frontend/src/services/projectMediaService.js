@@ -3,6 +3,7 @@ import api from './api'
 import {
   validateImageSelection,
   validateAltText,
+  isGalleryOrder,
 } from '../utils/projectMedia'
 
 const PROJECT_ID_PATTERN = /^[a-f0-9]{24}$/i
@@ -165,5 +166,175 @@ export function getMediaError(error) {
 
     default:
       return 'The upload could not be confirmed. Refresh media before retrying.'
+  }
+}
+
+
+function validateGalleryIndex(index) {
+  if (!Number.isInteger(index) || index < 0) {
+    throw new Error('Invalid gallery image index.')
+  }
+}
+
+export async function modifyProjectMedia({
+  projectId,
+  revision,
+  csrfToken,
+  action,
+  signal,
+}) {
+  const basePath = getMediaPath(projectId)
+
+  if (!Number.isInteger(revision) || revision < 0) {
+    throw new Error('Invalid media revision.')
+  }
+
+  if (
+    typeof csrfToken !== 'string' ||
+    !CSRF_TOKEN_PATTERN.test(csrfToken)
+  ) {
+    throw new Error('Administrator session unavailable.')
+  }
+
+  let url
+  let method = 'patch'
+  let data
+
+  switch (action?.type) {
+    case 'cover-from-gallery': {
+      validateGalleryIndex(action.index)
+
+      url = `${basePath}/cover/from-gallery`
+
+      data = {
+        index: action.index,
+      }
+
+      break
+    }
+
+    case 'cover-alt': {
+      const error = validateAltText(action.alt)
+
+      if (error) {
+        throw new Error(error)
+      }
+
+      url = `${basePath}/cover/alt`
+
+      data = {
+        alt: action.alt.trim(),
+      }
+
+      break
+    }
+
+    case 'gallery-alt': {
+      validateGalleryIndex(action.index)
+
+      const error = validateAltText(action.alt)
+
+      if (error) {
+        throw new Error(error)
+      }
+
+      url = `${basePath}/gallery/${action.index}/alt`
+
+      data = {
+        alt: action.alt.trim(),
+      }
+
+      break
+    }
+
+    case 'gallery-order': {
+      if (!isGalleryOrder(action.order)) {
+        throw new Error('Invalid gallery image order.')
+      }
+
+      url = `${basePath}/gallery/order`
+
+      data = {
+        order: action.order,
+      }
+
+      break
+    }
+
+    case 'remove-cover': {
+      url = `${basePath}/cover`
+
+      method = 'delete'
+
+      break
+    }
+
+    case 'remove-gallery': {
+      validateGalleryIndex(action.index)
+
+      url = `${basePath}/gallery/${action.index}`
+
+      method = 'delete'
+
+      break
+    }
+
+    default:
+      throw new Error('Unsupported media operation.')
+  }
+
+  const response = await api.request({
+    method,
+
+    url,
+
+    data,
+
+    params: {
+      revision,
+    },
+
+    headers: {
+      'X-CSRF-Token': csrfToken,
+    },
+
+    withCredentials: true,
+
+    timeout: 30000,
+
+    signal,
+  })
+
+  return extractMedia(response)
+}
+
+export function getMediaMutationError(error) {
+  const status = error?.response?.status
+
+  if (error?.code === 'ERR_CANCELED') {
+    return 'The request was cancelled. Refresh media to verify the saved state.'
+  }
+
+  switch (status) {
+    case 400:
+      return 'The media operation contains invalid information.'
+
+    case 401:
+      return 'Your administrator session has expired.'
+
+    case 403:
+      return 'You do not have permission to modify this media.'
+
+    case 404:
+      return 'The requested project or image could not be found.'
+
+    case 409:
+      return 'The project has changed. Refresh media before continuing.'
+
+    case 429:
+      return 'Too many requests. Please wait before trying again.'
+
+    default:
+      return 'The media update could not be confirmed. Refresh media before retrying.'
   }
 }
