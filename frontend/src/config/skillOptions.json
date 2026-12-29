@@ -1,0 +1,236 @@
+{
+  "createFields": [
+    {
+      "name": "name",
+      "kind": "text",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 80,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "slug",
+      "kind": "text",
+      "required": false,
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "category",
+      "kind": "select",
+      "required": true,
+      "options": [
+        "frontend",
+        "backend",
+        "database",
+        "programming",
+        "tools",
+        "design",
+        "other"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "level",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "required": false,
+      "maxLength": 1000,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "iconUrl",
+      "kind": "text",
+      "required": false,
+      "maxLength": 2048,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "color",
+      "kind": "text",
+      "required": false,
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "featured",
+      "kind": "boolean",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "displayOrder",
+      "kind": "number",
+      "required": false,
+      "minimum": 0,
+      "maximum": 100000,
+      "integer": true,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "iconKey",
+      "kind": "text",
+      "required": false,
+      "maxLength": 80,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    }
+  ],
+  "updateFields": [
+    {
+      "name": "name",
+      "kind": "text",
+      "required": false,
+      "minLength": 1,
+      "maxLength": 80,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "category",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "frontend",
+        "backend",
+        "database",
+        "programming",
+        "tools",
+        "design",
+        "other"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "level",
+      "kind": "select",
+      "required": false,
+      "options": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert"
+      ],
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "required": false,
+      "maxLength": 1000,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "iconUrl",
+      "kind": "text",
+      "required": false,
+      "maxLength": 2048,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    },
+    {
+      "name": "color",
+      "kind": "text",
+      "required": false,
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "featured",
+      "kind": "boolean",
+      "required": false,
+      "integer": false,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "displayOrder",
+      "kind": "number",
+      "required": false,
+      "minimum": 0,
+      "maximum": 100000,
+      "integer": true,
+      "acceptsEmpty": false,
+      "acceptsNull": false
+    },
+    {
+      "name": "iconKey",
+      "kind": "text",
+      "required": false,
+      "maxLength": 80,
+      "integer": false,
+      "acceptsEmpty": true,
+      "acceptsNull": false
+    }
+  ],
+  "filters": {
+    "categories": [
+      "frontend",
+      "backend",
+      "database",
+      "programming",
+      "tools",
+      "design",
+      "other"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced",
+      "expert"
+    ],
+    "publicationStatuses": [
+      "draft",
+      "published",
+      "archived"
+    ],
+    "sorts": [
+      "display-order",
+      "newest",
+      "oldest"
+    ],
+    "featuredSupported": true,
+    "searchMaxLength": 100
+  }
+}
