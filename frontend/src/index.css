@@ -19,6 +19,7 @@
 @import "./styles/admin-media.css";
 @import "./styles/admin-skills.css";
 @import "./styles/admin-experiences.css";
+@import "./styles/admin-educations.css";
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

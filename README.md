@@ -1034,3 +1034,30 @@ Generate the frontend skill configuration:
 
     cd backend
     node scripts/exportSkillOptions.js
+
+
+### Lesson 28.3 — Education Management
+
+Implemented a secure administrative interface for
+managing educational qualifications.
+
+Features:
+
+- Education creation, editing and deletion
+- Backend-generated education form configuration
+- Start and end year validation
+- Qualification type and study status management
+- Institution logo and credential URL support
+- Search, filtering, sorting and pagination
+- Draft, publish and archive workflows
+- Authenticated API integration with CSRF protection
+- Responsive light and dark mode support
+- Automated frontend and backend schema validation
+
+The education configuration can be regenerated using:
+
+node backend/scripts/exportEducationOptions.js
+
+The education form tests can be executed using:
+
+node --test frontend/tests/educationForm.test.js

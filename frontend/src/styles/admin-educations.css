@@ -1,0 +1,631 @@
+.education-manager {
+  --education-accent: var(--skills-accent, #8b7cf6);
+  --education-border: var(--skills-border, #313b4f);
+  --education-surface: var(--skills-surface, #161c29);
+  --education-muted: var(--skills-muted, #a2aec2);
+  --education-green: var(--skills-green, #6ee7b7);
+  --education-amber: var(--skills-amber, #fbbf24);
+  --education-danger: var(--skills-danger, #f87171);
+
+  min-width: 0;
+}
+
+[data-theme="light"] .education-manager {
+  --education-accent: #6952ce;
+  --education-border: #dce1ea;
+  --education-surface: #ffffff;
+  --education-muted: #64748b;
+  --education-green: #15803d;
+  --education-amber: #a16207;
+  --education-danger: #b91c1c;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.education-heading-actions,
+.education-form-actions,
+.education-filter-actions,
+.education-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.education-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 11px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: #6952ce;
+  color: #fff;
+
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.education-primary:hover:not(:disabled) {
+  background: #5740bb;
+  transform: translateY(-1px);
+}
+
+.education-manager button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.education-manager :is(
+  button,
+  input,
+  select,
+  textarea,
+  a
+):focus-visible {
+  outline: 2px solid var(--education-accent);
+  outline-offset: 3px;
+}
+
+.education-publish {
+  color: var(--education-green);
+}
+
+.education-danger {
+  color: var(--education-danger);
+}
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.education-stat-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+  margin-block: 20px;
+}
+
+.education-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid var(--education-border);
+  border-radius: 15px;
+
+  background: var(--education-surface);
+}
+
+.education-stat > svg {
+  color: var(--education-accent);
+}
+
+.education-stat > span {
+  font-size: 0.82rem;
+  color: var(--education-muted);
+}
+
+.education-stat > strong {
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.education-green {
+  color: var(--education-green);
+}
+
+.education-amber {
+  color: var(--education-amber);
+}
+
+/* ========================================
+   EDITOR
+======================================== */
+
+.education-editor {
+  margin-block: 24px;
+}
+
+.education-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.education-editor-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.education-editor-title > svg {
+  flex-shrink: 0;
+  color: var(--education-accent);
+}
+
+.education-editor-title h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.education-muted {
+  color: var(--education-muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.education-fieldset {
+  padding: 0;
+  margin: 0;
+
+  min-width: 0;
+  border: 0;
+}
+
+.education-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.education-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 8px;
+}
+
+.education-field-wide {
+  grid-column: 1 / -1;
+}
+
+.education-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.education-required {
+  margin-left: 4px;
+  color: var(--education-danger);
+}
+
+.education-field input,
+.education-field textarea,
+.education-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  min-height: 43px;
+  padding: 11px 13px;
+
+  border: 1px solid var(--education-border);
+  border-radius: 9px;
+
+  background: var(--education-surface);
+  color: inherit;
+
+  font: inherit;
+  font-size: 0.88rem;
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.education-field input::placeholder,
+.education-field textarea::placeholder {
+  color: var(--education-muted);
+  opacity: 0.85;
+}
+
+.education-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.education-field :is(
+  input,
+  textarea,
+  select
+)[aria-invalid="true"] {
+  border-color: var(--education-danger);
+}
+
+.education-error {
+  font-size: 0.78rem;
+  color: var(--education-danger);
+}
+
+.education-form-actions {
+  justify-content: flex-end;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top:
+    1px solid var(--education-border);
+}
+
+/* ========================================
+   FILTERS
+======================================== */
+
+.education-filters {
+  margin-block: 20px;
+  padding: 20px;
+
+  border: 1px solid var(--education-border);
+  border-radius: 15px;
+
+  background: var(--education-surface);
+}
+
+.education-filter-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(155px, 1fr));
+
+  gap: 13px;
+}
+
+.education-search {
+  position: relative;
+}
+
+.education-search > svg {
+  position: absolute;
+
+  top: 50%;
+  left: 12px;
+
+  transform: translateY(-50%);
+
+  color: var(--education-muted);
+  pointer-events: none;
+}
+
+.education-search > input {
+  padding-left: 38px;
+}
+
+.education-filter-actions {
+  margin-top: 16px;
+}
+
+/* ========================================
+   RECORD CARDS
+======================================== */
+
+.education-record-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+
+  gap: 16px;
+  margin-block: 18px;
+}
+
+.education-record-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  min-width: 0;
+  padding: 20px;
+
+  border:
+    1px solid var(--education-border);
+
+  border-radius: 16px;
+
+  background: var(--education-surface);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.education-record-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--education-accent);
+
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 7%);
+}
+
+.education-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.education-logo {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+
+  padding: 6px;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--education-border);
+
+  border-radius: 13px;
+
+  background: color-mix(
+    in srgb,
+    var(--education-accent) 12%,
+    transparent
+  );
+
+  color: var(--education-accent);
+}
+
+.education-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.education-record-title h3 {
+  margin: 0 0 8px;
+
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.education-record-title p {
+  color: var(--education-muted);
+  font-size: 0.9rem;
+
+  overflow-wrap: anywhere;
+}
+
+.education-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.education-tag {
+  padding: 5px 9px;
+
+  border:
+    1px solid var(--education-border);
+
+  border-radius: 999px;
+
+  color: var(--education-muted);
+
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.education-status {
+  color: var(--education-accent);
+
+  background: color-mix(
+    in srgb,
+    var(--education-accent) 10%,
+    transparent
+  );
+}
+
+.education-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 0.85rem;
+  color: var(--education-muted);
+}
+
+.education-description {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--education-muted);
+}
+
+.education-credential {
+  align-self: flex-start;
+
+  font-size: 0.82rem;
+}
+
+.education-card-actions {
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top:
+    1px solid var(--education-border);
+}
+
+.education-card-actions button {
+  font-size: 0.78rem;
+}
+
+/* ========================================
+   FEEDBACK AND EMPTY STATES
+======================================== */
+
+.education-alert {
+  margin-block: 16px;
+  padding: 14px 16px;
+
+  border: 1px solid;
+  border-radius: 10px;
+
+  font-size: 0.87rem;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+.education-alert-success {
+  border-color: var(--education-green);
+  color: var(--education-green);
+
+  background: color-mix(
+    in srgb,
+    var(--education-green) 7%,
+    transparent
+  );
+}
+
+.education-alert-error {
+  border-color: var(--education-danger);
+  color: var(--education-danger);
+
+  background: color-mix(
+    in srgb,
+    var(--education-danger) 7%,
+    transparent
+  );
+}
+
+.education-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 14px;
+  padding: 45px 15px;
+
+  text-align: center;
+}
+
+.education-empty > svg {
+  color: var(--education-accent);
+}
+
+.education-empty h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.education-empty p {
+  color: var(--education-muted);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .education-stat-grid {
+    gap: 10px;
+  }
+
+  .education-stat {
+    padding: 15px;
+  }
+
+  .education-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-filters {
+    padding: 15px;
+  }
+
+  .education-record-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .education-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-heading-actions {
+    width: 100%;
+  }
+
+  .education-heading-actions button {
+    flex: 1;
+  }
+
+  .education-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-form-actions button {
+    flex: 1;
+  }
+
+  .education-card-actions button {
+    flex-grow: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-manager *,
+  .education-manager *::before,
+  .education-manager *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+  .education-record-card:hover,
+  .education-primary:hover {
+    transform: none;
+  }
+}

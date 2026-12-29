@@ -1,0 +1,292 @@
+{
+  "createFields": [
+    {
+      "name": "institution",
+      "required": true,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "isUrl": false
+    },
+    {
+      "name": "qualification",
+      "required": true,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "isUrl": false
+    },
+    {
+      "name": "fieldOfStudy",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 150,
+      "isUrl": false
+    },
+    {
+      "name": "type",
+      "required": true,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "enum",
+      "options": [
+        "degree",
+        "diploma",
+        "certificate",
+        "school",
+        "other"
+      ]
+    },
+    {
+      "name": "startYear",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 1900,
+      "maximum": 2200
+    },
+    {
+      "name": "endYear",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 1900,
+      "maximum": 2200
+    },
+    {
+      "name": "status",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "enum",
+      "options": [
+        "in-progress",
+        "completed",
+        "paused"
+      ]
+    },
+    {
+      "name": "grade",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 100,
+      "isUrl": false
+    },
+    {
+      "name": "description",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 5000,
+      "isUrl": false
+    },
+    {
+      "name": "achievements",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "array",
+      "maxItems": 30,
+      "itemMinLength": 1,
+      "itemMaxLength": 500,
+      "acceptsEmptyArray": true
+    },
+    {
+      "name": "credentialUrl",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 2048,
+      "isUrl": true
+    },
+    {
+      "name": "displayOrder",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 100000
+    }
+  ],
+  "updateFields": [
+    {
+      "name": "institution",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "isUrl": false
+    },
+    {
+      "name": "qualification",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "isUrl": false
+    },
+    {
+      "name": "fieldOfStudy",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 150,
+      "isUrl": false
+    },
+    {
+      "name": "type",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "enum",
+      "options": [
+        "degree",
+        "diploma",
+        "certificate",
+        "school",
+        "other"
+      ]
+    },
+    {
+      "name": "startYear",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 1900,
+      "maximum": 2200
+    },
+    {
+      "name": "endYear",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 1900,
+      "maximum": 2200
+    },
+    {
+      "name": "status",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "enum",
+      "options": [
+        "in-progress",
+        "completed",
+        "paused"
+      ]
+    },
+    {
+      "name": "grade",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 100,
+      "isUrl": false
+    },
+    {
+      "name": "description",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 5000,
+      "isUrl": false
+    },
+    {
+      "name": "achievements",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "array",
+      "maxItems": 30,
+      "itemMinLength": 1,
+      "itemMaxLength": 500,
+      "acceptsEmptyArray": true
+    },
+    {
+      "name": "credentialUrl",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": true,
+      "kind": "string",
+      "maxLength": 2048,
+      "isUrl": true
+    },
+    {
+      "name": "displayOrder",
+      "required": false,
+      "acceptsNull": false,
+      "acceptsEmpty": false,
+      "kind": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 100000
+    }
+  ],
+  "filters": {
+    "search": {
+      "kind": "search",
+      "maxLength": 100
+    },
+    "sort": {
+      "kind": "enum",
+      "options": [
+        "display-order",
+        "newest",
+        "oldest"
+      ]
+    },
+    "type": {
+      "kind": "enum",
+      "options": [
+        "degree",
+        "diploma",
+        "certificate",
+        "school",
+        "other"
+      ]
+    },
+    "status": {
+      "kind": "enum",
+      "options": [
+        "in-progress",
+        "completed",
+        "paused"
+      ]
+    },
+    "publicationStatus": {
+      "kind": "enum",
+      "options": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    }
+  }
+}
