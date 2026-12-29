@@ -16,7 +16,8 @@
     "db:models": "npm run db:models --prefix backend",
     "api:check": "npm run api:check --prefix backend",
     "db:content": "npm run db:content --prefix backend",
-    "db:auth": "npm run db:auth --prefix backend"
+    "db:auth": "npm run db:auth --prefix backend",
+    "media:check": "npm run media:check --prefix backend"
   },
   "repository": {
     "type": "git",
