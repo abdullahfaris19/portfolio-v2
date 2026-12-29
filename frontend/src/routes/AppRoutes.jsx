@@ -4,6 +4,8 @@ import {
   Navigate,
 } from 'react-router-dom'
 
+import AdminProjectMedia from '../pages/admin/projects/AdminProjectMedia'
+
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
 import AdminAuthLayout from '../layouts/AdminAuthLayout'
@@ -131,6 +133,11 @@ function AppRoutes() {
                 <AdminProjectEditor mode="edit" />
               }
             />
+
+            <Route
+  path="projects/:id/media"
+  element={<AdminProjectMedia />}
+/>
 
             {/* EXISTING CONTENT MODULES */}
 

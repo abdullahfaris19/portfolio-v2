@@ -975,3 +975,42 @@ node --test frontend/tests/projectForm.test.js
 
 Implement secure project image uploads and gallery
 management, followed by public portfolio data integration.
+
+
+### Lesson 27 — Part 3: React Image Uploader
+
+- Protected project media management page
+- Drag-and-drop image selection
+- Local image previews
+- JPEG, PNG and WebP validation
+- Cover and gallery image uploads
+- Alternative text support
+- Upload progress and cancellation
+- Cloudinary and MongoDB integration
+- CSRF-protected multipart requests
+- Media revision conflict protection
+- Archived project read-only protection
+- Responsive light and dark mode styling
+- Automated frontend image validation tests
+
+
+### Lesson 27 — Part 4: Advanced Gallery Management
+
+Implemented complete project media management:
+
+- Drag-and-drop gallery reordering
+- Accessible gallery position controls
+- Alternative text editing
+- Gallery-to-cover image selection
+- Cover and gallery image removal
+- Full-size image lightbox
+- Confirmation dialogs
+- Media revision conflict protection
+- Concurrent mutation prevention
+- Archived project read-only protection
+- Authenticated and CSRF-protected requests
+- Responsive light and dark mode interface
+- Automated gallery ordering tests
+
+Cloudinary assets are not automatically deleted when
+project media references are removed.
