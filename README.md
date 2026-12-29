@@ -1061,3 +1061,36 @@ node backend/scripts/exportEducationOptions.js
 The education form tests can be executed using:
 
 node --test frontend/tests/educationForm.test.js
+
+
+### Lesson 28.4.1 — Public Data Infrastructure
+
+Implemented a reusable public data layer for
+database-powered portfolio content.
+
+Features:
+
+- Anonymous, read-only public API service
+- Public endpoint and query parameter validation
+- Project, skill, experience and education adapters
+- Consistent pagination format
+- Safe media and external URL handling
+- 30-second in-memory cache
+- Duplicate request prevention
+- Least recently used cache eviction
+- Request invalidation and timeout handling
+- Reusable React data-fetching hook
+- Loading skeletons, empty states and error states
+- Window-focus revalidation and manual refresh
+- Automated tests and live API diagnostics
+
+No existing public page components have been
+replaced during this part.
+
+Run the public content tests:
+
+node --test frontend/tests/publicContent.test.js
+
+Run the live public content diagnostic:
+
+node frontend/scripts/checkPublicContent.js
