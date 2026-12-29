@@ -7,6 +7,7 @@ import {
 import AdminProjectMedia from '../pages/admin/projects/AdminProjectMedia'
 import AdminSkills from '../pages/admin/skills/AdminSkills'
 import AdminExperiences from '../pages/admin/experiences/AdminExperiences'
+import AdminEducations from '../pages/admin/educations/AdminEducations'
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
@@ -24,7 +25,7 @@ import DesignPreview from '../pages/public/DesignPreview'
 // Admin pages
 import AdminLogin from '../pages/admin/AdminLogin'
 import AdminDashboard from '../pages/admin/AdminDashboard'
-import AdminContentPreview from '../pages/admin/AdminContentPreview'
+
 
 // Project management
 import AdminProjects from '../pages/admin/projects/AdminProjects'
@@ -154,14 +155,9 @@ function AppRoutes() {
 />
 
             <Route
-              path="educations"
-              element={
-                <AdminContentPreview
-                  key="educations"
-                  resource="educations"
-                />
-              }
-            />
+  path="educations"
+  element={<AdminEducations />}
+/>
 
             <Route
               path="*"
