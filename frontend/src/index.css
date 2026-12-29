@@ -15,6 +15,7 @@
 @import './styles/motion.css';
 @import './styles/admin-auth.css';
 @import './styles/admin-dashboard.css';
+@import './styles/admin-projects.css';
 
 /* Connect our design tokens to Tailwind */
 @theme inline {

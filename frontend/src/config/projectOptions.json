@@ -1,0 +1,15 @@
+{
+  "categories": [
+    "frontend",
+    "full-stack",
+    "backend",
+    "academic",
+    "other"
+  ],
+  "statuses": [
+    "planned",
+    "in-progress",
+    "completed",
+    "maintained"
+  ]
+}
