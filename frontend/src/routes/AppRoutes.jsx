@@ -5,6 +5,7 @@ import {
 } from 'react-router-dom'
 
 import AdminProjectMedia from '../pages/admin/projects/AdminProjectMedia'
+import AdminSkills from '../pages/admin/skills/AdminSkills'
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
@@ -142,14 +143,9 @@ function AppRoutes() {
             {/* EXISTING CONTENT MODULES */}
 
             <Route
-              path="skills"
-              element={
-                <AdminContentPreview
-                  key="skills"
-                  resource="skills"
-                />
-              }
-            />
+  path="skills"
+  element={<AdminSkills />}
+/>
 
             <Route
               path="experiences"

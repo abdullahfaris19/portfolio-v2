@@ -1014,3 +1014,23 @@ Implemented complete project media management:
 
 Cloudinary assets are not automatically deleted when
 project media references are removed.
+
+### Lesson 28.1 — Skills Management CRUD Interface
+
+- Complete authenticated Skills Manager
+- Database-driven skill records
+- Skill creation, editing and deletion
+- Draft, published and archived workflow
+- Search, pagination and filtering
+- Featured skill management
+- Display ordering
+- Backend-generated skill field configuration
+- Reusable secure content administration API
+- CSRF-protected content mutations
+- Responsive light and dark mode design
+- Automated frontend validation tests
+
+Generate the frontend skill configuration:
+
+    cd backend
+    node scripts/exportSkillOptions.js
