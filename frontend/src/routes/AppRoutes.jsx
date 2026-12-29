@@ -6,6 +6,7 @@ import {
 
 import AdminProjectMedia from '../pages/admin/projects/AdminProjectMedia'
 import AdminSkills from '../pages/admin/skills/AdminSkills'
+import AdminExperiences from '../pages/admin/experiences/AdminExperiences'
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
@@ -148,14 +149,9 @@ function AppRoutes() {
 />
 
             <Route
-              path="experiences"
-              element={
-                <AdminContentPreview
-                  key="experiences"
-                  resource="experiences"
-                />
-              }
-            />
+  path="experiences"
+  element={<AdminExperiences />}
+/>
 
             <Route
               path="educations"
