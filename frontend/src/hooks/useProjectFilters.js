@@ -1,4 +1,3 @@
-
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -10,12 +9,17 @@ import {
   filterProjects,
 } from '../utils/projectFilters'
 
+import {
+  paginateProjects,
+} from '../utils/projectCatalog'
+
 const PARAM_KEYS = {
   search: 'q',
   category: 'category',
   technology: 'tech',
   sort: 'sort',
   view: 'view',
+  page: 'page',
 }
 
 function useProjectFilters(projects) {
@@ -41,12 +45,12 @@ function useProjectFilters(projects) {
   const sortParam =
     searchParams.get('sort')
 
-  const viewParam =
-    searchParams.get('view')
-
   const filters = {
     search:
-      (searchParams.get('q') || '').slice(0, 150),
+      (searchParams.get('q') || '').slice(
+        0,
+        150
+      ),
 
     category:
       categories.includes(categoryParam)
@@ -66,26 +70,49 @@ function useProjectFilters(projects) {
         : 'featured',
 
     view:
-      viewParam === 'list'
+      searchParams.get('view') === 'list'
         ? 'list'
         : 'grid',
   }
 
-  const updateFilter = (name, value) => {
-    if (!(name in PARAM_KEYS)) return
+  const filteredProjects = filterProjects(
+    projects,
+    filters
+  )
 
-    const nextParams =
-      new URLSearchParams(searchParams)
+  const pagination = paginateProjects(
+    filteredProjects,
+    searchParams.get('page')
+  )
+
+  const updateFilter = (name, value) => {
+    if (!Object.hasOwn(PARAM_KEYS, name)) {
+      return
+    }
+
+    const nextParams = new URLSearchParams(
+      searchParams
+    )
 
     const paramKey = PARAM_KEYS[name]
 
     if (
       value === DEFAULT_PROJECT_FILTERS[name] ||
-      value === ''
+      value === '' ||
+      (name === 'page' && Number(value) === 1)
     ) {
       nextParams.delete(paramKey)
     } else {
-      nextParams.set(paramKey, value)
+      nextParams.set(paramKey, String(value))
+    }
+
+    // A new search, filter or sort starts at page 1.
+    // Changing the layout preserves the current page.
+    if (
+      ['search', 'category', 'technology', 'sort']
+        .includes(name)
+    ) {
+      nextParams.delete('page')
     }
 
     if (
@@ -101,9 +128,20 @@ function useProjectFilters(projects) {
     })
   }
 
+  const updatePage = (page) => {
+    if (
+      Number.isInteger(page) &&
+      page >= 1 &&
+      page <= pagination.pageCount
+    ) {
+      updateFilter('page', page)
+    }
+  }
+
   const resetFilters = () => {
-    const nextParams =
-      new URLSearchParams(searchParams)
+    const nextParams = new URLSearchParams(
+      searchParams
+    )
 
     Object.values(PARAM_KEYS).forEach(
       (key) => nextParams.delete(key)
@@ -114,11 +152,6 @@ function useProjectFilters(projects) {
     })
   }
 
-  const filteredProjects = filterProjects(
-    projects,
-    filters
-  )
-
   const activeFilterCount = [
     filters.search.trim() !== '',
     filters.category !== 'all',
@@ -128,16 +161,22 @@ function useProjectFilters(projects) {
   const hasCustomSettings =
     activeFilterCount > 0 ||
     filters.sort !== 'featured' ||
-    filters.view !== 'grid'
+    filters.view !== 'grid' ||
+    searchParams.has('page')
 
   return {
     filters,
     categories,
     technologies,
+
     filteredProjects,
+    pagination,
+
     activeFilterCount,
     hasCustomSettings,
+
     updateFilter,
+    updatePage,
     resetFilters,
   }
 }

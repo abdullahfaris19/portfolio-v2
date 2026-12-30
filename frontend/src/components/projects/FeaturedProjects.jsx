@@ -1,39 +1,57 @@
-
-import { useRef } from 'react'
+import {
+  useMemo,
+  useRef,
+} from 'react'
 
 import { Link } from 'react-router-dom'
-
 import { ArrowUpRight } from 'lucide-react'
 
 import gsap from 'gsap'
-
-import {
-  ScrollTrigger,
-} from 'gsap/ScrollTrigger'
-
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
 import SectionHeading from '../ui/SectionHeading'
 
 import ProjectCard from './ProjectCard'
+import ProjectContentFeedback from './ProjectContentFeedback'
 
 import {
   getFeaturedProjects,
 } from '../../data/projects'
+
+import {
+  USE_API_PROJECTS,
+} from '../../config/projectContent'
+
+import {
+  adaptProjectCards,
+} from '../../utils/projectCatalog'
+
+import useProjectPublicContent from '../../hooks/useProjectPublicContent'
 
 gsap.registerPlugin(
   useGSAP,
   ScrollTrigger
 )
 
-function FeaturedProjects() {
+function FeaturedProjectsSection({
+  featuredProjects,
+  loading = false,
+  error = null,
+  reload,
+}) {
   const sectionRef = useRef(null)
 
-  const featuredProjects =
-    getFeaturedProjects()
+  const animationKey = featuredProjects
+    .map((project) => project.id)
+    .join('|')
+
+  const isError = Boolean(error)
 
   useGSAP(
     () => {
+      if (!sectionRef.current) return
+
       const media = gsap.matchMedia()
 
       media.add(
@@ -48,8 +66,7 @@ function FeaturedProjects() {
               duration: 0.85,
               ease: 'power3.out',
 
-              clearProps:
-                'transform,opacity',
+              clearProps: 'transform,opacity',
 
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -80,8 +97,7 @@ function FeaturedProjects() {
                 duration: 0.8,
                 ease: 'power3.out',
 
-                clearProps:
-                  'transform,opacity',
+                clearProps: 'transform,opacity',
 
                 scrollTrigger: {
                   trigger: card,
@@ -92,27 +108,28 @@ function FeaturedProjects() {
             )
           })
 
-          gsap.from(
-            '.featured-projects-footer',
-            {
+          const footer =
+            sectionRef.current.querySelector(
+              '.featured-projects-footer'
+            )
+
+          if (footer) {
+            gsap.from(footer, {
               y: 20,
               opacity: 0,
 
               duration: 0.65,
               ease: 'power2.out',
 
-              clearProps:
-                'transform,opacity',
+              clearProps: 'transform,opacity',
 
               scrollTrigger: {
-                trigger:
-                  '.featured-projects-footer',
-
+                trigger: footer,
                 start: 'top 95%',
                 once: true,
               },
-            }
-          )
+            })
+          }
         }
       )
 
@@ -120,12 +137,16 @@ function FeaturedProjects() {
     },
     {
       scope: sectionRef,
+
+      dependencies: [
+        animationKey,
+        loading,
+        isError,
+      ],
+
+      revertOnUpdate: true,
     }
   )
-
-  if (!featuredProjects.length) {
-    return null
-  }
 
   return (
     <section
@@ -134,44 +155,44 @@ function FeaturedProjects() {
       className="featured-projects-section section-padding"
       aria-label="Featured projects"
     >
-
       <div
         className="featured-projects-glow"
         aria-hidden="true"
       />
 
       <div className="site-container featured-projects-container">
-
         <div className="featured-projects-intro">
-
           <SectionHeading
             label="03 / Selected Work"
             title="Featured"
             highlight="projects."
             description="A collection of digital experiences built with creativity, precision and modern technologies."
           />
-
         </div>
 
         <div className="featured-projects-grid">
-
-          {featuredProjects.map(
-            (project, index) => (
-
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                featured
-              />
-
+          {loading || error || !featuredProjects.length ? (
+            <ProjectContentFeedback
+              loading={loading}
+              error={error}
+              onRetry={reload}
+              emptyMessage="No featured projects yet."
+            />
+          ) : (
+            featuredProjects.map(
+              (project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  featured
+                />
+              )
             )
           )}
-
         </div>
 
         <div className="featured-projects-footer">
-
           <p>
             Explore more of my development work.
           </p>
@@ -180,21 +201,58 @@ function FeaturedProjects() {
             to="/projects"
             className="view-all-projects-button"
           >
-
             View All Projects
 
             <ArrowUpRight
               size={19}
               aria-hidden="true"
             />
-
           </Link>
-
         </div>
-
       </div>
-
     </section>
+  )
+}
+
+function ApiFeaturedProjects() {
+  const {
+    data,
+    loading,
+    error,
+    reload,
+  } = useProjectPublicContent(
+    'featuredProjects',
+    { limit: 6 }
+  )
+
+  const featuredProjects = useMemo(
+    () =>
+      adaptProjectCards(
+        data?.items ?? data,
+        { featuredLayout: true }
+      ),
+    [data]
+  )
+
+  return (
+    <FeaturedProjectsSection
+      featuredProjects={featuredProjects}
+      loading={loading}
+      error={error}
+      reload={reload}
+    />
+  )
+}
+
+function FeaturedProjects() {
+  if (USE_API_PROJECTS) {
+    return <ApiFeaturedProjects />
+  }
+
+  return (
+    <FeaturedProjectsSection
+      featuredProjects={getFeaturedProjects()}
+    />
   )
 }
 

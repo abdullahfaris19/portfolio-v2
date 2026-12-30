@@ -6,6 +6,11 @@ import {
   createPublicContentCache,
 } from '../utils/publicContentCache.js'
 
+import {
+  loadProjectCatalog,
+  ProjectCatalogError,
+} from '../utils/projectCatalog.js'
+
 // ========================================
 // STANDARD PUBLIC API ERROR
 // ========================================
@@ -45,6 +50,11 @@ const resources = {
       page: 1,
       limit: 12,
     },
+
+    projectCatalog: {
+  path: 'catalog:projects',
+  fields: {},
+},
 
     fields: {
       ...listFields,
@@ -153,6 +163,9 @@ const resources = {
     ],
   },
 }
+
+
+
 
 // ========================================
 // PARAMETER VALIDATION
@@ -557,22 +570,42 @@ export function createPublicContentService({
   // ======================================
 
   function get(resource, params = {}) {
-    try {
-      const request = buildPublicRequest(
-        resource,
-        params
-      )
+  const request = buildPublicRequest(
+    resource,
+    params
+  )
 
-      return cache.get(
-        cacheKey(request),
+  return cache.get(
+    cacheKey(request),
+    async (signal) => {
+      if (resource === 'projectCatalog') {
+        try {
+          return await loadProjectCatalog(
+            (pageParams) =>
+              fetchData(
+                buildPublicRequest(
+                  'projects',
+                  pageParams
+                ),
+                signal
+              )
+          )
+        } catch (error) {
+          if (error instanceof ProjectCatalogError) {
+            throw new PublicContentError(
+              'format',
+              error.message
+            )
+          }
 
-        (signal) => fetchData(request, signal)
-      )
+          throw error
+        }
+      }
 
-    } catch (error) {
-      return Promise.reject(error)
+      return fetchData(request, signal)
     }
-  }
+  )
+}
 
   return {
     get,

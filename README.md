@@ -1094,3 +1094,30 @@ node --test frontend/tests/publicContent.test.js
 Run the live public content diagnostic:
 
 node frontend/scripts/checkPublicContent.js
+
+
+
+### Lesson 28.4.2 — Dynamic Project Integration
+
+- Dynamic featured projects from the public REST API.
+- Public project catalogue with cached multi-page retrieval.
+- Project adapters compatible with existing card designs.
+- Cloudinary cover image and gallery image support.
+- Search, category and technology filters.
+- Sorting, pagination and URL-based state.
+- Responsive grid and list views.
+- GSAP animation preservation.
+- Accessible loading, error and empty states.
+- Dynamic project overview routes in API preview mode.
+- Automated project catalogue regression tests.
+
+#### Content source configuration
+
+The original static project content remains the default
+until production data migration is completed.
+
+Set VITE_PUBLIC_PROJECTS_SOURCE=api locally to preview
+published MongoDB project content.
+
+The existing project data, images and case studies
+remain preserved.

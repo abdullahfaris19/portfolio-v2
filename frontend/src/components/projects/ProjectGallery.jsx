@@ -14,7 +14,8 @@ function ProjectGallery({
   totalCount,
   view,
   onReset,
-}) {
+  offset = 0,
+})  {
   const galleryRef = useRef(null)
 
   const animationKey = projects
@@ -119,7 +120,7 @@ function ProjectGallery({
             <ProjectCard
               key={project.id}
               project={project}
-              index={index}
+              index={offset + index}
             />
 
           ))}
