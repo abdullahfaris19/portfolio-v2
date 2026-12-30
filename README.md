@@ -1232,3 +1232,56 @@ Enable the API experience timeline:
 Existing internship milestones, learning outcomes,
 planned technologies and static experience records
 remain preserved.
+
+
+
+## Lesson 28.4.6 — Dynamic Education and Qualifications
+
+### Features
+
+- Published MongoDB education records
+- Shared education catalog and caching
+- Automatic education pagination
+- Dynamic academic status and period formatting
+- Degree, diploma, certificate and school support
+- Completed qualification cards
+- Academic grades and achievements
+- Safe HTTPS credential links
+- Original education icon mapping
+- GSAP animation preservation
+- Loading, error and empty states
+- Reduced-motion accessibility
+- Automated education integration tests
+
+### Enable dynamic education
+
+    $env:VITE_PUBLIC_EDUCATIONS_SOURCE = "api"
+    npm.cmd run dev
+
+### Public endpoint
+
+    GET /api/educations?page=1&limit=50&sort=display-order
+
+### Automated testing
+
+    node --test frontend/tests/educationAdapter.test.js
+
+### Content preservation
+
+All original static academic records and qualification
+cards remain available by default.
+
+## Lesson 28.4 — Dynamic Frontend Integration
+
+Completed integrations:
+
+1. Public content API services and caching
+2. Featured projects and searchable project gallery
+3. Dynamic project case studies
+4. Animated technology stack
+5. Professional experience timeline
+6. Education and qualifications
+
+Dynamic and static content sources can be configured
+independently. Real content migration is performed
+before production deployment.

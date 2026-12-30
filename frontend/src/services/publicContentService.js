@@ -11,6 +11,11 @@ import {
   ProjectCatalogError,
 } from '../utils/projectCatalog.js'
 
+import {
+  loadEducationCatalog,
+  EducationCatalogError,
+} from '../utils/educationCatalog.js'
+
 // ========================================
 // STANDARD PUBLIC API ERROR
 // ========================================
@@ -43,6 +48,13 @@ const listFields = {
 }
 
 const resources = {
+
+    educationCatalog: {
+
+    path: 'catalog:educations',
+
+    fields: {},
+  },
 
   projectCatalog: {
     path: 'catalog:projects',
@@ -581,6 +593,44 @@ export function createPublicContentService({
   return cache.get(
     cacheKey(request),
     async (signal) => {
+
+            if (resource === 'educationCatalog') {
+
+        try {
+
+          return await loadEducationCatalog(
+
+            (pageParams) =>
+
+              fetchData(
+
+                buildPublicRequest(
+
+                  'educations',
+
+                  pageParams
+                ),
+
+                signal
+              )
+          )
+
+        } catch (error) {
+
+          if (error instanceof EducationCatalogError) {
+
+            throw new PublicContentError(
+
+              'format',
+
+              error.message
+            )
+          }
+
+          throw error
+        }
+      }
+
       if (resource === 'projectCatalog') {
         try {
           return await loadProjectCatalog(

@@ -1155,3 +1155,270 @@
   }
 
 }
+
+
+
+/* ========================================
+   LESSON 28.4.6
+   DYNAMIC EDUCATION & QUALIFICATIONS
+======================================== */
+
+/* ========================================
+   PAUSED EDUCATION STATUS
+======================================== */
+
+.about-education-status.paused {
+  background: var(--color-surface-hover);
+  color: var(--color-muted);
+}
+
+/* ========================================
+   ACADEMIC METADATA
+======================================== */
+
+.education-academic-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 12px;
+}
+
+.education-academic-meta > span {
+  padding: 5px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+
+  background: var(--color-background);
+  color: var(--color-muted);
+
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ACADEMIC GRADES
+======================================== */
+
+.education-grade,
+.education-qualification-grade {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  background: var(--color-glow);
+  color: var(--color-accent);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.education-grade {
+  margin-top: 18px;
+}
+
+.education-qualification-grade {
+  margin-bottom: 20px;
+}
+
+.education-grade svg,
+.education-qualification-grade svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   CREDENTIAL LINK
+======================================== */
+
+.education-credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 44px;
+  margin-top: 20px;
+
+  color: var(--color-accent);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color 200ms ease;
+}
+
+.education-credential-link svg {
+  transition: transform 200ms ease;
+}
+
+.education-credential-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ========================================
+   CONTENT FEEDBACK
+======================================== */
+
+.education-content-feedback {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+
+  min-height: 230px;
+  padding: 32px 24px;
+
+  text-align: center;
+}
+
+.education-content-feedback > svg {
+  color: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.education-content-feedback h3 {
+  color: var(--color-text);
+
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+}
+
+.education-content-feedback p {
+  max-width: 420px;
+
+  color: var(--color-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   RETRY BUTTON
+======================================== */
+
+.education-content-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  margin-top: 6px;
+  padding: 10px 20px;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    background 200ms ease;
+}
+
+.education-content-button:hover {
+  background: var(--color-glow);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.education-loading-spinner {
+  animation:
+    education-loading-spin
+    1.2s linear infinite;
+}
+
+@keyframes education-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.education-content-button:focus-visible,
+.education-credential-link:focus-visible,
+.about-qualification-footer a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.about-education-card h3,
+.about-education-institution,
+.about-education-description,
+.about-qualification-card h3,
+.about-qualification-card > p {
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .education-academic-meta {
+    gap: 5px;
+  }
+
+  .education-academic-meta > span {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  .education-content-feedback {
+    min-height: 200px;
+    padding: 25px 16px;
+  }
+
+  .education-grade,
+  .education-qualification-grade {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .education-loading-spinner {
+    animation: none;
+  }
+
+  .education-content-button,
+  .education-credential-link,
+  .education-credential-link svg {
+    transition: none;
+  }
+
+  .education-credential-link:hover svg {
+    transform: none;
+  }
+}
