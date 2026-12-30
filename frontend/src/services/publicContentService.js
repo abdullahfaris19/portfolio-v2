@@ -43,18 +43,21 @@ const listFields = {
 }
 
 const resources = {
+
+  projectCatalog: {
+    path: 'catalog:projects',
+
+    fields: {},
+  },
+
   projects: {
     path: '/projects',
 
     defaults: {
       page: 1,
+
       limit: 12,
     },
-
-    projectCatalog: {
-  path: 'catalog:projects',
-  fields: {},
-},
 
     fields: {
       ...listFields,

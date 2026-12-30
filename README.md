@@ -1187,3 +1187,48 @@ Only published skills are available through the public API.
 
 Existing portfolio layouts, hero technology animations,
 static technology data and public routes are preserved.
+
+
+## Lesson 28.4.5 — Dynamic Professional Experience Timeline
+
+### Features
+
+- Public MongoDB experience API integration
+- Cached and validated public experience data
+- ISO employment date formatting
+- Current and completed employment status
+- Company logo support with initials fallback
+- Company website links
+- Location and work mode presentation
+- Dynamic responsibilities and achievements
+- Shared technology icons
+- Published related project resolution
+- Multiple related projects per experience
+- Expandable experience cards
+- GSAP timeline animation preservation
+- Experience pagination
+- Loading, error and empty states
+- Reduced motion support
+- Optional legacy internship detail mapping
+- Automated adapter tests
+
+### Data source
+
+Static experience data remains the default.
+
+Enable the API experience timeline:
+
+    $env:VITE_PUBLIC_EXPERIENCES_SOURCE = "api"
+    npm.cmd run dev
+
+### Public endpoint
+
+    GET /api/experiences?page=1&limit=50&sort=display-order
+
+### Testing
+
+    node --test frontend/tests/experienceAdapter.test.js
+
+Existing internship milestones, learning outcomes,
+planned technologies and static experience records
+remain preserved.

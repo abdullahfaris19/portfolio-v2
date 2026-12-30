@@ -1020,3 +1020,267 @@
   }
 
 }
+
+
+
+/* =========================================
+   LESSON 28.4.5
+   DYNAMIC EXPERIENCE TIMELINE
+========================================= */
+
+/* =========================================
+   COMPANY WEBSITE LINK
+========================================= */
+
+.experience-company-link {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  color: inherit;
+
+  text-decoration: none;
+
+  transition:
+    color 200ms ease;
+}
+
+.experience-company-link:hover {
+
+  color: var(--color-accent);
+}
+
+.experience-company-link svg {
+
+  flex-shrink: 0;
+
+  transition:
+    transform 200ms ease;
+}
+
+.experience-company-link:hover svg {
+
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   CONTENT ACTION BUTTON
+========================================= */
+
+.experience-content-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+
+  padding: 10px 18px;
+
+  background: var(--color-surface);
+
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 10px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+
+    color 200ms ease,
+
+    border-color 200ms ease,
+
+    background 200ms ease;
+}
+
+.experience-content-button:hover:not(:disabled) {
+
+  color: var(--color-accent);
+
+  border-color: var(--color-accent);
+
+  background: var(--color-glow);
+}
+
+.experience-content-button:disabled {
+
+  cursor: not-allowed;
+
+  opacity: 0.45;
+}
+
+.experience-content-button:focus-visible,
+
+.experience-company-link:focus-visible {
+
+  outline: 2px solid var(--color-accent);
+
+  outline-offset: 5px;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.experience-pagination {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin-top: 30px;
+}
+
+.experience-pagination > span {
+
+  font-family: var(--font-code);
+
+  font-size: 11px;
+
+  color: var(--color-muted);
+}
+
+/* =========================================
+   RELATED PROJECT FEEDBACK
+========================================= */
+
+.experience-related-feedback {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 24px;
+
+  padding: 18px;
+
+  color: var(--color-muted);
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 12px;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+/* =========================================
+   LOADING ANIMATION
+========================================= */
+
+.experience-loading-spinner {
+
+  animation:
+    experience-loading-spin
+    1.2s linear infinite;
+}
+
+@keyframes experience-loading-spin {
+
+  to {
+
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   LONG DYNAMIC CONTENT
+========================================= */
+
+.experience-description,
+
+.experience-role-info h3,
+
+.experience-role-info p,
+
+.experience-project-content,
+
+.experience-responsibility-card p,
+
+.experience-learning-list span {
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .experience-pagination {
+
+    gap: 10px;
+  }
+
+  .experience-content-button {
+
+    padding: 9px 13px;
+  }
+
+  .experience-related-feedback {
+
+    flex-direction: column;
+
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-loading-spinner {
+
+    animation: none;
+  }
+
+  .experience-company-link,
+
+  .experience-company-link svg,
+
+  .experience-content-button {
+
+    transition: none;
+  }
+
+  .experience-company-link:hover svg {
+
+    transform: none;
+  }
+}

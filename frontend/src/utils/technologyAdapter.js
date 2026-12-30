@@ -249,3 +249,13 @@ export function filterTechnologies(
     (card) => card.category === category
   )
 }
+
+
+// ======================================
+// SHARED TECHNOLOGY ICON RESOLVER
+// ======================================
+
+export function resolveTechnologyIconKey(value) {
+
+  return known.get(token(value))?.icon || 'code'
+}
