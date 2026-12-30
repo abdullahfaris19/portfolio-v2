@@ -48,23 +48,48 @@ export async function requestJson(
   }
 
   let response
-  let body
+let body
 
-  try {
-    response = await fetch(url, {
-      ...options,
+const headers = new Headers(options.headers || {})
 
-      redirect: 'error',
+headers.set('Connection', 'close')
 
-      signal: AbortSignal.timeout(15000),
-    })
+try {
+  response = await fetch(url, {
+    ...options,
+    headers,
+    redirect: 'error',
+    signal: AbortSignal.timeout(15000),
+  })
 
-    body = await response.json()
-  } catch {
-    throw new DiagnosticAuthError(
-      'Local API request failed or returned non-JSON content.'
-    )
-  }
+  body = await response.json()
+  } catch (error) {
+  console.error('-----------------------------------')
+  console.error('Local API Diagnostic')
+  console.error('-----------------------------------')
+
+  console.error('Method:', options.method || 'GET')
+  console.error('Endpoint:', url.pathname)
+  console.error('HTTP status:', response?.status ?? 'Unavailable')
+
+  console.error(
+    'Content type:',
+    response?.headers.get('content-type') || 'Unavailable'
+  )
+
+  console.error('Error type:', error.name)
+
+  console.error(
+    'Error code:',
+    error.cause?.code || error.code || 'Unavailable'
+  )
+
+  console.error('-----------------------------------')
+
+  throw new DiagnosticAuthError(
+    'Local API request failed or returned non-JSON content.'
+  )
+}
 
   return {
     status: response.status,

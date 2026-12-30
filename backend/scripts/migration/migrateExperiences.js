@@ -521,8 +521,7 @@ async function main() {
   } = await import('../adminSession.js')
 
   const baseUrl =
-
-    `http://localhost:${env.PORT}`
+  `http://127.0.0.1:${env.PORT}`
 
   let session
 
