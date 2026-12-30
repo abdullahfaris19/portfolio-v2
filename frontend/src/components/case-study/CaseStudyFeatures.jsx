@@ -71,7 +71,7 @@ function CaseStudyFeatures({ features }) {
 
           return (
             <article
-              key={feature.title}
+              key={feature.key || feature.title}
               className="case-feature-card case-reveal"
             >
 

@@ -35,7 +35,7 @@ function CaseStudyChallenges({ challenges }) {
         {challenges.map((challenge, index) => (
 
           <article
-            key={challenge.title}
+            key={challenge.key || challenge.title}
             className="case-challenge-card case-reveal"
           >
 

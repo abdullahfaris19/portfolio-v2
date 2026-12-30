@@ -54,16 +54,28 @@ gsap.registerPlugin(
   ScrollTrigger
 )
 
-function CaseStudyPage({
+export function CaseStudyPage({
   project,
   study,
   index,
   previous,
   next,
+  sections,
 }) {
   const pageRef = useRef(null)
 
   const progress = useReadingProgress(pageRef)
+
+  const visibleSectionIds = sections?.map(
+    (section) => section.id
+  )
+
+  const sectionKey =
+    visibleSectionIds?.join('|') || 'static'
+
+  const showSection = (id) =>
+    !visibleSectionIds ||
+    visibleSectionIds.includes(id)
 
   useGSAP(
     () => {
@@ -72,7 +84,6 @@ function CaseStudyPage({
       media.add(
         '(prefers-reduced-motion: no-preference)',
         () => {
-
           // Hero entrance animation
 
           gsap.fromTo(
@@ -84,9 +95,12 @@ function CaseStudyPage({
             {
               y: 0,
               opacity: 1,
+
               duration: 0.75,
               stagger: 0.085,
+
               ease: 'power3.out',
+
               clearProps: 'transform,opacity',
             }
           )
@@ -99,7 +113,6 @@ function CaseStudyPage({
             )
 
           elements.forEach((element) => {
-
             gsap.fromTo(
               element,
               {
@@ -109,6 +122,7 @@ function CaseStudyPage({
               {
                 y: 0,
                 opacity: 1,
+
                 duration: 0.65,
                 ease: 'power3.out',
 
@@ -121,7 +135,6 @@ function CaseStudyPage({
                 clearProps: 'transform,opacity',
               }
             )
-
           })
 
           ScrollTrigger.refresh()
@@ -132,6 +145,13 @@ function CaseStudyPage({
     },
     {
       scope: pageRef,
+
+      dependencies: [
+        study,
+        sectionKey,
+      ],
+
+      revertOnUpdate: true,
     }
   )
 
@@ -139,19 +159,22 @@ function CaseStudyPage({
     <article
       ref={pageRef}
       className="case-study-page"
-    >
 
+      data-content-source={
+        project.source === 'api'
+          ? 'api'
+          : undefined
+      }
+    >
       <div
         className="case-reading-progress"
         aria-hidden="true"
       >
-
         <div
           style={{
             transform: `scaleX(${progress / 100})`,
           }}
         />
-
       </div>
 
       <div
@@ -171,42 +194,58 @@ function CaseStudyPage({
 
           <CaseStudyNavigation
             progress={progress}
+            sections={sections}
           />
 
           <div className="case-main-content">
 
             <CaseStudyOverview
               study={study}
+              visibleSectionIds={visibleSectionIds}
             />
 
-            <CaseStudyFeatures
-              features={study.features}
-            />
+            {showSection('features') && (
+              <CaseStudyFeatures
+                features={study.features}
+              />
+            )}
 
-            <CaseStudyArchitecture
-              architecture={study.architecture}
-              status={study.architectureStatus}
-            />
+            {showSection('architecture') && (
+              <CaseStudyArchitecture
+                architecture={study.architecture}
+                status={study.architectureStatus}
+              />
+            )}
 
-            <CaseStudyGallery
-              images={study.gallery}
-            />
+            {showSection('gallery') && (
+              <CaseStudyGallery
+                images={study.gallery}
+              />
+            )}
 
-            <CaseStudyTechStack
-              stack={study.stack}
-            />
+            {showSection('technology') && (
+              <CaseStudyTechStack
+                stack={study.stack}
+              />
+            )}
 
-            <CaseStudyTimeline
-              timeline={study.timeline}
-            />
+            {showSection('timeline') && (
+              <CaseStudyTimeline
+                timeline={study.timeline}
+              />
+            )}
 
-            <CaseStudyChallenges
-              challenges={study.challenges}
-            />
+            {showSection('challenges') && (
+              <CaseStudyChallenges
+                challenges={study.challenges}
+              />
+            )}
 
-            <CaseStudyLearning
-              learning={study.learning}
-            />
+            {showSection('learning') && (
+              <CaseStudyLearning
+                learning={study.learning}
+              />
+            )}
 
           </div>
 
@@ -218,7 +257,6 @@ function CaseStudyPage({
         />
 
       </div>
-
     </article>
   )
 }

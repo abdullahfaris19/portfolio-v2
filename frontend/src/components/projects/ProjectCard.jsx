@@ -226,11 +226,7 @@ function ProjectCard({
             <Link
               to={`/projects/${project.slug}`}
               className="project-case-study-link"
-              aria-label={`${
-  project.source === 'api'
-    ? 'View project'
-    : 'Explore case study'
-}: ${project.title}`}
+              aria-label={`Explore case study: ${project.title}`}
             >
 
               Explore case study

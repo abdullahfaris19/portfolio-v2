@@ -1121,3 +1121,22 @@ published MongoDB project content.
 
 The existing project data, images and case studies
 remain preserved.
+
+
+### Lesson 28.4.3 — Dynamic Project Case Studies
+
+- MongoDB-powered individual project case study pages.
+- Shared static and dynamic case study layout.
+- Structured case study data adapters.
+- Dynamic architecture diagrams and development timelines.
+- Cloudinary cover and screenshot gallery integration.
+- Accessible image lightbox with keyboard navigation.
+- Dynamic section navigation and reading progress.
+- Previous and next published project navigation.
+- GSAP animations and reduced-motion support.
+- Loading, error and unavailable-project states.
+- Safe URL handling and optional content validation.
+- Automated case study adapter tests.
+
+The existing static project data remains preserved until
+the production data migration phase.

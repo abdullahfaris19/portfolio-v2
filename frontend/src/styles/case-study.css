@@ -1662,3 +1662,114 @@
     transform: none;
   }
 }
+
+
+
+/* ========================================
+   DYNAMIC CASE STUDY ENHANCEMENTS
+   Lesson 28.4.3
+======================================== */
+
+/* The API currently supplies two hero statistics. */
+
+.case-study-page[data-content-source="api"]
+.case-stat-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+/* Preserve multiline content entered through admin. */
+
+.case-study-page[data-content-source="api"]
+.case-overview-card > p,
+
+.case-study-page[data-content-source="api"]
+.case-feature-card > p,
+
+.case-study-page[data-content-source="api"]
+.case-architecture-node p,
+
+.case-study-page[data-content-source="api"]
+.case-timeline-card > p,
+
+.case-study-page[data-content-source="api"]
+.case-challenge-problem > p,
+
+.case-study-page[data-content-source="api"]
+.case-challenge-solution > p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Longer dynamic architecture diagrams. */
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"] {
+  flex-direction: column;
+
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"]
+.case-architecture-step {
+  flex-direction: column;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"]
+.case-architecture-node {
+  min-height: 140px;
+  padding: 20px;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"]
+.case-architecture-connector {
+  width: 100%;
+  height: 30px;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"]
+.case-arrow-desktop {
+  display: none;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-flow[data-layout="vertical"]
+.case-arrow-mobile {
+  display: block;
+}
+
+/* Improve readability for plain-text architecture. */
+
+.case-study-page[data-content-source="api"]
+.case-architecture-step:only-child
+.case-architecture-node {
+  padding: 24px;
+}
+
+.case-study-page[data-content-source="api"]
+.case-architecture-step:only-child
+.case-architecture-node p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* Prevent long dynamic titles from overflowing. */
+
+.case-study-page[data-content-source="api"]
+.case-feature-card h3,
+
+.case-study-page[data-content-source="api"]
+.case-stack-content h3,
+
+.case-study-page[data-content-source="api"]
+.case-timeline-card h3,
+
+.case-study-page[data-content-source="api"]
+.case-challenge-heading h3 {
+  overflow-wrap: anywhere;
+}

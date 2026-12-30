@@ -8,25 +8,46 @@ import {
 } from 'lucide-react'
 
 import ImageLightbox from './ImageLightbox'
+import {
+  resolveCaseStudyImage,
+} from '../../utils/caseStudyAdapter'
 
 function GalleryImage({ image }) {
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] =
+    useState(false)
 
-  if (failed) {
+  const src = resolveCaseStudyImage(
+    image,
+    import.meta.env.BASE_URL
+  )
+
+  if (failed || !src) {
     return (
       <div className="case-gallery-placeholder">
-        <ImageOff size={30} aria-hidden="true" />
+
+        <ImageOff
+          size={30}
+          aria-hidden="true"
+        />
+
         <span>Screenshot unavailable</span>
+
       </div>
     )
   }
 
   return (
     <img
-      src={`${import.meta.env.BASE_URL}${image.src}`}
-      alt={image.alt}
+      src={src}
+
+      alt={image.alt || image.title}
+
+      width={image.width}
+      height={image.height}
+
       loading="lazy"
       decoding="async"
+
       onError={() => setFailed(true)}
     />
   )

@@ -2,7 +2,12 @@
 import {
   useEffect,
   useRef,
+  useState,
 } from 'react'
+
+import {
+  resolveCaseStudyImage,
+} from '../../utils/caseStudyAdapter'
 
 import {
   X,
@@ -172,25 +177,44 @@ function ImageLightbox({
 }
 
 function LightboxImage({ image }) {
+  const [failed, setFailed] =
+    useState(false)
+
+  const src = resolveCaseStudyImage(
+    image,
+    import.meta.env.BASE_URL
+  )
+
   return (
     <div className="case-lightbox-image-wrapper">
 
-      <img
-        src={`${import.meta.env.BASE_URL}${image.src}`}
-        alt={image.alt}
-        onError={(event) => {
-          event.currentTarget.hidden = true
-          event.currentTarget.nextElementSibling.hidden = false
-        }}
-      />
+      {failed || !src ? (
+        <div className="case-image-error">
 
-      <div
-        className="case-image-error"
-        hidden
-      >
-        <ImageOff size={32} aria-hidden="true" />
-        <p>Unable to load this screenshot.</p>
-      </div>
+          <ImageOff
+            size={32}
+            aria-hidden="true"
+          />
+
+          <p>
+            Unable to load this screenshot.
+          </p>
+
+        </div>
+      ) : (
+        <img
+          src={src}
+
+          alt={image.alt || image.title}
+
+          width={image.width}
+          height={image.height}
+
+          decoding="async"
+
+          onError={() => setFailed(true)}
+        />
+      )}
 
     </div>
   )

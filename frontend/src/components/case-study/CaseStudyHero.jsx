@@ -56,8 +56,13 @@ function CaseStudyHero({
       <div className="case-hero-meta case-hero-reveal">
 
         <p className="case-eyebrow">
-          {String(index + 1).padStart(2, '0')}
-          {' / PROJECT CASE STUDY'}
+          {
+  Number.isInteger(index)
+    ? `${String(index + 1).padStart(2, '0')} / `
+    : ''
+}
+
+PROJECT CASE STUDY
         </p>
 
         <span className="case-project-status">
@@ -129,7 +134,13 @@ function CaseStudyHero({
 
       <div className="case-stat-grid">
 
-        {statistics.map(
+        {statistics
+  .filter(
+    ({ value }) =>
+      project.source !== 'api' ||
+      Boolean(value)
+  )
+  .map(
           ({ label, value, Icon }) => (
 
             <div

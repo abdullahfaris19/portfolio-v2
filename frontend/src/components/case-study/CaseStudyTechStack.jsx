@@ -30,7 +30,12 @@ const customIcons = {
 }
 
 function StackIcon({ name }) {
-  const iconName = iconNames[name]
+  const iconName = Object.hasOwn(
+    iconNames,
+    name
+  )
+    ? iconNames[name]
+    : null
 
   if (iconName) {
     return (
@@ -41,7 +46,12 @@ function StackIcon({ name }) {
     )
   }
 
-  const Icon = customIcons[name] || Code2
+  const Icon = Object.hasOwn(
+    customIcons,
+    name
+  )
+    ? customIcons[name]
+    : Code2
 
   return (
     <Icon

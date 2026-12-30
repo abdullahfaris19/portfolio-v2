@@ -52,7 +52,14 @@ function CaseStudyArchitecture({
           {status}
         </figcaption>
 
-        <ol className="case-architecture-flow">
+        <ol
+  className="case-architecture-flow"
+  data-layout={
+    architecture.length > 4
+      ? 'vertical'
+      : undefined
+  }
+>
 
           {architecture.map((node, index) => {
             const Icon =
@@ -60,7 +67,7 @@ function CaseStudyArchitecture({
 
             return (
               <li
-                key={node.title}
+                key={node.key || node.title}
                 className="case-architecture-step"
               >
 
