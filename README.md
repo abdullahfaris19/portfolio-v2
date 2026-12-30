@@ -1371,3 +1371,36 @@ fingerprint.
 Migration does not automatically publish records,
 overwrite existing project content, replace existing
 media or activate the public API-based portfolio.
+
+## Lesson 29.3 — Technology Skills Migration
+
+The existing static technology stack can be migrated into
+MongoDB through the authenticated administrator API.
+
+### Features
+
+- Migration of 18 legacy technologies
+- Administrator-configured proficiency levels
+- Original icon and display order preservation
+- Theme-aware technology colors
+- Category mapping and alias normalization
+- Duplicate detection across publication states
+- Database and unique index verification
+- Approved dry-run migration
+- Non-destructive draft creation
+- Local pre-migration content backup
+- Automated public visibility verification
+
+### Migration commands
+
+npm run migration:skills:plan
+
+npm run migration:skills:dry-run
+
+npm run migration:skills:apply
+
+All proficiency levels must be configured in
+backend/scripts/migration/skillLevels.json.
+
+Migration never automatically publishes records or overwrites
+existing skills.

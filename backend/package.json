@@ -20,7 +20,10 @@
     "migration:projects:plan": "node scripts/migration/migrateProjects.js --plan",
     "migration:projects:dry-run": "node scripts/migration/migrateProjects.js --dry-run",
     "migration:projects:apply": "node scripts/migration/migrateProjects.js --apply",
-    "migration:projects:media": "node scripts/migration/migrateProjects.js --media"
+    "migration:projects:media": "node scripts/migration/migrateProjects.js --media",
+    "migration:skills:plan": "node scripts/migration/migrateSkills.js --plan",
+    "migration:skills:dry-run": "node scripts/migration/migrateSkills.js --dry-run",
+    "migration:skills:apply": "node scripts/migration/migrateSkills.js --apply"
   },
   "keywords": [],
   "author": "Abdullah Faris",

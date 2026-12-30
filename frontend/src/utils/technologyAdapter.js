@@ -2,6 +2,10 @@ import {
   technologies,
 } from '../data/technologies.js'
 
+import {
+  resolveTechnologyColor,
+} from '../config/technologyPresentation.js'
+
 // ======================================
 // CATEGORY CONFIGURATION
 // ======================================
@@ -148,11 +152,10 @@ export function adaptTechnologyCards(data) {
         iconUrl:
           safeTechnologyIconUrl(skill.iconUrl),
 
-        color:
-          /^#[0-9a-f]{6}$/i.test(skill.color)
-            ? skill.color
-            : legacy?.color || 'var(--color-text)',
-
+                color: resolveTechnologyColor(
+          skill,
+          legacy
+        ),
         level:
           Object.hasOwn(levels, skill.level)
             ? levels[skill.level]
