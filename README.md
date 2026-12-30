@@ -1404,3 +1404,38 @@ backend/scripts/migration/skillLevels.json.
 
 Migration never automatically publishes records or overwrites
 existing skills.
+
+## Lesson 29.4 — Internship and Professional Experience Migration
+
+The existing Big Brains internship is migrated into MongoDB
+through the authenticated administrator REST API.
+
+### Features
+
+- Validated internship data migration
+- Current employment date preservation
+- Responsibility migration
+- Completed milestone migration
+- Actual technology stack preservation
+- Related project ObjectId resolution
+- Live database verification
+- Draft-only publication workflow
+- Duplicate identity detection
+- Local migration locking
+- Secure approval fingerprints
+- Local pre-migration content backup
+- Public API visibility verification
+
+### Commands
+
+npm run migration:experiences:plan
+
+npm run migration:experiences:dry-run
+
+npm run migration:experiences:apply
+
+The existing legacy detail registry preserves rich internship
+presentation information not represented in the core MongoDB schema.
+
+Migration does not publish records or activate the dynamic
+public experience timeline automatically.

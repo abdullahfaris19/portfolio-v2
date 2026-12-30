@@ -26,7 +26,10 @@
     "migration:projects:media": "npm run migration:projects:media --prefix backend",
     "migration:skills:plan": "npm run migration:skills:plan --prefix backend",
     "migration:skills:dry-run": "npm run migration:skills:dry-run --prefix backend",
-    "migration:skills:apply": "npm run migration:skills:apply --prefix backend"
+    "migration:skills:apply": "npm run migration:skills:apply --prefix backend",
+    "migration:experiences:plan": "npm run migration:experiences:plan --prefix backend",
+    "migration:experiences:dry-run": "npm run migration:experiences:dry-run --prefix backend",
+    "migration:experiences:apply": "npm run migration:experiences:apply --prefix backend"
   },
   "repository": {
     "type": "git",
