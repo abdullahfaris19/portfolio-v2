@@ -5,7 +5,10 @@ import {
   Lightbulb,
 } from 'lucide-react'
 
-function CaseStudyOverview({ study }) {
+function CaseStudyOverview({
+  study,
+  visibleSectionIds,
+}) {
   const sections = [
     {
       id: 'overview',
@@ -35,7 +38,13 @@ function CaseStudyOverview({ study }) {
 
   return (
     <>
-      {sections.map(
+      {sections
+  .filter(
+    (section) =>
+      !visibleSectionIds ||
+      visibleSectionIds.includes(section.id)
+  )
+  .map(
         ({
           id,
           number,

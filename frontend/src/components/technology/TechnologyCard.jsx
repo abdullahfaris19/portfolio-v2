@@ -1,4 +1,3 @@
-
 import { useRef } from 'react'
 
 import gsap from 'gsap'
@@ -13,8 +12,14 @@ function TechnologyCard({
   categoryLabel,
 }) {
   const cardRef = useRef(null)
+
   const iconRef = useRef(null)
+
   const motionRef = useRef(null)
+
+  // ====================================
+  // INTERACTIVE ICON ANIMATION
+  // ====================================
 
   useGSAP(
     () => {
@@ -22,8 +27,10 @@ function TechnologyCard({
 
       media.add(
         '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',
+
         () => {
           motionRef.current = {
+
             x: gsap.quickTo(
               iconRef.current,
               'x',
@@ -60,13 +67,20 @@ function TechnologyCard({
 
       return () => media.revert()
     },
+
     {
       scope: cardRef,
     }
   )
 
+  // ====================================
+  // POINTER MOVEMENT
+  // ====================================
+
   const handlePointerMove = (event) => {
-    if (event.pointerType === 'touch') return
+    if (event.pointerType === 'touch') {
+      return
+    }
 
     const card = cardRef.current
 
@@ -112,18 +126,29 @@ function TechnologyCard({
     )
   }
 
+  // ====================================
+  // RESET ANIMATION
+  // ====================================
+
   const handlePointerLeave = () => {
     motionRef.current?.x(0)
+
     motionRef.current?.y(0)
+
     motionRef.current?.rotation(0)
   }
 
   return (
     <article
+
       ref={cardRef}
+
       className="technology-card"
+
       onPointerMove={handlePointerMove}
+
       onPointerLeave={handlePointerLeave}
+
       style={{
         '--technology-color':
           technology.color,
@@ -137,6 +162,8 @@ function TechnologyCard({
 
       <div className="technology-card-content">
 
+        {/* Technology icon */}
+
         <div className="technology-icon-container">
 
           <div
@@ -146,6 +173,7 @@ function TechnologyCard({
 
             <TechnologyIcon
               name={technology.icon}
+              iconUrl={technology.iconUrl}
               className="technology-brand-icon"
             />
 
@@ -153,13 +181,37 @@ function TechnologyCard({
 
         </div>
 
+        {/* Technology name */}
+
         <h3 className="technology-name">
           {technology.name}
         </h3>
 
+        {/* Category */}
+
         <span className="technology-category">
           {categoryLabel}
         </span>
+
+        {/* Dynamic skill details */}
+
+        {technology.source === 'api' && (
+          <div className="technology-skill-details">
+
+            {technology.level && (
+              <span className="technology-skill-level">
+                {technology.level}
+              </span>
+            )}
+
+            {technology.featured && (
+              <span className="technology-skill-featured">
+                Featured
+              </span>
+            )}
+
+          </div>
+        )}
 
       </div>
 

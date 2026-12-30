@@ -10,9 +10,12 @@ import {
   caseStudySections,
 } from '../../data/caseStudies'
 
-function CaseStudyNavigation({ progress }) {
+function CaseStudyNavigation({
+  progress,
+  sections = caseStudySections,
+}) {
   const [activeSection, setActiveSection] =
-    useState('overview')
+  useState(sections[0]?.id || 'overview')
 
   useEffect(() => {
     let frameId = null
@@ -29,9 +32,10 @@ function CaseStudyNavigation({ progress }) {
 
       const offset = headerHeight + 60
 
-      let currentSection = 'overview'
+      let currentSection =
+  sections[0]?.id || 'overview'
 
-      for (const section of caseStudySections) {
+for (const section of sections) {
         const element =
           document.getElementById(section.id)
 
@@ -82,7 +86,7 @@ function CaseStudyNavigation({ progress }) {
         cancelAnimationFrame(frameId)
       }
     }
-  }, [])
+  }, [sections])
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id)
@@ -136,7 +140,7 @@ function CaseStudyNavigation({ progress }) {
 
         <div className="case-navigation-links">
 
-          {caseStudySections.map(
+          {sections.map(
             (section, index) => (
 
               <button

@@ -1061,3 +1061,227 @@ node backend/scripts/exportEducationOptions.js
 The education form tests can be executed using:
 
 node --test frontend/tests/educationForm.test.js
+
+
+### Lesson 28.4.1 — Public Data Infrastructure
+
+Implemented a reusable public data layer for
+database-powered portfolio content.
+
+Features:
+
+- Anonymous, read-only public API service
+- Public endpoint and query parameter validation
+- Project, skill, experience and education adapters
+- Consistent pagination format
+- Safe media and external URL handling
+- 30-second in-memory cache
+- Duplicate request prevention
+- Least recently used cache eviction
+- Request invalidation and timeout handling
+- Reusable React data-fetching hook
+- Loading skeletons, empty states and error states
+- Window-focus revalidation and manual refresh
+- Automated tests and live API diagnostics
+
+No existing public page components have been
+replaced during this part.
+
+Run the public content tests:
+
+node --test frontend/tests/publicContent.test.js
+
+Run the live public content diagnostic:
+
+node frontend/scripts/checkPublicContent.js
+
+
+
+### Lesson 28.4.2 — Dynamic Project Integration
+
+- Dynamic featured projects from the public REST API.
+- Public project catalogue with cached multi-page retrieval.
+- Project adapters compatible with existing card designs.
+- Cloudinary cover image and gallery image support.
+- Search, category and technology filters.
+- Sorting, pagination and URL-based state.
+- Responsive grid and list views.
+- GSAP animation preservation.
+- Accessible loading, error and empty states.
+- Dynamic project overview routes in API preview mode.
+- Automated project catalogue regression tests.
+
+#### Content source configuration
+
+The original static project content remains the default
+until production data migration is completed.
+
+Set VITE_PUBLIC_PROJECTS_SOURCE=api locally to preview
+published MongoDB project content.
+
+The existing project data, images and case studies
+remain preserved.
+
+
+### Lesson 28.4.3 — Dynamic Project Case Studies
+
+- MongoDB-powered individual project case study pages.
+- Shared static and dynamic case study layout.
+- Structured case study data adapters.
+- Dynamic architecture diagrams and development timelines.
+- Cloudinary cover and screenshot gallery integration.
+- Accessible image lightbox with keyboard navigation.
+- Dynamic section navigation and reading progress.
+- Previous and next published project navigation.
+- GSAP animations and reduced-motion support.
+- Loading, error and unavailable-project states.
+- Safe URL handling and optional content validation.
+- Automated case study adapter tests.
+
+The existing static project data remains preserved until
+the production data migration phase.
+
+
+## Lesson 28.4.4 — Dynamic Technology Stack Integration
+
+### Features
+
+- MongoDB-powered technology stack
+- Public grouped skills API integration
+- Existing public content caching
+- Automatic technology icon mapping
+- Custom HTTPS technology icon support
+- Cloudinary image compatibility
+- Broken image fallback
+- Dynamic category filtering
+- Featured technology filtering
+- Skill level presentation
+- Admin-controlled display order
+- GSAP animation preservation
+- Loading, error and empty states
+- Reduced motion accessibility
+- Automated technology adapter tests
+
+### Data source
+
+Static technology data remains the default.
+
+To enable API-powered technologies during development:
+
+    $env:VITE_PUBLIC_SKILLS_SOURCE = "api"
+    npm.cmd run dev
+
+To restore the existing static technologies:
+
+    Remove-Item Env:VITE_PUBLIC_SKILLS_SOURCE
+
+### Public endpoint
+
+    GET /api/skills/grouped
+
+Only published skills are available through the public API.
+
+### Automated testing
+
+    node --test frontend/tests/technologyAdapter.test.js
+
+Existing portfolio layouts, hero technology animations,
+static technology data and public routes are preserved.
+
+
+## Lesson 28.4.5 — Dynamic Professional Experience Timeline
+
+### Features
+
+- Public MongoDB experience API integration
+- Cached and validated public experience data
+- ISO employment date formatting
+- Current and completed employment status
+- Company logo support with initials fallback
+- Company website links
+- Location and work mode presentation
+- Dynamic responsibilities and achievements
+- Shared technology icons
+- Published related project resolution
+- Multiple related projects per experience
+- Expandable experience cards
+- GSAP timeline animation preservation
+- Experience pagination
+- Loading, error and empty states
+- Reduced motion support
+- Optional legacy internship detail mapping
+- Automated adapter tests
+
+### Data source
+
+Static experience data remains the default.
+
+Enable the API experience timeline:
+
+    $env:VITE_PUBLIC_EXPERIENCES_SOURCE = "api"
+    npm.cmd run dev
+
+### Public endpoint
+
+    GET /api/experiences?page=1&limit=50&sort=display-order
+
+### Testing
+
+    node --test frontend/tests/experienceAdapter.test.js
+
+Existing internship milestones, learning outcomes,
+planned technologies and static experience records
+remain preserved.
+
+
+
+## Lesson 28.4.6 — Dynamic Education and Qualifications
+
+### Features
+
+- Published MongoDB education records
+- Shared education catalog and caching
+- Automatic education pagination
+- Dynamic academic status and period formatting
+- Degree, diploma, certificate and school support
+- Completed qualification cards
+- Academic grades and achievements
+- Safe HTTPS credential links
+- Original education icon mapping
+- GSAP animation preservation
+- Loading, error and empty states
+- Reduced-motion accessibility
+- Automated education integration tests
+
+### Enable dynamic education
+
+    $env:VITE_PUBLIC_EDUCATIONS_SOURCE = "api"
+    npm.cmd run dev
+
+### Public endpoint
+
+    GET /api/educations?page=1&limit=50&sort=display-order
+
+### Automated testing
+
+    node --test frontend/tests/educationAdapter.test.js
+
+### Content preservation
+
+All original static academic records and qualification
+cards remain available by default.
+
+## Lesson 28.4 — Dynamic Frontend Integration
+
+Completed integrations:
+
+1. Public content API services and caching
+2. Featured projects and searchable project gallery
+3. Dynamic project case studies
+4. Animated technology stack
+5. Professional experience timeline
+6. Education and qualifications
+
+Dynamic and static content sources can be configured
+independently. Real content migration is performed
+before production deployment.

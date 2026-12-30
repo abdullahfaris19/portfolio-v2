@@ -1,0 +1,170 @@
+/* Project pagination */
+
+.project-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+
+  background: var(--color-surface);
+}
+
+.project-pagination-summary {
+  margin: 0;
+
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.project-pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-pagination-current {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.project-pagination-button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.project-pagination-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.project-pagination-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Loading and empty states */
+
+.project-content-feedback {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  min-height: 240px;
+  padding: 2rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+
+  background: var(--color-surface);
+
+  text-align: center;
+}
+
+.project-content-feedback > svg {
+  color: var(--color-accent);
+}
+
+.project-content-feedback h3 {
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.project-content-feedback p {
+  max-width: 440px;
+  margin: 0;
+
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.project-content-spinner {
+  animation: project-content-spin 0.95s linear infinite;
+}
+
+@keyframes project-content-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 640px) {
+  .project-pagination {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 1rem;
+  }
+
+  .project-pagination-summary {
+    text-align: center;
+  }
+
+  .project-pagination-controls {
+    gap: 0.5rem;
+  }
+
+  .project-pagination-button {
+    padding-inline: 0.75rem;
+  }
+
+  .project-content-feedback {
+    padding: 1.5rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-content-spinner {
+    animation: none;
+  }
+
+  .project-pagination-button {
+    transition: none;
+  }
+}

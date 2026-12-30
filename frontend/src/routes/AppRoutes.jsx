@@ -9,6 +9,12 @@ import AdminSkills from '../pages/admin/skills/AdminSkills'
 import AdminExperiences from '../pages/admin/experiences/AdminExperiences'
 import AdminEducations from '../pages/admin/educations/AdminEducations'
 
+import ApiProjectPreviewPage from '../pages/public/ApiProjectPreviewPage'
+
+import {
+  USE_API_PROJECTS,
+} from '../config/projectContent'
+
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
 import AdminAuthLayout from '../layouts/AdminAuthLayout'
@@ -54,9 +60,13 @@ function AppRoutes() {
         />
 
         <Route
-          path="projects/:slug"
-          element={<ProjectDetails />}
-        />
+  path="projects/:slug"
+  element={
+    USE_API_PROJECTS
+      ? <ApiProjectPreviewPage />
+      : <ProjectDetails />
+  }
+/>
 
         <Route
           path="about"

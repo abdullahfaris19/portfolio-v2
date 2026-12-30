@@ -1,34 +1,57 @@
-
-import { useRef } from 'react'
+import {
+  useMemo,
+  useRef,
+} from 'react'
 
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-import { projects } from '../../data/projects'
+import {
+  projects as legacyProjects,
+} from '../../data/projects'
+
+import {
+  USE_API_PROJECTS,
+} from '../../config/projectContent'
+
+import {
+  adaptProjectCards,
+} from '../../utils/projectCatalog'
 
 import useProjectFilters from '../../hooks/useProjectFilters'
+import useProjectPublicContent from '../../hooks/useProjectPublicContent'
 
 import ProjectsHeader from '../../components/projects/ProjectsHeader'
-
 import ProjectFilters from '../../components/projects/ProjectFilters'
-
 import ProjectResults from '../../components/projects/ProjectResults'
-
 import ProjectGallery from '../../components/projects/ProjectGallery'
+import ProjectPagination from '../../components/projects/ProjectPagination'
+import ProjectContentFeedback from '../../components/projects/ProjectContentFeedback'
 
 gsap.registerPlugin(useGSAP)
 
-function Projects() {
+function ProjectsPage({
+  projects,
+  loading = false,
+  error = null,
+  reload,
+}) {
   const pageRef = useRef(null)
+
+  const ready = !loading && !error
 
   const {
     filters,
     categories,
     technologies,
     filteredProjects,
+    pagination,
+
     activeFilterCount,
     hasCustomSettings,
+
     updateFilter,
+    updatePage,
     resetFilters,
   } = useProjectFilters(projects)
 
@@ -53,6 +76,7 @@ function Projects() {
             '.projects-title-line',
             {
               yPercent: 110,
+
               duration: 0.85,
               stagger: 0.12,
 
@@ -69,25 +93,25 @@ function Projects() {
               duration: 0.65,
               stagger: 0.08,
 
-              clearProps:
-                'transform,opacity',
+              clearProps: 'transform,opacity',
             },
             '-=0.55'
           )
 
-          timeline.from(
-            '.project-filters-panel',
-            {
-              y: 25,
-              opacity: 0,
+          if (ready) {
+            timeline.from(
+              '.project-filters-panel',
+              {
+                y: 25,
+                opacity: 0,
 
-              duration: 0.7,
+                duration: 0.7,
 
-              clearProps:
-                'transform,opacity',
-            },
-            '-=0.35'
-          )
+                clearProps: 'transform,opacity',
+              },
+              '-=0.35'
+            )
+          }
         }
       )
 
@@ -95,6 +119,10 @@ function Projects() {
     },
     {
       scope: pageRef,
+
+      dependencies: [ready],
+
+      revertOnUpdate: true,
     }
   )
 
@@ -103,7 +131,6 @@ function Projects() {
       ref={pageRef}
       className="projects-page"
     >
-
       <div
         className="projects-page-background"
         aria-hidden="true"
@@ -112,37 +139,63 @@ function Projects() {
       <div className="site-container projects-page-container">
 
         <ProjectsHeader
-          totalProjects={projects.length}
-          featuredCount={featuredCount}
-          technologyCount={technologies.length}
+          totalProjects={
+            ready ? projects.length : null
+          }
+          featuredCount={
+            ready ? featuredCount : null
+          }
+          technologyCount={
+            ready ? technologies.length : null
+          }
         />
 
-        <ProjectFilters
-          filters={filters}
-          categories={categories}
-          technologies={technologies}
-          activeFilterCount={activeFilterCount}
-          hasCustomSettings={hasCustomSettings}
-          updateFilter={updateFilter}
-          resetFilters={resetFilters}
-        />
+        {ready ? (
+          <>
+            <ProjectFilters
+              filters={filters}
+              categories={categories}
+              technologies={technologies}
 
-        <ProjectResults
-          resultCount={filteredProjects.length}
-          totalCount={projects.length}
-          filters={filters}
-          updateFilter={updateFilter}
-        />
+              activeFilterCount={activeFilterCount}
+              hasCustomSettings={hasCustomSettings}
 
-        <ProjectGallery
-          projects={filteredProjects}
-          totalCount={projects.length}
-          view={filters.view}
-          onReset={resetFilters}
-        />
+              updateFilter={updateFilter}
+              resetFilters={resetFilters}
+            />
+
+            <ProjectResults
+              resultCount={filteredProjects.length}
+              totalCount={projects.length}
+
+              filters={filters}
+              updateFilter={updateFilter}
+            />
+
+            <ProjectGallery
+              projects={pagination.items}
+              totalCount={projects.length}
+
+              offset={pagination.offset}
+              view={filters.view}
+
+              onReset={resetFilters}
+            />
+
+            <ProjectPagination
+              pagination={pagination}
+              onPageChange={updatePage}
+            />
+          </>
+        ) : (
+          <ProjectContentFeedback
+            loading={loading}
+            error={error}
+            onRetry={reload}
+          />
+        )}
 
         <div className="projects-page-footer">
-
           <span
             className="projects-footer-dot"
             aria-hidden="true"
@@ -152,12 +205,48 @@ function Projects() {
             Always learning, building and
             exploring new technologies.
           </p>
-
         </div>
 
       </div>
-
     </div>
+  )
+}
+
+function ApiProjects() {
+  const {
+    data,
+    loading,
+    error,
+    reload,
+  } = useProjectPublicContent(
+    'projectCatalog'
+  )
+
+  const projects = useMemo(
+    () =>
+      adaptProjectCards(data?.items),
+    [data]
+  )
+
+  return (
+    <ProjectsPage
+      projects={projects}
+      loading={loading}
+      error={error}
+      reload={reload}
+    />
+  )
+}
+
+function Projects() {
+  if (USE_API_PROJECTS) {
+    return <ApiProjects />
+  }
+
+  return (
+    <ProjectsPage
+      projects={legacyProjects}
+    />
   )
 }
 

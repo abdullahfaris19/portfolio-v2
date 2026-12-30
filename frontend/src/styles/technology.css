@@ -586,3 +586,239 @@
     transform: none;
   }
 }
+
+
+
+/* =========================================
+   LESSON 28.4.4
+   DYNAMIC TECHNOLOGY STACK
+========================================= */
+
+/* =========================================
+   CUSTOM REMOTE ICONS
+========================================= */
+
+.technology-remote-icon {
+  display: block;
+
+  object-fit: contain;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme='light']
+.technology-remote-icon {
+  filter: none;
+}
+
+/* =========================================
+   SKILL DETAILS
+========================================= */
+
+.technology-skill-details {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 10px;
+}
+
+.technology-skill-level {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 8px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+
+  background: var(--color-surface);
+
+  color: var(--color-muted);
+
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 500;
+
+  line-height: 1.4;
+}
+
+.technology-skill-featured {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 8px;
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--color-accent) 25%,
+      transparent
+    );
+
+  border-radius: 6px;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-accent) 8%,
+      transparent
+    );
+
+  color: var(--color-accent);
+
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+/* =========================================
+   LOADING AND EMPTY STATES
+========================================= */
+
+.technology-content-feedback {
+  grid-column: 1 / -1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 260px;
+
+  padding: 36px 24px;
+
+  border: 1px dashed var(--color-border);
+
+  border-radius: 20px;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-surface) 80%,
+      transparent
+    );
+
+  text-align: center;
+}
+
+.technology-content-feedback h3 {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(
+    17px,
+    2vw,
+    21px
+  );
+
+  font-weight: 600;
+}
+
+.technology-content-feedback p {
+  max-width: 420px;
+
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.technology-content-feedback button {
+  margin-top: 5px;
+}
+
+.technology-feedback-icon {
+  width: 34px;
+  height: 34px;
+
+  color: var(--color-accent);
+
+  stroke-width: 1.5;
+}
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.technology-feedback-spinner {
+  animation:
+    technology-loading-spin
+    1.2s linear infinite;
+}
+
+@keyframes technology-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.technology-filter:focus-visible {
+  outline: 2px solid var(--color-accent);
+
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .technology-feedback-spinner {
+    animation: none;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .technology-skill-details {
+    gap: 4px;
+
+    margin-top: 8px;
+  }
+
+  .technology-skill-level,
+  .technology-skill-featured {
+    font-size: 8px;
+
+    padding: 3px 6px;
+  }
+
+  .technology-content-feedback {
+    min-height: 220px;
+
+    padding: 25px 16px;
+  }
+
+}

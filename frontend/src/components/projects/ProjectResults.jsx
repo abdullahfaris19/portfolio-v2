@@ -49,7 +49,7 @@ function ProjectResults({
           aria-atomic="true"
         >
 
-          Showing
+          Matched
 
           <strong> {resultCount} </strong>
 

@@ -96,7 +96,11 @@ function ProjectsHeader({
                 />
 
                 <strong>
-                  {String(value).padStart(2, '0')}
+                  {
+  value == null
+    ? '—'
+    : String(value).padStart(2, '0')
+}
                 </strong>
 
                 <span>{label}</span>
