@@ -1140,3 +1140,50 @@ remain preserved.
 
 The existing static project data remains preserved until
 the production data migration phase.
+
+
+## Lesson 28.4.4 — Dynamic Technology Stack Integration
+
+### Features
+
+- MongoDB-powered technology stack
+- Public grouped skills API integration
+- Existing public content caching
+- Automatic technology icon mapping
+- Custom HTTPS technology icon support
+- Cloudinary image compatibility
+- Broken image fallback
+- Dynamic category filtering
+- Featured technology filtering
+- Skill level presentation
+- Admin-controlled display order
+- GSAP animation preservation
+- Loading, error and empty states
+- Reduced motion accessibility
+- Automated technology adapter tests
+
+### Data source
+
+Static technology data remains the default.
+
+To enable API-powered technologies during development:
+
+    $env:VITE_PUBLIC_SKILLS_SOURCE = "api"
+    npm.cmd run dev
+
+To restore the existing static technologies:
+
+    Remove-Item Env:VITE_PUBLIC_SKILLS_SOURCE
+
+### Public endpoint
+
+    GET /api/skills/grouped
+
+Only published skills are available through the public API.
+
+### Automated testing
+
+    node --test frontend/tests/technologyAdapter.test.js
+
+Existing portfolio layouts, hero technology animations,
+static technology data and public routes are preserved.

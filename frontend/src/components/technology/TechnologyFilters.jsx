@@ -1,4 +1,3 @@
-
 import {
   technologyCategories,
 } from '../../data/technologies'
@@ -6,6 +5,7 @@ import {
 function TechnologyFilters({
   activeCategory,
   onCategoryChange,
+  categories = technologyCategories,
 }) {
   return (
     <div
@@ -13,36 +13,25 @@ function TechnologyFilters({
       role="group"
       aria-label="Filter technologies"
     >
-
-      {technologyCategories.map(
-        (category) => (
-
-          <button
-            key={category.id}
-            type="button"
-
-            aria-pressed={
-              activeCategory === category.id
-            }
-
-            onClick={() =>
-              onCategoryChange(category.id)
-            }
-
-            className={`technology-filter ${
-              activeCategory === category.id
-                ? 'is-active'
-                : ''
-            }`}
-          >
-
-            {category.label}
-
-          </button>
-
-        )
-      )}
-
+      {categories.map((category) => (
+        <button
+          key={category.id}
+          type="button"
+          aria-pressed={
+            activeCategory === category.id
+          }
+          onClick={() =>
+            onCategoryChange(category.id)
+          }
+          className={`technology-filter ${
+            activeCategory === category.id
+              ? 'is-active'
+              : ''
+          }`}
+        >
+          {category.label}
+        </button>
+      ))}
     </div>
   )
 }
