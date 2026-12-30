@@ -133,7 +133,10 @@ export function resolveCaseStudyImage(
 
     if (
       !decoded ||
-      /[:\\?#\u0000-\u001f]/.test(decoded) ||
+      /[:\\?#]/.test(decoded) ||
+[...decoded].some(
+  (char) => char.charCodeAt(0) < 32
+) ||
       decoded.split('/').some(
         (segment) =>
           segment === '..' || segment === '.'
