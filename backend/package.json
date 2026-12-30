@@ -14,7 +14,9 @@
     "db:content": "node scripts/checkContentApi.js",
     "admin:create": "node scripts/createAdmin.js",
     "db:auth": "node scripts/checkAuthApi.js",
-    "media:check": "node scripts/checkCloudinary.js"
+    "media:check": "node scripts/checkCloudinary.js",
+    "migration:audit": "node scripts/migration/auditContent.js --offline",
+    "migration:dry-run": "node scripts/migration/auditContent.js --database"
   },
   "keywords": [],
   "author": "Abdullah Faris",

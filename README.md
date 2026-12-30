@@ -1285,3 +1285,52 @@ Completed integrations:
 Dynamic and static content sources can be configured
 independently. Real content migration is performed
 before production deployment.
+
+
+## Lesson 29.1 — Static Content Audit and Migration Architecture
+
+### Features
+
+- Read-only static content inventory
+- Project and case study relationship mapping
+- Qualification and education relationship mapping
+- Stable source identities
+- SHA-256 source fingerprints
+- Static duplicate detection
+- Existing database record detection
+- Draft, published and archived record inspection
+- Local media availability checks
+- Unsafe media path rejection
+- Read-only MongoDB integration
+- Database collection and field allowlists
+- Migration review reports
+- Automated migration audit tests
+
+### Offline audit
+
+    npm run migration:audit
+
+### Database dry run
+
+Configure temporary environment variables:
+
+    MIGRATION_READONLY_URI
+    MIGRATION_DB_NAME
+
+Use a dedicated read-only MongoDB account.
+
+Run:
+
+    npm run migration:dry-run
+
+### Automated testing
+
+    node --test backend/tests/migrationAudit.test.js
+
+### Safety
+
+The audit does not insert, update, delete or publish records.
+It does not upload images or modify static portfolio data.
+
+Actual migration requires separate validation, approval
+and controlled draft creation in subsequent lessons.
