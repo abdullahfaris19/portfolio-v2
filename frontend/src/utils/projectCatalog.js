@@ -53,8 +53,33 @@ export function adaptProjectCards(
       ...(record.gallery || []),
     ].find((image) => safeUrl(image?.url))
 
+        const migratedLegacyProject = Boolean(
+      hint && record.caseStudy?.type
+    )
+
     const category =
-      categories[record.category] || 'Other'
+      migratedLegacyProject &&
+      hint.category === 'E-commerce' &&
+      record.category === 'frontend'
+
+        ? hint.category
+
+        : categories[record.category] || 'Other'
+
+    const statusLabel =
+      migratedLegacyProject &&
+      hint.status === 'Prototype' &&
+      record.status === 'in-progress'
+
+        ? 'Prototype'
+
+        : migratedLegacyProject &&
+          hint.status === 'Academic Project' &&
+          record.status === 'completed'
+
+          ? 'Academic Project'
+
+          : statuses[record.status] || 'Project'
 
     return {
       source: 'api',
@@ -79,8 +104,7 @@ export function adaptProjectCards(
 
       type: hint?.type || category,
 
-      status:
-        statuses[record.status] || 'Project',
+      status: statusLabel,
 
       featured: record.featured === true,
 

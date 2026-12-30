@@ -1334,3 +1334,40 @@ It does not upload images or modify static portfolio data.
 
 Actual migration requires separate validation, approval
 and controlled draft creation in subsequent lessons.
+
+## Lesson 29.2 — Project and Case Study Migration
+
+Existing static projects can be migrated into MongoDB
+using the protected administrator API.
+
+### Features
+
+- Validated static project mapping
+- Existing case study metadata preservation
+- Structured architecture and timeline migration
+- Duplicate slug and title detection
+- Live database identity verification
+- Unique database index verification
+- Approval fingerprints
+- Draft-only record creation
+- Local pre-migration backup
+- Cloudinary media migration
+- Non-destructive re-execution
+
+### Commands
+
+npm run migration:projects:plan
+
+npm run migration:projects:dry-run
+
+npm run migration:projects:apply
+
+npm run migration:projects:media
+
+The apply and media commands require administrator
+authentication and the matching dry-run approval
+fingerprint.
+
+Migration does not automatically publish records,
+overwrite existing project content, replace existing
+media or activate the public API-based portfolio.

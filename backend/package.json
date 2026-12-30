@@ -16,7 +16,11 @@
     "db:auth": "node scripts/checkAuthApi.js",
     "media:check": "node scripts/checkCloudinary.js",
     "migration:audit": "node scripts/migration/auditContent.js --offline",
-    "migration:dry-run": "node scripts/migration/auditContent.js --database"
+    "migration:dry-run": "node scripts/migration/auditContent.js --database",
+    "migration:projects:plan": "node scripts/migration/migrateProjects.js --plan",
+    "migration:projects:dry-run": "node scripts/migration/migrateProjects.js --dry-run",
+    "migration:projects:apply": "node scripts/migration/migrateProjects.js --apply",
+    "migration:projects:media": "node scripts/migration/migrateProjects.js --media"
   },
   "keywords": [],
   "author": "Abdullah Faris",

@@ -19,7 +19,11 @@
     "db:auth": "npm run db:auth --prefix backend",
     "media:check": "npm run media:check --prefix backend",
     "migration:audit": "npm run migration:audit --prefix backend",
-    "migration:dry-run": "npm run migration:dry-run --prefix backend"
+    "migration:dry-run": "npm run migration:dry-run --prefix backend",
+    "migration:projects:plan": "npm run migration:projects:plan --prefix backend",
+    "migration:projects:dry-run": "npm run migration:projects:dry-run --prefix backend",
+    "migration:projects:apply": "npm run migration:projects:apply --prefix backend",
+    "migration:projects:media": "npm run migration:projects:media --prefix backend"
   },
   "repository": {
     "type": "git",

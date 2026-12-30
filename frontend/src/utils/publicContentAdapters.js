@@ -204,6 +204,33 @@ export function adaptPublicProject(record) {
     },
 
     caseStudy: {
+            ...(text(record.caseStudy?.type)
+        ? { type: text(record.caseStudy.type) }
+        : {}),
+
+      ...(text(record.caseStudy?.role)
+        ? { role: text(record.caseStudy.role) }
+        : {}),
+
+      ...(text(record.caseStudy?.context)
+        ? { context: text(record.caseStudy.context) }
+        : {}),
+
+      ...(text(record.caseStudy?.tagline)
+        ? { tagline: text(record.caseStudy.tagline) }
+        : {}),
+
+      ...(text(record.caseStudy?.architectureStatus)
+        ? {
+            architectureStatus: text(
+              record.caseStudy.architectureStatus
+            ),
+          }
+        : {}),
+
+      ...(list(record.caseStudy?.stack).length
+        ? { stack: list(record.caseStudy.stack) }
+        : {}),
       overview: text(
         record.caseStudy?.overview
       ),
