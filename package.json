@@ -29,7 +29,10 @@
     "migration:skills:apply": "npm run migration:skills:apply --prefix backend",
     "migration:experiences:plan": "npm run migration:experiences:plan --prefix backend",
     "migration:experiences:dry-run": "npm run migration:experiences:dry-run --prefix backend",
-    "migration:experiences:apply": "npm run migration:experiences:apply --prefix backend"
+    "migration:experiences:apply": "npm run migration:experiences:apply --prefix backend",
+    "migration:educations:plan": "npm run migration:educations:plan --prefix backend",
+    "migration:educations:dry-run": "npm run migration:educations:dry-run --prefix backend",
+    "migration:educations:apply": "npm run migration:educations:apply --prefix backend"
   },
   "repository": {
     "type": "git",

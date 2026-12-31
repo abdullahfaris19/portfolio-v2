@@ -1439,3 +1439,26 @@ presentation information not represented in the core MongoDB schema.
 
 Migration does not publish records or activate the dynamic
 public experience timeline automatically.
+
+
+### Lesson 29.5 — Education and Qualifications Migration
+
+- Migrated four existing education records into MongoDB.
+- Preserved original academic descriptions and achievements.
+- Preserved expected graduation and completion years.
+- Linked three qualification cards to their education records.
+- Retained precise legacy qualification dates.
+- Implemented duplicate detection and migration approval.
+- Verified authenticated draft creation and public API protection.
+- Added 23 backend migration tests.
+- Added 8 frontend legacy education tests.
+- Preserved all existing public portfolio designs and GSAP animations.
+
+#### Migration commands
+
+    npm run migration:educations:plan
+    npm run migration:educations:dry-run
+    npm run migration:educations:apply
+
+All migrated records remain drafts until the publication
+and activation phase.

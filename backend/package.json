@@ -26,7 +26,10 @@
     "migration:skills:apply": "node scripts/migration/migrateSkills.js --apply",
     "migration:experiences:plan": "node scripts/migration/migrateExperiences.js --plan",
     "migration:experiences:dry-run": "node scripts/migration/migrateExperiences.js --dry-run",
-    "migration:experiences:apply": "node scripts/migration/migrateExperiences.js --apply"
+    "migration:experiences:apply": "node scripts/migration/migrateExperiences.js --apply",
+    "migration:educations:plan": "node scripts/migration/migrateEducations.js --plan",
+    "migration:educations:dry-run": "node scripts/migration/migrateEducations.js --dry-run",
+    "migration:educations:apply": "node scripts/migration/migrateEducations.js --apply"
   },
   "keywords": [],
   "author": "Abdullah Faris",
