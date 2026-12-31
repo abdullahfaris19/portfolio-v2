@@ -1,4 +1,4 @@
-import app from './app.js'
+import app from './httpApp.js'
 
 import { env } from './config/env.js'
 import { getAuthConfig } from './config/auth.js'
@@ -28,7 +28,14 @@ async function startServer() {
       return
     }
 
-    server = app.listen(env.PORT)
+    server = env.NODE_ENV === 'production'
+
+  ? app.listen(
+      env.PORT,
+      '0.0.0.0'
+    )
+
+  : app.listen(env.PORT)
 
     server.once('listening', () => {
       console.log('')

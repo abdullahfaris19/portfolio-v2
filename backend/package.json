@@ -34,7 +34,8 @@
     "publication:publish": "node scripts/migration/publishContent.js --publish",
     "publication:verify": "node scripts/migration/publishContent.js --verify",
     "publication:rollback-audit": "node scripts/migration/publishContent.js --rollback-audit",
-    "publication:rollback": "node scripts/migration/publishContent.js --rollback"
+    "publication:rollback": "node scripts/migration/publishContent.js --rollback",
+    "start:production": "node startProduction.js"
   },
   "keywords": [],
   "author": "Abdullah Faris",

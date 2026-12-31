@@ -1498,3 +1498,42 @@ VITE_PUBLIC_EXPERIENCES_SOURCE=api
 VITE_PUBLIC_EDUCATIONS_SOURCE=api
 
 Production activation is configured separately.
+
+
+## Production Deployment
+
+Portfolio V2.0 is deployed as a combined React and Express
+application.
+
+### Hosting
+
+- Render Web Service
+- MongoDB Atlas
+- Cloudinary
+- GitHub release branch
+
+### Production build
+
+npm run build:production
+
+### Production startup
+
+npm run start:production
+
+The hosting platform provides the public HTTPS origin.
+
+The production build automatically activates MongoDB-backed
+projects, skills, experiences and education records.
+
+### Security
+
+- HTTPS
+- Secure HTTP-only authentication cookies
+- CSRF protection
+- Existing administrator authorization
+- API rate limiting
+- Helmet security headers
+- Environment-based secret management
+- Restricted MongoDB network access
+
+The production health endpoint is available at /healthz.

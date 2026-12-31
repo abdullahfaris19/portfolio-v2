@@ -41,7 +41,9 @@
     "perf:build": "npm run build --prefix frontend -- --manifest",
     "perf:bundle": "npm run perf:bundle --prefix frontend",
     "perf:lighthouse": "npm run perf:lighthouse --prefix frontend",
-    "preview:frontend": "npm run preview --prefix frontend -- --host localhost --port 5173 --strictPort"
+    "preview:frontend": "npm run preview --prefix frontend -- --host localhost --port 5173 --strictPort",
+    "build:production": "node scripts/buildProduction.mjs",
+    "start:production": "npm run start:production --prefix backend"
   },
   "repository": {
     "type": "git",
