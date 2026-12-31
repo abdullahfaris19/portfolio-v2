@@ -2,9 +2,18 @@ import {
   safePublicUrl,
 } from './publicContentAdapters.js'
 
-// ======================================
+import {
+  education as legacyEducation,
+  qualifications as legacyQualifications,
+} from '../data/education.js'
+
+import {
+  EDUCATION_LEGACY_DETAIL_MAP,
+} from '../config/educationContent.js'
+
+// ========================================
 // EDUCATION TYPE LABELS
-// ======================================
+// ========================================
 
 const typeLabels = {
   degree: 'Degree',
@@ -20,9 +29,42 @@ const statusLabels = {
   paused: 'Paused',
 }
 
-// ======================================
+// ========================================
+// LEGACY QUALIFICATION RELATIONSHIPS
+// ========================================
+
+const legacyLinks = {
+  'seusl-degree': {
+    type: 'degree',
+    status: 'in-progress',
+    endYear: 2027,
+  },
+
+  'cloud-accounting': {
+    type: 'diploma',
+    status: 'completed',
+    endYear: 2025,
+    credentialId: 'accounting-diploma',
+  },
+
+  'english-diploma': {
+    type: 'diploma',
+    status: 'completed',
+    endYear: 2021,
+    credentialId: 'english-diploma',
+  },
+
+  'advanced-level': {
+    type: 'school',
+    status: 'completed',
+    endYear: 2022,
+    credentialId: 'advanced-level',
+  },
+}
+
+// ========================================
 // VALIDATION HELPERS
-// ======================================
+// ========================================
 
 function validYear(value) {
   return Number.isInteger(value)
@@ -38,9 +80,9 @@ function label(mapping, value, fallback) {
     : fallback
 }
 
-// ======================================
+// ========================================
 // SAFE CREDENTIAL URL
-// ======================================
+// ========================================
 
 export function getSafeCredentialUrl(value) {
   const url = safePublicUrl(value)
@@ -50,28 +92,20 @@ export function getSafeCredentialUrl(value) {
     : null
 }
 
-// ======================================
+// ========================================
 // EDUCATION PERIOD FORMATTING
-// ======================================
+// ========================================
 
 export function formatEducationPeriod(record) {
-
   const start = validYear(record.startYear)
-
   const end = validYear(record.endYear)
-
-  // Invalid chronological order
 
   if (start && end && end < start) {
     return 'Study period unavailable'
   }
 
-  // Current education
-
   if (record.status === 'in-progress') {
-
     if (end) {
-
       if (start && start !== end) {
         return `${start} — Expected ${end}`
       }
@@ -85,8 +119,6 @@ export function formatEducationPeriod(record) {
       return `${start} — Present`
     }
   }
-
-  // Completed or paused education
 
   if (start && end && start !== end) {
     return `${start} — ${end}`
@@ -107,12 +139,11 @@ export function formatEducationPeriod(record) {
   return 'Study period not provided'
 }
 
-// ======================================
+// ========================================
 // EDUCATION ICON RESOLVER
-// ======================================
+// ========================================
 
 export function resolveEducationIcon(record) {
-
   const subject =
     `${record.qualification || ''} ${record.fieldOfStudy || ''}`
 
@@ -135,51 +166,138 @@ export function resolveEducationIcon(record) {
   return 'award'
 }
 
-// ======================================
+// ========================================
+// SAFE LEGACY DISPLAY ENRICHMENT
+// ========================================
+
+export function resolveLegacyEducationDetails(
+  record,
+  legacyMap = EDUCATION_LEGACY_DETAIL_MAP
+) {
+  if (
+    !record ||
+    typeof record.id !== 'string' ||
+    !/^[a-f0-9]{24}$/i.test(record.id) ||
+    !Object.hasOwn(legacyMap, record.id)
+  ) {
+    return null
+  }
+
+  const sourceId = legacyMap[record.id]
+
+  if (!Object.hasOwn(legacyLinks, sourceId)) {
+    return null
+  }
+
+  const definition = legacyLinks[sourceId]
+
+  const source = legacyEducation.find(
+    item => item.id === sourceId
+  )
+
+  if (!source) return null
+
+  const credential = definition.credentialId
+    ? legacyQualifications.find(
+        item => item.id === definition.credentialId
+      )
+    : null
+
+  const institution =
+    source.institution || credential?.issuer
+
+  // Never overwrite newly edited academic details
+  // with outdated static information.
+
+  if (
+    record.qualification !== source.qualification ||
+    record.institution !== institution ||
+    record.type !== definition.type ||
+    record.status !== definition.status ||
+    record.endYear !== definition.endYear
+  ) {
+    return null
+  }
+
+  return {
+    source,
+    credential,
+  }
+}
+
+// ========================================
 // EDUCATION CONTENT ADAPTER
-// ======================================
+// ========================================
 
-export function adaptEducationContent(items) {
-
+export function adaptEducationContent(
+  items,
+  legacyMap = EDUCATION_LEGACY_DETAIL_MAP
+) {
   const timeline = []
-
   const qualifications = []
 
   for (const record of items || []) {
+    if (!record) continue
 
-    const type =
-      label(typeLabels, record.type, 'Other')
+    // Public content must never include draft
+    // or archived education records.
 
-    const status =
-      label(
-        statusLabels,
-        record.status,
-        'Status unavailable'
-      )
+    if (
+      record.publicationStatus != null &&
+      record.publicationStatus !== 'published'
+    ) {
+      continue
+    }
+
+    const type = label(
+      typeLabels,
+      record.type,
+      'Other'
+    )
+
+    const status = label(
+      statusLabels,
+      record.status,
+      'Status unavailable'
+    )
+
+    const legacy = resolveLegacyEducationDetails(
+      record,
+      legacyMap
+    )
 
     const icon =
+      legacy?.source.icon ||
       resolveEducationIcon(record)
 
     const highlights = [
       ...new Set(
-        (record.achievements || [])
+        (Array.isArray(record.achievements)
+          ? record.achievements
+          : [])
           .filter(Boolean)
       ),
     ]
 
-    const credentialUrl =
-      getSafeCredentialUrl(
-        record.credentialUrl
-      )
+    const credentialUrl = getSafeCredentialUrl(
+      record.credentialUrl
+    )
 
-    const grade =
-      record.grade || ''
+    const grade = record.grade || ''
 
-    // All published records belong
-    // in the education timeline.
+    const start = validYear(record.startYear)
+    const end = validYear(record.endYear)
+
+    const period =
+      legacy && record.startYear == null
+        ? legacy.source.period
+        : formatEducationPeriod(record)
+
+    // ====================================
+    // EDUCATION TIMELINE
+    // ====================================
 
     timeline.push({
-
       id: record.id,
 
       source: 'api',
@@ -190,60 +308,74 @@ export function adaptEducationContent(items) {
 
       institution: record.institution,
 
-      period:
-        formatEducationPeriod(record),
+      period,
 
       status,
 
       type,
 
-      fieldOfStudy:
-        record.fieldOfStudy || '',
+      fieldOfStudy: record.fieldOfStudy || '',
 
       grade,
 
-      description:
-        record.description || '',
+      description: record.description || '',
 
       highlights,
 
       credentialUrl,
     })
 
-    // Qualifications display completed
-    // education records only.
+    // ====================================
+    // COMPLETED QUALIFICATION CARDS
+    // ====================================
 
     if (record.status === 'completed') {
+      const legacyCredential = legacy?.credential
 
-      const end =
-        validYear(record.endYear)
+      const validCompletion =
+        end && (!start || end >= start)
 
-      const start =
-        validYear(record.startYear)
+      const date = validCompletion
+        ? legacyCredential?.date || String(end)
+        : 'Completion year not provided'
+
+      let qualificationType = type
+
+      if (
+        legacyCredential?.type === 'Diploma' &&
+        record.type === 'diploma'
+      ) {
+        qualificationType = 'Diploma'
+      }
+
+      // Preserve the original Advanced Level badge
+      // only while the recorded academic grade matches.
+
+      if (
+        legacyCredential?.type === '3 A Passes' &&
+        grade === '3 A Passes'
+      ) {
+        qualificationType = '3 A Passes'
+      }
 
       qualifications.push({
-
         id: record.id,
 
         source: 'api',
 
         icon:
-          icon === 'school'
-            ? 'award'
-            : icon,
+          legacyCredential?.icon ||
+          (icon === 'school' ? 'award' : icon),
 
         title:
+          legacyCredential?.title ||
           record.qualification,
 
-        issuer:
-          record.institution,
+        issuer: record.institution,
 
-        date:
-          end && (!start || end >= start)
-            ? String(end)
-            : 'Completion year not provided',
+        date,
 
-        type,
+        type: qualificationType,
 
         grade,
 
@@ -253,9 +385,7 @@ export function adaptEducationContent(items) {
   }
 
   return {
-
     timeline,
-
     qualifications,
   }
 }

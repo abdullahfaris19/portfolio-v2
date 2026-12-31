@@ -1285,3 +1285,216 @@ Completed integrations:
 Dynamic and static content sources can be configured
 independently. Real content migration is performed
 before production deployment.
+
+
+## Lesson 29.1 — Static Content Audit and Migration Architecture
+
+### Features
+
+- Read-only static content inventory
+- Project and case study relationship mapping
+- Qualification and education relationship mapping
+- Stable source identities
+- SHA-256 source fingerprints
+- Static duplicate detection
+- Existing database record detection
+- Draft, published and archived record inspection
+- Local media availability checks
+- Unsafe media path rejection
+- Read-only MongoDB integration
+- Database collection and field allowlists
+- Migration review reports
+- Automated migration audit tests
+
+### Offline audit
+
+    npm run migration:audit
+
+### Database dry run
+
+Configure temporary environment variables:
+
+    MIGRATION_READONLY_URI
+    MIGRATION_DB_NAME
+
+Use a dedicated read-only MongoDB account.
+
+Run:
+
+    npm run migration:dry-run
+
+### Automated testing
+
+    node --test backend/tests/migrationAudit.test.js
+
+### Safety
+
+The audit does not insert, update, delete or publish records.
+It does not upload images or modify static portfolio data.
+
+Actual migration requires separate validation, approval
+and controlled draft creation in subsequent lessons.
+
+## Lesson 29.2 — Project and Case Study Migration
+
+Existing static projects can be migrated into MongoDB
+using the protected administrator API.
+
+### Features
+
+- Validated static project mapping
+- Existing case study metadata preservation
+- Structured architecture and timeline migration
+- Duplicate slug and title detection
+- Live database identity verification
+- Unique database index verification
+- Approval fingerprints
+- Draft-only record creation
+- Local pre-migration backup
+- Cloudinary media migration
+- Non-destructive re-execution
+
+### Commands
+
+npm run migration:projects:plan
+
+npm run migration:projects:dry-run
+
+npm run migration:projects:apply
+
+npm run migration:projects:media
+
+The apply and media commands require administrator
+authentication and the matching dry-run approval
+fingerprint.
+
+Migration does not automatically publish records,
+overwrite existing project content, replace existing
+media or activate the public API-based portfolio.
+
+## Lesson 29.3 — Technology Skills Migration
+
+The existing static technology stack can be migrated into
+MongoDB through the authenticated administrator API.
+
+### Features
+
+- Migration of 18 legacy technologies
+- Administrator-configured proficiency levels
+- Original icon and display order preservation
+- Theme-aware technology colors
+- Category mapping and alias normalization
+- Duplicate detection across publication states
+- Database and unique index verification
+- Approved dry-run migration
+- Non-destructive draft creation
+- Local pre-migration content backup
+- Automated public visibility verification
+
+### Migration commands
+
+npm run migration:skills:plan
+
+npm run migration:skills:dry-run
+
+npm run migration:skills:apply
+
+All proficiency levels must be configured in
+backend/scripts/migration/skillLevels.json.
+
+Migration never automatically publishes records or overwrites
+existing skills.
+
+## Lesson 29.4 — Internship and Professional Experience Migration
+
+The existing Big Brains internship is migrated into MongoDB
+through the authenticated administrator REST API.
+
+### Features
+
+- Validated internship data migration
+- Current employment date preservation
+- Responsibility migration
+- Completed milestone migration
+- Actual technology stack preservation
+- Related project ObjectId resolution
+- Live database verification
+- Draft-only publication workflow
+- Duplicate identity detection
+- Local migration locking
+- Secure approval fingerprints
+- Local pre-migration content backup
+- Public API visibility verification
+
+### Commands
+
+npm run migration:experiences:plan
+
+npm run migration:experiences:dry-run
+
+npm run migration:experiences:apply
+
+The existing legacy detail registry preserves rich internship
+presentation information not represented in the core MongoDB schema.
+
+Migration does not publish records or activate the dynamic
+public experience timeline automatically.
+
+
+### Lesson 29.5 — Education and Qualifications Migration
+
+- Migrated four existing education records into MongoDB.
+- Preserved original academic descriptions and achievements.
+- Preserved expected graduation and completion years.
+- Linked three qualification cards to their education records.
+- Retained precise legacy qualification dates.
+- Implemented duplicate detection and migration approval.
+- Verified authenticated draft creation and public API protection.
+- Added 23 backend migration tests.
+- Added 8 frontend legacy education tests.
+- Preserved all existing public portfolio designs and GSAP animations.
+
+#### Migration commands
+
+    npm run migration:educations:plan
+    npm run migration:educations:dry-run
+    npm run migration:educations:apply
+
+All migrated records remain drafts until the publication
+and activation phase.
+
+
+
+## Dynamic Content Migration and Publication
+
+Portfolio V2 now supports database-driven public content.
+
+### Migrated and Published Content
+
+- 4 portfolio projects with individual case studies
+- 18 technology skills
+- 1 professional internship experience
+- 4 education records
+- 3 qualifications derived from education records
+
+### Publication Security
+
+- Authenticated administrator sessions
+- CSRF-protected administrative operations
+- Pre-publication database audit
+- Duplicate prevention
+- SHA256 release approval
+- Publication journal and rollback protection
+- Public API verification
+- Unrelated drafts preserved
+
+### Dynamic Development Configuration
+
+Set the following variables in frontend/.env.local:
+
+VITE_PUBLIC_PROJECTS_SOURCE=api
+VITE_PUBLIC_SKILLS_SOURCE=api
+VITE_PUBLIC_EXPERIENCES_SOURCE=api
+VITE_PUBLIC_EDUCATIONS_SOURCE=api
+
+Production activation is configured separately.

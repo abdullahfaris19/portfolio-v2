@@ -19,6 +19,8 @@ export const LINK_API_EXPERIENCE_PROJECTS =
 export const EXPERIENCE_LEGACY_DETAIL_MAP =
   Object.freeze({
 
+    '6b353570abf1effd8a898cc3': 'big-brains-internship',
+
     // Add an explicit mapping after migrating
     // the real Big Brains internship to MongoDB.
     //

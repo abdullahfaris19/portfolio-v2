@@ -99,6 +99,19 @@ const linksSchema = z.strictObject({
 // ========================================
 
 const caseStudySchema = z.strictObject({
+
+    type: z.string().trim().max(150).optional(),
+
+  role: z.string().trim().max(150).optional(),
+
+  context: z.string().trim().max(250).optional(),
+
+  tagline: z.string().trim().max(500).optional(),
+
+  architectureStatus: z.string().trim().max(250).optional(),
+
+  stack: textArray(30, 500).optional(),
+
   overview: z.string().trim().max(10000).optional(),
 
   problem: z.string().trim().max(10000).optional(),

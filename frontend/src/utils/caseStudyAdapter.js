@@ -31,6 +31,7 @@ const STATUSES = new Map([
   ['prototype', 'Prototype'],
   ['maintained', 'Maintained'],
   ['documented', 'Documented'],
+    ['implemented', 'Implemented'],
 ])
 
 const text = (value) =>
@@ -386,6 +387,42 @@ function adaptChallenges(value) {
 // MAIN CASE STUDY ADAPTER
 // ========================================
 
+function adaptStack(value, technologies) {
+
+  const entries = list(value).map(columns)
+
+  const structured =
+    entries.length > 0 &&
+    entries.every(parts =>
+      parts.length === 3 &&
+      parts.every(Boolean)
+    )
+
+  if (structured) {
+
+    return entries.map(
+      ([name, purpose, status]) => ({
+        name,
+        purpose,
+        status,
+      })
+    )
+  }
+
+  return [
+    ...new Set(list(technologies)),
+  ].map(name => ({
+
+    name,
+
+    purpose:
+      'Listed in the project technology stack.',
+
+    status: 'Listed',
+
+  }))
+}
+
 export function adaptDynamicCaseStudy(
   record,
   categoryLabel = ''
@@ -397,16 +434,18 @@ export function adaptDynamicCaseStudy(
   const raw = record.caseStudy || {}
 
   const study = {
-    type:
+        type:
+      text(raw.type) ||
       text(categoryLabel) ||
       text(record.category) ||
       'Project',
 
-    role: '',
+    role: text(raw.role),
 
-    context: '',
+    context: text(raw.context),
 
     tagline:
+      text(raw.tagline) ||
       text(record.shortDescription) ||
       text(record.description) ||
       text(record.title),
@@ -426,21 +465,16 @@ export function adaptDynamicCaseStudy(
     architecture:
       adaptArchitecture(raw.architecture),
 
-    architectureStatus:
+        architectureStatus:
+      text(raw.architectureStatus) ||
       'Documented application architecture',
 
     gallery: adaptGallery(record),
 
-    stack: [
-      ...new Set(list(record.technologies)),
-    ].map((name) => ({
-      name,
-
-      purpose:
-        'Listed in the project technology stack.',
-
-      status: 'Listed',
-    })),
+    stack: adaptStack(
+      raw.stack,
+      record.technologies
+    ),
 
     timeline: adaptTimeline(raw.timeline),
 

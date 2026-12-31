@@ -23,6 +23,51 @@ const { Schema } = mongoose
 
 const caseStudySchema = new Schema(
   {
+        type: {
+      type: String,
+      trim: true,
+      maxlength: 150,
+    },
+
+    role: {
+      type: String,
+      trim: true,
+      maxlength: 150,
+    },
+
+    context: {
+      type: String,
+      trim: true,
+      maxlength: 250,
+    },
+
+    tagline: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
+
+    architectureStatus: {
+      type: String,
+      trim: true,
+      maxlength: 250,
+    },
+
+    stack: {
+      type: [{
+        type: String,
+        trim: true,
+        maxlength: 500,
+      }],
+
+      default: undefined,
+
+      validate: {
+        validator: items => items.length <= 30,
+        message: 'Maximum 30 technology details allowed.',
+      },
+    },
+    
     overview: {
       type: String,
       trim: true,

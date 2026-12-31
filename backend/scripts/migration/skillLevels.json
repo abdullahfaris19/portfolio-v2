@@ -1,0 +1,20 @@
+﻿{
+    "react":  "intermediate",
+    "javascript":  "intermediate",
+    "html":  "advanced",
+    "css":  "advanced",
+    "tailwind":  "beginner",
+    "gsap":  "beginner",
+    "three":  "beginner",
+    "node":  "intermediate",
+    "express":  "beginner",
+    "php":  "intermediate",
+    "mongodb":  "intermediate",
+    "mysql":  "advanced",
+    "java":  "intermediate",
+    "python":  "intermediate",
+    "csharp":  "intermediate",
+    "git":  "advanced",
+    "github":  "advanced",
+    "vscode":  "advanced"
+}
