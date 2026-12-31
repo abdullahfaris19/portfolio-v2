@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-import { ArrowUpRight, Menu } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 import gsap from 'gsap'
