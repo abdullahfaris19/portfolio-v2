@@ -66,7 +66,7 @@ export function receiveProjectImage(
         return next(
           new ApiError(
             413,
-            'Image exceeds the 5 MB upload limit.'
+            'Image exceeds the 4 MiB upload limit.'
           )
         )
       }

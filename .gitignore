@@ -60,3 +60,17 @@ tmp/
 
 # Generated performance and Lighthouse reports
 /frontend/reports/performance/
+
+.vercel/
+
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+coverage/
+
+*.log
+*.archive
+*.dump

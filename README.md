@@ -1537,3 +1537,36 @@ projects, skills, experiences and education records.
 - Restricted MongoDB network access
 
 The production health endpoint is available at /healthz.
+
+
+
+## Production Deployment
+
+Portfolio V2.0 uses Vercel for production hosting.
+
+### Architecture
+
+- React and Vite frontend hosted on Vercel.
+- Express REST API deployed as a Node.js Vercel Function.
+- MongoDB Atlas for persistent portfolio content.
+- Cloudinary for optimized project images.
+- Same-origin authentication using secure HTTP-only cookies.
+- CSRF protection and administrator authorization.
+
+### Production Commands
+
+- `npm run build:vercel`
+- `npm run test:vercel`
+
+### Media Uploads
+
+JPEG, PNG and WebP images smaller than 4 MiB
+are supported through the Vercel API.
+
+### Security
+
+Production secrets are configured through Vercel
+Environment Variables and must never be committed.
+
+The original GitHub Pages portfolio is maintained
+independently of this deployment.

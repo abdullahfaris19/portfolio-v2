@@ -6,7 +6,7 @@ import ApiError from '../utils/ApiError.js'
 // IMAGE LIMITS
 // ========================================
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024
 
 export const MAX_INPUT_PIXELS = 24_000_000
 

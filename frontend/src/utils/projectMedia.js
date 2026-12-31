@@ -1,5 +1,6 @@
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
-
+if (file.size >= MAX_IMAGE_BYTES) {
+  return 'The image must be smaller than 4 MiB.'
+}
 export const MAX_ALT_LENGTH = 250
 
 export const ALLOWED_IMAGE_TYPES = [

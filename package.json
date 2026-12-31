@@ -43,7 +43,9 @@
     "perf:lighthouse": "npm run perf:lighthouse --prefix frontend",
     "preview:frontend": "npm run preview --prefix frontend -- --host localhost --port 5173 --strictPort",
     "build:production": "node scripts/buildProduction.mjs",
-    "start:production": "npm run start:production --prefix backend"
+    "start:production": "npm run start:production --prefix backend",
+    "build:vercel": "node scripts/buildVercel.mjs",
+    "test:vercel": "node --test backend/tests/vercelRuntime.test.js"
   },
   "repository": {
     "type": "git",
@@ -65,5 +67,8 @@
   "homepage": "https://github.com/abdullahfaris19/portfolio-v2#readme",
   "devDependencies": {
     "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
