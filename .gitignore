@@ -74,3 +74,5 @@ coverage/
 *.log
 *.archive
 *.dump
+.vercel
+.env*
