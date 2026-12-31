@@ -8,7 +8,7 @@ import { FaGithub } from 'react-icons/fa'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-import BrandLogo from './BrandLogo'
+import OrbitLogo from '../ui/OrbitLogo'
 import DesktopNavigation from './DesktopNavigation'
 import MobileNavigation from './MobileNavigation'
 import MenuToggle from './MenuToggle'
@@ -156,7 +156,7 @@ function Header() {
         <div className="header-shell">
 
           {/* Brand */}
-          <BrandLogo onClick={closeMenu} />
+          <OrbitLogo onClick={closeMenu} />
 
           {/* Desktop navigation */}
           <DesktopNavigation />
