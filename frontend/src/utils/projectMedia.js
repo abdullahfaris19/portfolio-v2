@@ -1,6 +1,5 @@
-if (file.size >= MAX_IMAGE_BYTES) {
-  return 'The image must be smaller than 4 MiB.'
-}
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024
+
 export const MAX_ALT_LENGTH = 250
 
 export const ALLOWED_IMAGE_TYPES = [
@@ -33,8 +32,8 @@ export function validateImageSelection(files) {
   }
 
   if (file.size >= MAX_IMAGE_BYTES) {
-    return 'The image must be smaller than 5 MiB.'
-  }
+  return 'The image must be smaller than 4 MiB.'
+}
 
   return ''
 }
