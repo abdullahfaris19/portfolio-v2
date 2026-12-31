@@ -1,0 +1,81 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+>
+  <circle
+    cx="50"
+    cy="50"
+    r="49"
+    fill="#0b1210"
+  />
+
+  <circle
+    cx="50"
+    cy="50"
+    r="45"
+    fill="none"
+    stroke="#10b981"
+    stroke-width="1.5"
+    opacity=".35"
+  />
+
+  <!-- Primary emerald ring -->
+
+  <circle
+    cx="50"
+    cy="50"
+    r="37"
+    fill="none"
+    stroke="#10b981"
+    stroke-width="4"
+    stroke-dasharray="116 117"
+    stroke-linecap="round"
+    transform="rotate(-90 50 50)"
+  />
+
+  <!-- Secondary mint ring -->
+
+  <circle
+    cx="50"
+    cy="50"
+    r="28"
+    fill="none"
+    stroke="#34d399"
+    stroke-width="2"
+    stroke-dasharray="88 88"
+    stroke-linecap="round"
+    transform="rotate(90 50 50)"
+  />
+
+  <!-- Orbital particles -->
+
+  <circle
+    cx="50"
+    cy="13"
+    r="5"
+    fill="#6ee7b7"
+  />
+
+  <circle
+    cx="50"
+    cy="78"
+    r="3"
+    fill="#34d399"
+  />
+
+  <!-- Code symbol -->
+
+  <g
+    fill="none"
+    stroke="#ecfdf5"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M42 39L30 50L42 61" />
+
+    <path d="M58 39L70 50L58 61" />
+
+    <path d="M56 34L44 66" />
+  </g>
+</svg>
