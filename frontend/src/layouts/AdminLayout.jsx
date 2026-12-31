@@ -6,6 +6,8 @@ import {
   Outlet,
 } from 'react-router-dom'
 
+import RouteBoundary from '../routes/RouteBoundary.jsx'
+
 import {
   LayoutDashboard,
   FolderKanban,
@@ -271,7 +273,12 @@ export default function AdminLayout() {
         </header>
 
         <div className="cms-content">
-          <Outlet />
+          <RouteBoundary
+  scope="admin"
+  resetOnPath
+>
+  <Outlet />
+</RouteBoundary>
         </div>
 
       </section>

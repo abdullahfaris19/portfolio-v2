@@ -109,19 +109,38 @@ if (
       })
     }
 
+    function handleRouteReady(event) {
+  if (
+    event.detail?.pathname === pathname &&
+    event.detail?.key === key
+  ) {
     restoreScroll()
+  }
+}
 
-    frameId = window.requestAnimationFrame(
-      restoreScroll
-    )
+window.addEventListener(
+  'portfolio:route-ready',
+  handleRouteReady
+)
+
+restoreScroll()
+
+frameId = window.requestAnimationFrame(
+  restoreScroll
+)
 
     return () => {
-      saveScrollPosition(key)
+  window.removeEventListener(
+    'portfolio:route-ready',
+    handleRouteReady
+  )
 
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId)
-      }
-    }
+  saveScrollPosition(key)
+
+  if (frameId !== null) {
+    window.cancelAnimationFrame(frameId)
+  }
+}
   }, [
     pathname,
     hash,

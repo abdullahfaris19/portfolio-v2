@@ -1,15 +1,16 @@
+import { lazy } from 'react'
+
+import RouteBoundary from './RouteBoundary.jsx'
+import RoutePreloader from './RoutePreloader.jsx'
+import { routeLoaders } from './routeLoaders.js'
+
 import {
   Routes,
   Route,
   Navigate,
 } from 'react-router-dom'
 
-import AdminProjectMedia from '../pages/admin/projects/AdminProjectMedia'
-import AdminSkills from '../pages/admin/skills/AdminSkills'
-import AdminExperiences from '../pages/admin/experiences/AdminExperiences'
-import AdminEducations from '../pages/admin/educations/AdminEducations'
 
-import ApiProjectPreviewPage from '../pages/public/ApiProjectPreviewPage'
 
 import {
   USE_API_PROJECTS,
@@ -17,33 +18,41 @@ import {
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout'
-import AdminAuthLayout from '../layouts/AdminAuthLayout'
-import AdminLayout from '../layouts/AdminLayout'
 
 // Public pages
-import Home from '../pages/public/Home'
-import Projects from '../pages/public/Projects'
-import About from '../pages/public/About'
-import ProjectDetails from '../pages/public/ProjectDetails'
-import NotFound from '../pages/public/NotFound'
-import DesignPreview from '../pages/public/DesignPreview'
 
 // Admin pages
-import AdminLogin from '../pages/admin/AdminLogin'
-import AdminDashboard from '../pages/admin/AdminDashboard'
 
 
 // Project management
-import AdminProjects from '../pages/admin/projects/AdminProjects'
-import AdminProjectEditor from '../pages/admin/projects/AdminProjectEditor'
 
 // Authentication guards
 import RequireAdmin from '../components/auth/RequireAdmin'
 import GuestOnly from '../components/auth/GuestOnly'
 
+const AdminProjectMedia = lazy(routeLoaders.AdminProjectMedia)
+const AdminSkills = lazy(routeLoaders.AdminSkills)
+const AdminExperiences = lazy(routeLoaders.AdminExperiences)
+const AdminEducations = lazy(routeLoaders.AdminEducations)
+const ApiProjectPreviewPage = lazy(routeLoaders.ApiProjectPreviewPage)
+const AdminAuthLayout = lazy(routeLoaders.AdminAuthLayout)
+const AdminLayout = lazy(routeLoaders.AdminLayout)
+const Home = lazy(routeLoaders.Home)
+const Projects = lazy(routeLoaders.Projects)
+const About = lazy(routeLoaders.About)
+const ProjectDetails = lazy(routeLoaders.ProjectDetails)
+const NotFound = lazy(routeLoaders.NotFound)
+const DesignPreview = import.meta.env.DEV ? lazy(routeLoaders.DesignPreview) : null
+const AdminLogin = lazy(routeLoaders.AdminLogin)
+const AdminDashboard = lazy(routeLoaders.AdminDashboard)
+const AdminProjects = lazy(routeLoaders.AdminProjects)
+const AdminProjectEditor = lazy(routeLoaders.AdminProjectEditor)
+
 function AppRoutes() {
   return (
-    <Routes>
+    <RouteBoundary scope="app">
+      <RoutePreloader />
+      <Routes>
 
       {/* PUBLIC ROUTES */}
 
@@ -186,6 +195,7 @@ function AppRoutes() {
       </Route>
 
     </Routes>
+    </RouteBoundary>
   )
 }
 

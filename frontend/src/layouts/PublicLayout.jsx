@@ -1,4 +1,4 @@
-
+import RouteBoundary from '../routes/RouteBoundary.jsx'
 import { Outlet } from 'react-router-dom'
 
 import Header from '../components/layout/Header'
@@ -38,9 +38,14 @@ function PublicLayout() {
         tabIndex={-1}
         className="flex-1 outline-none"
       >
-        <PageTransition>
-  <Outlet />
-</PageTransition>
+        <RouteBoundary
+  scope="public"
+  resetOnPath
+>
+  <PageTransition>
+    <Outlet />
+  </PageTransition>
+</RouteBoundary>
       </main>
 
       <Footer />
