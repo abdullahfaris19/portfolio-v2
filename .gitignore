@@ -56,3 +56,7 @@ Thumbs.db
 # Temporary files
 temp/
 tmp/
+
+
+# Generated performance and Lighthouse reports
+/frontend/reports/performance/
