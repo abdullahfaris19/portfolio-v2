@@ -1462,3 +1462,39 @@ public experience timeline automatically.
 
 All migrated records remain drafts until the publication
 and activation phase.
+
+
+
+## Dynamic Content Migration and Publication
+
+Portfolio V2 now supports database-driven public content.
+
+### Migrated and Published Content
+
+- 4 portfolio projects with individual case studies
+- 18 technology skills
+- 1 professional internship experience
+- 4 education records
+- 3 qualifications derived from education records
+
+### Publication Security
+
+- Authenticated administrator sessions
+- CSRF-protected administrative operations
+- Pre-publication database audit
+- Duplicate prevention
+- SHA256 release approval
+- Publication journal and rollback protection
+- Public API verification
+- Unrelated drafts preserved
+
+### Dynamic Development Configuration
+
+Set the following variables in frontend/.env.local:
+
+VITE_PUBLIC_PROJECTS_SOURCE=api
+VITE_PUBLIC_SKILLS_SOURCE=api
+VITE_PUBLIC_EXPERIENCES_SOURCE=api
+VITE_PUBLIC_EDUCATIONS_SOURCE=api
+
+Production activation is configured separately.

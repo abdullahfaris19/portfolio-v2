@@ -29,7 +29,12 @@
     "migration:experiences:apply": "node scripts/migration/migrateExperiences.js --apply",
     "migration:educations:plan": "node scripts/migration/migrateEducations.js --plan",
     "migration:educations:dry-run": "node scripts/migration/migrateEducations.js --dry-run",
-    "migration:educations:apply": "node scripts/migration/migrateEducations.js --apply"
+    "migration:educations:apply": "node scripts/migration/migrateEducations.js --apply",
+    "publication:audit": "node scripts/migration/publishContent.js --audit",
+    "publication:publish": "node scripts/migration/publishContent.js --publish",
+    "publication:verify": "node scripts/migration/publishContent.js --verify",
+    "publication:rollback-audit": "node scripts/migration/publishContent.js --rollback-audit",
+    "publication:rollback": "node scripts/migration/publishContent.js --rollback"
   },
   "keywords": [],
   "author": "Abdullah Faris",

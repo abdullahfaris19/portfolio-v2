@@ -32,7 +32,12 @@
     "migration:experiences:apply": "npm run migration:experiences:apply --prefix backend",
     "migration:educations:plan": "npm run migration:educations:plan --prefix backend",
     "migration:educations:dry-run": "npm run migration:educations:dry-run --prefix backend",
-    "migration:educations:apply": "npm run migration:educations:apply --prefix backend"
+    "migration:educations:apply": "npm run migration:educations:apply --prefix backend",
+    "publication:audit": "npm run publication:audit --prefix backend",
+    "publication:publish": "npm run publication:publish --prefix backend",
+    "publication:verify": "npm run publication:verify --prefix backend",
+    "publication:rollback-audit": "npm run publication:rollback-audit --prefix backend",
+    "publication:rollback": "npm run publication:rollback --prefix backend"
   },
   "repository": {
     "type": "git",
