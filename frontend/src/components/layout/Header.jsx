@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Menu } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 import gsap from 'gsap'
@@ -156,8 +156,19 @@ function Header() {
         <div className="header-shell">
 
           {/* Brand */}
-          <OrbitLogo onClick={closeMenu} />
+<span className="af-brand-identity">
+  <OrbitLogo />
 
+  <span className="af-brand-text">
+    <span className="af-brand-name">
+      Abdullah <span>Faris</span>
+    </span>
+
+    <span className="af-brand-role">
+      FULL-STACK DEVELOPER
+    </span>
+  </span>
+</span>
           {/* Desktop navigation */}
           <DesktopNavigation />
 
