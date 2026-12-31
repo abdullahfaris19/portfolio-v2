@@ -88,46 +88,156 @@ function validateMongoConfiguration() {
 // ========================================
 
 async function prepareRuntime(origin) {
-  assertProductionDeployment()
+  let stage = 'production-validation'
 
-  // Set before importing modules that read env.
-  process.env.NODE_ENV = 'production'
-  process.env.CLIENT_URL = origin
+  try {
+    console.log('[Portfolio] Initializing production runtime')
 
-  validateMongoConfiguration()
+    assertProductionDeployment()
 
-  const { getAuthConfig } =
-    await import('./config/auth.js')
+    process.env.NODE_ENV = 'production'
+    process.env.CLIENT_URL = origin
 
-  // Validate JWT and cookie configuration.
-  getAuthConfig()
+    // =====================================
+    // MONGODB CONFIGURATION
+    // =====================================
 
-  const { isCloudinaryConfigured } =
-    await import('./config/cloudinary.js')
+    stage = 'mongodb-configuration'
 
-  if (!isCloudinaryConfigured()) {
-    throw new Error(
-      'Cloudinary configuration is missing.'
+    validateMongoConfiguration()
+
+    console.log('[PASS] MongoDB configuration')
+
+    // =====================================
+    // AUTHENTICATION CONFIGURATION
+    // =====================================
+
+    stage = 'authentication-configuration'
+
+    const { getAuthConfig } =
+      await import('./config/auth.js')
+
+    getAuthConfig()
+
+    console.log('[PASS] Authentication configuration')
+
+    // =====================================
+    // CLOUDINARY CONFIGURATION
+    // =====================================
+
+    stage = 'cloudinary-configuration'
+
+    const { isCloudinaryConfigured } =
+      await import('./config/cloudinary.js')
+
+    if (!isCloudinaryConfigured()) {
+      throw new Error(
+        'Cloudinary configuration is missing.'
+      )
+    }
+
+    console.log('[PASS] Cloudinary configuration')
+
+    // =====================================
+    // DATABASE INITIALIZATION
+    // =====================================
+
+    stage = 'database-module-import'
+
+    const { connectDatabase } =
+      await import('./config/database.js')
+
+    stage = 'database-connection'
+
+    await connectDatabase()
+
+    console.log('[PASS] MongoDB connected')
+
+    // =====================================
+    // EXPRESS INITIALIZATION
+    // =====================================
+
+    stage = 'express-application-import'
+
+    const { default: app } =
+      await import('./app.js')
+
+    stage = 'express-proxy-configuration'
+
+    if (process.env.VERCEL === '1') {
+      app.set('trust proxy', 1)
+    }
+
+    console.log('[PASS] Express initialized')
+
+    console.log('[Portfolio] Runtime ready')
+
+    return {
+      app,
+      connectDatabase,
+    }
+
+  } catch (error) {
+    const allowedNames = [
+      'Error',
+      'TypeError',
+      'MongoServerError',
+      'MongoNetworkError',
+      'MongoParseError',
+      'MongoServerSelectionError',
+      'MongooseServerSelectionError',
+      'ZodError',
+    ]
+
+    const allowedCodes = [
+      'ERR_INVALID_URL',
+      'ERR_MODULE_NOT_FOUND',
+      'MODULE_NOT_FOUND',
+      'ENOTFOUND',
+      'ECONNREFUSED',
+      'ECONNRESET',
+      'ETIMEDOUT',
+      'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR',
+      '18',
+      '8000',
+    ]
+
+    const code = String(
+      error?.code ||
+      error?.cause?.code ||
+      ''
     )
-  }
 
-  const { connectDatabase } =
-    await import('./config/database.js')
+    console.error('[Portfolio] Initialization failed', {
+      stage,
 
-  // Connect before loading application models.
-  await connectDatabase()
+      errorType: allowedNames.includes(error?.name)
+        ? error.name
+        : 'UnknownError',
 
-  const { default: app } =
-    await import('./app.js')
+      errorCode: allowedCodes.includes(code)
+        ? code
+        : 'Unavailable',
 
-  // Trust the Vercel ingress proxy only in Vercel.
-  if (process.env.VERCEL === '1') {
-    app.set('trust proxy', 1)
-  }
+      configuration: {
+        mongodbConfigured:
+          Boolean(process.env.MONGODB_URI),
 
-  return {
-    app,
-    connectDatabase,
+        jwtSecretValid:
+          /^[a-fA-F0-9]{64}$/.test(
+            process.env.JWT_SECRET || ''
+          ),
+
+        cloudinaryConfigured:
+          Boolean(
+            process.env.CLOUDINARY_CLOUD_NAME &&
+            process.env.CLOUDINARY_API_KEY &&
+            process.env.CLOUDINARY_API_SECRET
+          ),
+      },
+    })
+
+    throw error
   }
 }
 
