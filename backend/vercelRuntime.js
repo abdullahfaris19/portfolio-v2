@@ -3,6 +3,10 @@ import {
   assertProductionDeployment,
 } from '../scripts/vercelOrigin.mjs'
 
+import {
+  isStagedReadinessRequest,
+  runStagedReadiness,
+} from './utils/stagedReadiness.js'
 
 // ========================================
 // SAFE JSON RESPONSES
@@ -251,6 +255,12 @@ export function createVercelHandler({
 
   prepare = prepareRuntime,
 
+  stagedProbe = runStagedReadiness,
+
+  stageEnv = process.env,
+
+  clock = Date.now,
+
   logger = console,
 } = {}) {
   let runtimePromise = null
@@ -276,18 +286,29 @@ export function createVercelHandler({
     // Keep administrative cookies and requests
     // on one canonical production domain.
     const expectedHost =
-      new URL(origin).host
+  new URL(origin).host
 
-    const requestHost =
-      req.headers.host?.toLowerCase()
+const requestHost =
+  req.headers.host?.toLowerCase()
 
-    if (requestHost !== expectedHost) {
-      return sendError(
-        res,
-        421,
-        'Use the canonical portfolio domain.'
-      )
-    }
+const stagedReadiness =
+  requestHost !== expectedHost &&
+  isStagedReadinessRequest(
+    req,
+    stageEnv,
+    clock()
+  )
+
+if (
+  requestHost !== expectedHost &&
+  !stagedReadiness
+) {
+  return sendError(
+    res,
+    421,
+    'Use the canonical portfolio domain.'
+  )
+}
 
     const requestPath =
       String(req.url || '').split('?')[0]
@@ -319,8 +340,34 @@ export function createVercelHandler({
       // Reconnects if the connection was lost.
       await runtime.connectDatabase()
 
-      return runtime.app(req, res)
+// Temporary read-only diagnostic.
+// Noncanonical requests never reach Express.
+if (stagedReadiness) {
+  const data = await stagedProbe()
 
+  res.statusCode = 200
+
+  res.setHeader(
+    'Content-Type',
+    'application/json; charset=utf-8'
+  )
+
+  res.setHeader(
+    'X-Content-Type-Options',
+    'nosniff'
+  )
+
+  return res.end(
+    JSON.stringify({
+      statusCode: 200,
+      success: true,
+      message: 'Staged portfolio verification passed.',
+      data,
+    })
+  )
+}
+
+return runtime.app(req, res)
     } catch {
       logger.error(
         'Portfolio serverless initialization or database connection failed.'
